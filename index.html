@@ -2232,5 +2232,6 @@ $('#quick').onclick=e=>{const b=e.target.closest('[data-q]');if(!b||!cur)return;
 })();
 </script>
 <script src="pwa.js"></script>
+<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});</script>
 </body>
 </html>
