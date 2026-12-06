@@ -4,9 +4,10 @@
    L'elenco dei file qui sotto lo scrive crea_pwa_zip.py a ogni versione. */
 importScripts('versione.js'); // definisce self.VERSIONE
 
-const CACHE =( 'gestore-gpx-' + self.VERSIONE)+'-brand-20261128';
-const FILE = ['./lollo-logo.png',
+const CACHE = 'gestore-gpx-' + self.VERSIONE;
+const FILE = [
   "geomagnetism.js",
+  "drive.js",
   "zone.js",
   "sentieri-vda-2026-11-17.json",
   "icone/icona-192.png",
