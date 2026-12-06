@@ -2,7 +2,12 @@
 
 Libreria GPX: catasto sentieri CAI, rete RPE Piemonte, difficoltà T/E/EE/EEA, mappe offline by Lollo ®2026
 
-Versione: **2.8.1**.
+Versione: **2.9.1**.
+
+La mappa iniziale apre il GPX quando tocchi la sua linea. Su PC, dalla libreria la scheda GPX si apre a destra; il comando ⛶ la porta a tutto schermo e la riporta a destra. Sul telefono si apre a tutto schermo.
+
+Nel dettaglio ✏ propone un nome «luogo di partenza – meta principale». Usa solo luoghi/mete già presenti nella scheda GPX; se una parte non è chiara, la scrivi tu. Prima di applicare il nuovo nome compare una conferma. Il nome è usato nell’esportazione GPX. Nell’APK Android, dopo «Scansiona cartelle/disco», il cestino 🗑 sposta il GPX **originale** in Download/LolloGpx/Deleted e la scheda nella sezione Deleted. «↩ Undo elimina» ripristina l’ultimo; Deleted ripristina ogni GPX nella cartella originale. Anche selezione multipla e copie identiche usano lo spostamento fisico. Se manca l’accesso al file (import da browser, ZIP, Dropbox, Drive o selettore di file), l’app non elimina la scheda: usa la scansione Android per collegare un originale univoco. I GPX presenti solo nel cloud non sono spostati fisicamente. Il backup JSON comprende Deleted e la sincronizzazione Drive non reimporta i GPX contrassegnati come Deleted.
+
 
 La mappa è in primo piano: apri «☰ Mappa» per scegliere base, livello, trasparenza, colori, sentieri CAI e inquadratura. In basso a destra restano le coordinate se attivate. I comandi di zoom e la bussola sono sempre disponibili. Nella scheda GPX la mappa usa il 70% dell'altezza dello schermo sul telefono e il 76% su PC. Su PC la scheda occupa tutto lo schermo; il profilo e le informazioni restano raggiungibili scorrendo. La freccia in alto torna alla libreria.
 

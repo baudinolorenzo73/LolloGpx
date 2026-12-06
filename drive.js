@@ -117,6 +117,7 @@ async function gdCarica(){
     for(let i=0;i<files.length;i++){
       const f=files[i];gdStatus('Drive: carico '+(i+1)+'/'+files.length+' GPX…');
       try{
+        if(S.deleted.some(x=>x.id===f.appProperties?.lolloGpxId||x.rec.drive?.id===f.id)){uguali++;continue}
         const r=locali.find(x=>x.drive?.folder===folder.id&&x.drive.id===f.id);
         const remoteHash=f.appProperties?.lolloGpxHash;
         if(r&&remoteHash&&r.drive?.hash===remoteHash&&r.drive?.modifiedTime===f.modifiedTime){
@@ -152,9 +153,10 @@ function gdMultipart(meta,gpx){
 }
 async function gdUpload(rec,folder,existing,gpx,hash){
   const meta={
-    appProperties:{lolloGpxId:rec.id,lolloGpxHash:hash}
+    appProperties:{lolloGpxId:rec.id,lolloGpxHash:hash},
+    name:slug(rec.nome).slice(0,120)+'-'+rec.id+'.gpx'
   };
-  if(!existing){meta.name=slug(rec.nome).slice(0,120)+'-'+rec.id+'.gpx';meta.parents=[folder.id]}
+  if(!existing)meta.parents=[folder.id];
   const {body,boundary}=gdMultipart(meta,gpx);
   return gdJson(GD.upload+(existing?'/'+encodeURIComponent(existing.id):'')+
     '?uploadType=multipart&fields=id,name,appProperties,modifiedTime',{

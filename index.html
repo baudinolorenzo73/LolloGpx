@@ -163,7 +163,8 @@ input[type=checkbox]{width:auto;min-height:0;margin-right:6px}
 @media (hover:hover){.item:hover{border-color:var(--prim)}.btn:hover{filter:brightness(1.1)}}
 @media (min-width:900px){
  main{max-width:none;margin:0;width:min(440px,40vw)}
- #det{left:0;top:0}
+ #det{left:min(440px,40vw);top:0;border-left:1px solid var(--line);box-shadow:-4px 0 16px rgba(0,0,0,.24)}
+ #det.maximized{left:0;border-left:0}
  .mapw{height:76vh;height:76dvh}
 }
 .warn{background:#fff3cd;color:#5c4400;border-radius:10px;padding:8px 10px;margin:8px 0;font-size:14px}
@@ -213,6 +214,8 @@ a{color:var(--prim)}
     <button class="btn sec" id="bPaste">📋 Incolla testo GPX</button>
     <button class="btn sec" id="bDiffAll">🔍 Rileva difficoltà</button>
     <button class="btn sec" id="bDup">🔍 Doppioni</button>
+    <button class="btn sec" id="bDeleted">🗂 Deleted (0)</button>
+    <button class="btn sec" id="bUndoDelete" hidden>↩ Undo elimina</button>
   </div>
   <input id="file" type="file" multiple accept="*/*" hidden>
   <input id="fileDir" type="file" webkitdirectory multiple hidden>
@@ -344,7 +347,7 @@ a{color:var(--prim)}
 <footer>by Lollo ®2026 · mappe © OpenStreetMap contributori · © OpenTopoMap</footer>
 
 <div id="det" hidden>
-  <div class="bar"><button class="ic" id="dBack">←</button><div class="tit" id="dTit"></div><button class="ic" id="dMenu">⋮</button></div>
+  <div class="bar"><button class="ic" id="dBack">←</button><div class="tit" id="dTit"></div><button class="ic" id="dRename" title="Proponi nome GPX" aria-label="Rinomina GPX">✏</button><button class="ic" id="dDelete" title="Sposta in Deleted" aria-label="Sposta GPX in Deleted">🗑</button><button class="ic" id="dExpand" title="Apri a tutto schermo" aria-label="Apri a tutto schermo" hidden>⛶</button><button class="ic" id="dMenu">⋮</button></div>
   <div class="scroll">
     <div class="mapw">
       <canvas id="mapc"></canvas>
@@ -486,9 +489,13 @@ const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim
 
 /* ===== database (IndexedDB) ===== */
 const DB={db:null,
-  open(){return new Promise((ok,ko)=>{const r=indexedDB.open('lollogpx',1);r.onupgradeneeded=()=>r.result.createObjectStore('gpx',{keyPath:'id'});r.onsuccess=()=>{this.db=r.result;ok()};r.onerror=()=>ko(r.error)})},
-  st(m){return this.db.transaction('gpx',m).objectStore('gpx')},
+  open(){return new Promise((ok,ko)=>{const r=indexedDB.open('lollogpx',2);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains('gpx'))r.result.createObjectStore('gpx',{keyPath:'id'});if(!r.result.objectStoreNames.contains('deleted'))r.result.createObjectStore('deleted',{keyPath:'id'})};r.onsuccess=()=>{this.db=r.result;ok()};r.onerror=()=>ko(r.error)})},
+  st(m,store='gpx'){return this.db.transaction(store,m).objectStore(store)},
   all(){return new Promise((ok,ko)=>{const q=this.st('readonly').getAll();q.onsuccess=()=>ok(q.result);q.onerror=()=>ko(q.error)})},
+  deleted(){return new Promise((ok,ko)=>{const q=this.st('readonly','deleted').getAll();q.onsuccess=()=>ok(q.result);q.onerror=()=>ko(q.error)})},
+  putDeleted(o){return new Promise((ok,ko)=>{const q=this.st('readwrite','deleted').put(o);q.onsuccess=ok;q.onerror=()=>ko(q.error)})},
+  move(records,when,moves){return new Promise((ok,ko)=>{const tx=this.db.transaction(['gpx','deleted'],'readwrite'),a=tx.objectStore('gpx'),b=tx.objectStore('deleted');records.forEach((rec,i)=>{b.put({id:rec.id,rec,deletedAt:when+i,...moves[i]});a.delete(rec.id)});tx.oncomplete=ok;tx.onerror=()=>ko(tx.error);tx.onabort=()=>ko(tx.error)})},
+  restore(entry){return new Promise((ok,ko)=>{const tx=this.db.transaction(['gpx','deleted'],'readwrite');tx.objectStore('gpx').put(entry.rec);tx.objectStore('deleted').delete(entry.id);tx.oncomplete=ok;tx.onerror=()=>ko(tx.error);tx.onabort=()=>ko(tx.error)})},
   put(o){return new Promise((ok,ko)=>{const q=this.st('readwrite').put(o);q.onsuccess=()=>ok();q.onerror=()=>ko(q.error)})},
   del(id){return new Promise((ok,ko)=>{const q=this.st('readwrite').delete(id);q.onsuccess=()=>ok();q.onerror=()=>ko(q.error)})},
   clear(){return new Promise((ok,ko)=>{const q=this.st('readwrite').clear();q.onsuccess=()=>ok();q.onerror=()=>ko(q.error)})}
@@ -709,7 +716,7 @@ class Mappa{
 }
 
 /* ===== stato ===== */
-const S={recs:[],tag:'',sel:[],selMode:false,aiOut:null,open:new Set(['dati','info','foto','cmt']),base:LSg('lg_base')||'topo',over:OVER[LSg('lg_over')]?LSg('lg_over'):'',coords:LSg('lg_show_coords')==='1',showRte:LSg('lg_show_rte')==='1'};
+const S={recs:[],deleted:[],tag:'',sel:[],selMode:false,aiOut:null,open:new Set(['dati','info','foto','cmt']),base:LSg('lg_base')||'topo',over:OVER[LSg('lg_over')]?LSg('lg_over'):'',coords:LSg('lg_show_coords')==='1',showRte:LSg('lg_show_rte')==='1'};
 let cur=null,map=null;
 function overlayOpacity(key){const v=LSg('lg_overlay_opacity_'+key);return v!==null&&Number.isFinite(Number(v))?Math.max(0,Math.min(1,Number(v)/100)):(OVER[key]?.a??1)}
 function aggiornaOpacita(m,pref){
@@ -776,14 +783,16 @@ async function controllaDoppioni(){
   const v=await modal((b,close)=>{
     b.innerHTML='<h3>Doppioni</h3>'+(GI.length?`<div class="grp">Identici (${nDel} copie in più)</div>`+GI.map(g=>`<div class="card sub">${g.map(r=>`<div>• <b>${esc(r.nome)}</b> · ${fKm(r.stat.dist)} · aggiunta ${fD(r.creato)}</div>`).join('')}</div>`).join(''):'')
      +(SIM.length?'<div class="grp">Simili: NON vengono cancellati, controlla tu</div>'+SIM.map((p,i)=>`<button class="pick" data-o="${i}"><b>${esc(p[0].nome)}</b> ≈ <b>${esc(p[1].nome)}</b><div class="sub">${fKm(p[0].stat.dist)} / ${fKm(p[1].stat.dist)} · tocca per aprire la prima</div></button>`).join(''):'')
-     +`<div class="row" style="margin-top:10px"><button class="btn sec" data-x="0">Chiudi</button>${nDel?`<button class="btn bad" data-x="1">Elimina ${nDel} copie identiche</button>`:''}</div>`;
+     +`<div class="row" style="margin-top:10px"><button class="btn sec" data-x="0">Chiudi</button>${nDel?`<button class="btn bad" data-x="1">Sposta ${nDel} copie identiche in Deleted</button>`:''}</div>`;
     b.addEventListener('click',e=>{const o=e.target.closest('[data-o]');if(o)return close({open:+o.dataset.o});if(e.target.dataset.x==='1')close({del:1});else if(e.target.dataset.x==='0')close(null)})});
   if(!v)return;
   if(v.open!=null){openDet(SIM[v.open][0]);return}
-  if(!await conferma(`Eliminare ${nDel} copie identiche? Per ogni gruppo resta la scheda con più informazioni (a parità, la più vecchia); i tag delle copie vengono uniti.`,'Elimina copie'))return;
+  if(!await conferma(`Spostare ${nDel} copie identiche in Deleted? Per ogni gruppo resta la scheda con più informazioni (a parità, la più vecchia); i tag delle copie vengono uniti.`,'Sposta copie'))return;
+  const eliminate=[],aggiorna=[];
   for(const g of GI){const o=g.slice().sort((a,b)=>infoScore(b)-infoScore(a)||a.creato-b.creato),k=o[0];
-    for(const r of o.slice(1)){k.tags=[...new Set([...k.tags,...r.tags])];await DB.del(r.id);S.recs=S.recs.filter(x=>x!==r)}await DB.put(k)}
-  DUPSIG='';renderLib();toast('Eliminate '+nDel+' copie identiche');
+    aggiorna.push([k,[...new Set(o.flatMap(r=>r.tags))]]);eliminate.push(...o.slice(1))}
+  if(!await spostaInDeleted(eliminate))return;
+  for(const [k,tags] of aggiorna){k.tags=tags;await DB.put(k)}renderLib();
 }
 /* ===== luogo (OpenStreetMap / Nominatim) ===== */
 let _lastGeo=0,_q=Promise.resolve();
@@ -941,10 +950,73 @@ function renderLib(){
     ${r.tags.slice(0,4).map(t=>`<span class="chip">${esc(t)}</span>`).join('')}</div></div>`}).join(''):
     `<div class="card sub">${S.recs.length?'Nessun risultato.':'Libreria vuota. Tocca «Importa GPX» e scegli uno o più file (anche dalla cartella Download), oppure cerca in rete.'}</div>`;
   $$('#list .item').forEach((e,i)=>thumb($('canvas',e),L[i]));
+  $('#bDeleted').textContent='🗂 Deleted ('+S.deleted.length+')';$('#bUndoDelete').hidden=!S.deleted.length;
   const T=S.recs.reduce((a,r)=>({d:a.d+r.stat.dist,u:a.u+r.stat.up,w:a.w+r.stat.wp}),{d:0,u:0,w:0});
   renderSelbar();$('#cStat').textContent=`${S.recs.length} tracce · ${fKm(T.d)} · dislivello + ${fM(T.u)} · ${T.w} punti`;
 }
 async function salva(rec){rec.stat=calcStats(rec);HC.delete(rec);ZONE_MEMORIA.delete(rec);DUPSIG='';if(rec.tmp)return;await DB.put(rec);if(!S.recs.includes(rec))S.recs.push(rec)}
+async function spostaInDeleted(records){
+  const L=records.filter(r=>r&&!r.tmp&&S.recs.includes(r));if(!L.length)return false;
+  if(!APP?.spostaInDeleted){toast('Per spostare i file fisici usa l’app Android e importa tramite Scansiona cartelle/disco',7000);return false}
+  if(L.some(r=>!r.sourcePath)){toast('Percorso originale non disponibile: importa i GPX tramite Scansiona cartelle/disco prima di spostarli',7000);return false}
+  const moves=[];
+  try{
+    for(const rec of L){const out=APP.spostaInDeleted(rec.sourcePath);if(out.startsWith('ERR'))throw new Error(out);moves.push(JSON.parse(out))}
+  }catch(e){for(let i=moves.length-1;i>=0;i--)APP.ripristinaDaDeleted(moves[i].deletedPath,moves[i].originalPath);toast('Spostamento interrotto: '+e.message,7000);return false}
+  const when=Math.max(Date.now(),(S.deleted.at(-1)?.deletedAt||0)+1);
+  try{await DB.move(L,when,moves)}catch(e){for(let i=moves.length-1;i>=0;i--)APP.ripristinaDaDeleted(moves[i].deletedPath,moves[i].originalPath);toast('Archivio non aggiornato: '+e.message,7000);return false}
+  L.forEach((rec,i)=>S.deleted.push({id:rec.id,rec,deletedAt:when+i,...moves[i]}));
+  S.deleted.sort((a,b)=>a.deletedAt-b.deletedAt);S.recs=S.recs.filter(r=>!L.includes(r));S.sel=S.sel.filter(id=>!L.some(r=>r.id===id));DUPSIG='';
+  if(cur&&L.includes(cur.rec))closeDet(false);
+  renderLib();if(gm&&!$('#gm').hidden){aggiornaPercorsiMappa();gm.draw()}
+  toast(L.length===1?'Spostato in Deleted · usa Undo per ripristinare':L.length+' GPX spostati in Deleted · usa Undo per l’ultimo',5000);return true
+}
+async function ripristinaDeleted(entry){
+  if(!entry)return;
+  const rec=entry.rec;
+  if(S.recs.some(r=>r.id===rec.id)){toast('GPX già presente nella libreria');return}
+  if(entry.deletedPath){
+    if(!APP?.ripristinaDaDeleted){toast('Per ripristinare il file fisico apri l’app Android',7000);return}
+    const out=APP.ripristinaDaDeleted(entry.deletedPath,entry.originalPath);
+    if(out!=='OK'){toast('Ripristino file non riuscito: '+out,7000);return}
+  }
+  try{await DB.restore(entry)}catch(e){
+    if(entry.deletedPath){const back=APP.spostaInDeleted(entry.originalPath);if(!back.startsWith('ERR')){Object.assign(entry,JSON.parse(back));await DB.putDeleted(entry)}}
+    toast('Ripristino libreria non riuscito: '+e.message,7000);return
+  }
+  S.deleted=S.deleted.filter(x=>x.id!==entry.id);S.recs.push(rec);DUPSIG='';renderLib();
+  if(gm&&!$('#gm').hidden){aggiornaPercorsiMappa();gm.draw()}
+  toast('Ripristinato: '+rec.nome)
+}
+async function apriDeleted(){
+  const L=S.deleted.slice().sort((a,b)=>b.deletedAt-a.deletedAt);
+  if(!L.length){toast('Deleted è vuota');return}
+  const id=await modal((b,close)=>{
+    b.innerHTML='<h3>🗂 Deleted</h3><div class="sub">I file fisici sono in Download/LolloGpx/Deleted. Il ripristino li riporta nella cartella originale.</div>'+L.map((x,i)=>`<button class="pick" data-i="${i}"><b>${esc(x.rec.nome)}</b><div class="sub">${fKm(x.rec.stat?.dist||0)} · ${x.deletedPath?'Ripristina file e scheda':'Ripristina la scheda (vecchia versione)'}</div></button>`).join('')+'<button class="btn sec" data-x="0" style="width:100%">Chiudi</button>';
+    b.onclick=e=>{const t=e.target.closest('[data-i]');if(t)close(+t.dataset.i);else if(e.target.dataset.x==='0')close(null)}
+  });
+  if(id!=null)await ripristinaDeleted(L[id]);
+}
+function propostaNome(rec){
+  const partenza=(rec.luogo||'').replace(/\s*\([^)]*\)\s*$/,'').trim();
+  const mete=[...new Set((rec.wpts||[]).map(w=>w.name?.trim()).filter(n=>n&&/\b(cima|rifugio|monte|rocca|lago|colle|vetta|alpe|santuario)\b/i.test(n)))];
+  const titolo=partenza&&rec.nome.toLocaleLowerCase('it').startsWith(partenza.toLocaleLowerCase('it'))?rec.nome.slice(partenza.length).replace(/^[\s–—-]+/,''):rec.nome;
+  const meta=mete.length===1?mete[0]:(!mete.length&&/\b(cima|rifugio|monte|rocca|lago|colle|vetta|alpe|santuario)\b/i.test(titolo)?titolo:'');
+  return{partenza,meta};
+}
+async function rinominaGpx(rec){
+  if(!rec||rec.tmp)return;
+  const {partenza,meta}=propostaNome(rec);
+  const v=await chiedi('Proponi nome GPX',[{label:'Luogo di partenza (correggi se necessario)',v:partenza},{label:'Meta principale: cima, rifugio, lago… (completa se non chiaro)',v:meta}],'Controlla nome');
+  if(!v)return;const start=v[0].trim(),dest=v[1].trim();
+  if(!start||!dest){toast('Indica sia la partenza sia la meta principale',5000);return}
+  const nuovo=start+' – '+dest;
+  if(nuovo===rec.nome)return;
+  if(!await conferma(`Rinominare «${rec.nome}» in «${nuovo}»? Il nuovo nome sarà usato anche per esportare il GPX.`,'Rinomina'))return;
+  const prima=rec.nome;rec.nome=nuovo;
+  try{await DB.put(rec);DUPSIG='';if(cur?.rec===rec)$('#dTit').textContent=nuovo;renderLib();toast('GPX rinominato')}
+  catch(e){rec.nome=prima;toast('Impossibile rinominare: '+e.message,6000)}
+}
 async function importaTesto(txt,fname,fonte){
   const r=parseGPX(txt,fname);if(fonte)r.fonte=fonte;
   await salva(r);accoda(r);return r;
@@ -956,7 +1028,9 @@ const curTrack=()=>cur.rec.tracks[cur.ti]||{pts:[],name:''};
 function prep(){const t=curTrack();cur.cum=cumul(t.pts);cur.sm=smooth(t.pts);if(cur.cur>=t.pts.length)cur.cur=null}
 function openDet(rec,tmp){
   chiudiMenuMappa();
+  $('#det').classList.remove('maximized');aggiornaExpand();
   cur={rec,ti:Math.max(0,rec.tracks.findIndex(t=>!t.rte)),cur:null,undo:[]};S.aiOut=null;if(tmp)rec.tmp=true;
+  $('#dDelete').hidden=!!rec.tmp;$('#dRename').hidden=!!rec.tmp;
   const was=!$('#det').hidden;$('#det').hidden=false;if(!WIDE.matches)document.body.style.overflow='hidden';was?history.replaceState({det:1},''):history.pushState({det:1},'');
   if(!map){map=new Mappa($('#mapc'));map.onRot=()=>disegnaNord(map,'#cmpN');map.onDraw=()=>aggiornaCoordinate(map,'detCoord');map.onTap=mapTap;map.layers.push(drawLayers)}
   map.over=S.over;$('#overSel').value=S.over;aggiornaOpacita(map,'det');aggiornaCoordinate(map,'detCoord');
@@ -971,6 +1045,7 @@ function closeDet(pop){
   if(!pop&&history.state&&history.state.det)history.back();
   cur=null;renderLib();
 }
+function aggiornaExpand(){const b=$('#dExpand');b.hidden=!WIDE.matches;b.textContent=$('#det').classList.contains('maximized')?'▣':'⛶';b.title=$('#det').classList.contains('maximized')?'Apri a destra':'Apri a tutto schermo';b.setAttribute('aria-label',b.title)}
 function drawLayers(c,m){
   if(!cur)return;const rec=cur.rec;
   const vis=visibleTracks(rec);
@@ -1415,7 +1490,9 @@ async function relRec(id){
 /* ===== backup ===== */
 async function ripristina(f){
   const o=JSON.parse(await f.text());if(!o||!Array.isArray(o.tracce))throw new Error('Backup non valido');let n=0;
-  for(const r of o.tracce){if(!r.tracks)continue;r.id=S.recs.some(x=>x.id===r.id)?uid():r.id;r.wpts=r.wpts||[];r.tags=r.tags||[];r.foto=r.foto||[];r.commenti=r.commenti||[];r.stat=calcStats(r);await DB.put(r);S.recs.push(r);n++}
+  for(const r of o.tracce){if(!r.tracks)continue;r.id=S.recs.some(x=>x.id===r.id)||S.deleted.some(x=>x.id===r.id)?uid():r.id;r.wpts=r.wpts||[];r.tags=r.tags||[];r.foto=r.foto||[];r.commenti=r.commenti||[];r.stat=calcStats(r);await DB.put(r);S.recs.push(r);n++}
+  if(Array.isArray(o.deleted))for(const entry of o.deleted){if(!entry?.rec?.tracks||!entry.id||S.recs.some(x=>x.id===entry.id)||S.deleted.some(x=>x.id===entry.id))continue;await DB.putDeleted(entry);S.deleted.push(entry)}
+  S.deleted.sort((a,b)=>a.deletedAt-b.deletedAt);
   const elenco=raccolte.slice();
   if(Array.isArray(o.raccolte))for(const voce of o.raccolte){
     const r=normalizzaRaccolta(voce);
@@ -1476,13 +1553,15 @@ $('#cBase').value=S.base;$('#cBase').onchange=e=>{S.base=e.target.value;LSs('lg_
 $('#cCoords').checked=S.coords;$('#cCoords').onchange=e=>{S.coords=e.target.checked;LSs('lg_show_coords',S.coords?'1':'0');aggiornaCoordinate(map,'detCoord');aggiornaCoordinate(gm,'gmCoord')};
 $('#detOpacityRange').oninput=()=>impostaOpacita(map,'det');
 $('#gmOpacityRange').oninput=()=>impostaOpacita(gm,'gm');
-$('#bBk').onclick=()=>{scarica('lollogpx-backup-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify({app:'gestore-gpx',v:2,tracce:S.recs,raccolte}),'application/json');toast('Backup creato')};
+$('#bBk').onclick=()=>{scarica('lollogpx-backup-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify({app:'gestore-gpx',v:3,tracce:S.recs,deleted:S.deleted,raccolte}),'application/json');toast('Backup creato')};
 $('#bRs').onclick=()=>$('#fileBk').click();
 $('#fileBk').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{await ripristina(f);renderLib()}catch(x){toast('Errore: '+x.message,5000)}};
 $('#bDup').onclick=controllaDoppioni;
+$('#bDeleted').onclick=apriDeleted;
+$('#bUndoDelete').onclick=()=>ripristinaDeleted(S.deleted.at(-1));
 $('#bLuoghi').onclick=async()=>{if(!navigator.onLine){toast('Serve la rete');return}const L=S.recs.filter(r=>!r.luogo);if(!L.length){toast('Tutte le tracce hanno già il luogo');return}
   let n=0;for(const r of L){toast(`Luoghi… ${++n}/${L.length}`,60000);await luogoAuto(r)}toast('Luoghi aggiornati');renderLib()};
-WIDE.onchange=()=>{document.body.style.overflow=(cur&&!$('#det').hidden&&!WIDE.matches)?'hidden':'';if(cur&&map)setTimeout(()=>{map.size();drawProf()},60)};
+WIDE.onchange=()=>{document.body.style.overflow=(cur&&!$('#det').hidden&&!WIDE.matches)?'hidden':'';aggiornaExpand();if(cur&&map)setTimeout(()=>{map.size();drawProf()},60)};
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&chiudiMenuMappa()){e.preventDefault();return}
   if(!cur||$('#det').hidden||document.querySelector('.modal')||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
@@ -1496,21 +1575,25 @@ addEventListener('dragover',e=>e.preventDefault());
 addEventListener('drop',async e=>{e.preventDefault();const v=await vociDaDrop(e.dataTransfer);if(!v.length)return;
   if(cur&&!$('#det').hidden&&v.every(x=>/\.(jpe?g|png|webp|gif|bmp|avif)$/i.test(x.path))){await addFoto(await Promise.all(v.map(x=>x.blob())));return}
   await importaVoci(v)});
-$('#bAll').onclick=async()=>{if(!await conferma('Cancellare TUTTE le tracce dalla libreria? Non si può annullare.','Cancella tutto'))return;await DB.clear();S.recs=[];renderLib();toast('Libreria svuotata')};
+$('#bAll').onclick=async()=>{if(!S.recs.length)return;if(!await conferma('Spostare TUTTI i GPX fisici in Download/LolloGpx/Deleted? Potrai recuperarli da Deleted.','Sposta in Deleted'))return;await spostaInDeleted(S.recs.slice())};
 
 $('#dBack').onclick=()=>closeDet(false);
+$('#dExpand').onclick=()=>{$('#det').classList.toggle('maximized');aggiornaExpand();requestAnimationFrame(()=>{map.size();map.draw();drawProf()})};
+$('#dRename').onclick=()=>rinominaGpx(cur?.rec);
+$('#dDelete').onclick=async()=>{const r=cur?.rec;if(!r||r.tmp)return;if(await conferma(`Spostare «${r.nome}» in Deleted?`,'Sposta'))await spostaInDeleted([r])};
 window.addEventListener('popstate',()=>{if(!$('#gm').hidden){gmChiudi(true);return}if(!$('#det').hidden)closeDet(true)});
 $('#dMenu').onclick=async()=>{if(!cur)return;const r=cur.rec;const v=[];
   if(r.tmp)v.push({k:'save',label:'💾 Salva in libreria'});
   v.push({k:'gpx',label:'⬇ Scarica file GPX'},{k:'zip',label:'🗜 Scarica ZIP completo (foto e scheda)'},{k:'share',label:'📤 Condividi (WhatsApp, e-mail, …)'},{k:'mail',label:'✉ Scrivi e-mail'},{k:'wa',label:'💬 Invia su WhatsApp (testo)'});
-  v.push({k:'dup',label:'⧉ Duplica'});if(!r.tmp)v.push({k:'del',label:'🗑 Elimina dalla libreria'});
+  v.push({k:'dup',label:'⧉ Duplica'});if(!r.tmp)v.push({k:'rename',label:'✏ Proponi nome GPX'},{k:'del',label:'🗑 Sposta in Deleted'});
   const k=await scegli(r.nome,v);if(!k)return;
   if(k==='save')return azione('save');
+  if(k==='rename')return rinominaGpx(r);
   if(k==='gpx')scarica(slug(r.nome)+'.gpx',toGPX(r),'application/gpx+xml');
   if(['share','mail','wa'].includes(k))await condividi(r,k);
   if(k==='zip')await esportaRecs([r],'zip');
   if(k==='dup'){const c=JSON.parse(JSON.stringify(r));c.id=uid();c.nome+=' (copia)';c.creato=Date.now();c.tmp=false;await salva(c);toast('Duplicata');}
-  if(k==='del'){if(!await conferma('Eliminare «'+r.nome+'» dalla libreria?','Elimina'))return;await DB.del(r.id);S.recs=S.recs.filter(x=>x!==r);closeDet(false);toast('Eliminata')}};
+  if(k==='del'){if(!await conferma('Spostare «'+r.nome+'» in Deleted?','Sposta'))return;await spostaInDeleted([r])}};
 $('#overSel').onchange=e=>{S.over=e.target.value;LSs('lg_over',S.over);if(map){map.over=S.over;aggiornaOpacita(map,'det');map.draw()}};
 $('#baseSel').onchange=e=>{S.base=e.target.value;LSs('lg_base',S.base);map.base=e.target.value;map.ok=0;map.err=0;map.draw()};
 $('#cmp').onclick=()=>scegliNord(map);
@@ -1737,6 +1820,7 @@ async function importaVoci(voci){
   const dirRec=new Map(),fmeta=new Map();
   for(const v of gpx){try{
     const r=parseGPX(await(await v.blob()).text(),v.path.split('/').pop()),d=dirOf(v.path),sv=sch.get(d);
+    if(v.nativePath)r.sourcePath=v.nativePath;
     if(sv){try{const m=JSON.parse(await(await sv.blob()).text());
       for(const k of['nome','luogo','attivita','diff','descr','note','url'])if(m[k])r[k]=m[k];
       if(m.voto)r.voto=+m.voto;if(Array.isArray(m.tags))r.tags=m.tags;if(Array.isArray(m.commenti))r.commenti=m.commenti;
@@ -1888,7 +1972,8 @@ function gmDist(px,py,ax,ay,bx,by){const dx=bx-ax,dy=by-ay,l=dx*dx+dy*dy;let t=l
 function gmTap(x,y){let best=null,bd=18;
   for(const r of GM.recs)for(const pl of gmPts(r)){let p=null;for(const q of pl.pts){const s=gm.sc(q[0],q[1]);if(p){const d=gmDist(x,y,p[0],p[1],s[0],s[1]);if(d<bd){bd=d;best=r}}p=s}}
   let cb=null,cd=16;if(!best)for(const f of GM.cai)for(const l of f.lines){let p=null;for(const q of l){const s=gm.sc(q[0],q[1]);if(p){const d=gmDist(x,y,p[0],p[1],s[0],s[1]);if(d<cd){cd=d;cb=f}}p=s}}
-  GM.sel=best;GM.caiSel=cb;gm.draw();if(cb)caiCard(cb);else gmCard()}
+  if(best){gmChiudi(true);openDet(best);return}
+  GM.sel=null;GM.caiSel=cb;gm.draw();if(cb)caiCard(cb);else gmCard()}
 /* ===== catasto sentieri CAI (OSM2CAI / INFOMONT, dati OSM, licenza ODbL) ===== */
 const O2C='https://osm2cai.cai.it/api/v2/';
 async function caiCarica(){const W=gm.W,H=gm.H,q=[gm.fromScreen(0,0),gm.fromScreen(W,0),gm.fromScreen(0,H),gm.fromScreen(W,H)];
@@ -2207,7 +2292,7 @@ $('#rpeLista').onclick=async e=>{
 
 /* ===== scansione intelligente ===== */
 const SC={items:[],stop:false,busy:false,sel:new Set()};
-const SC_SKIP=/^(node_modules|\.git|\.svn|\$recycle\.bin|system volume information|windows|program files|program files \(x86\)|programdata|appdata|android|\.cache|cache|caches|temp|tmp|lost\+found|proc|sys|dev|\.trash|\.thumbnails|library|recovery|config\.msi)$/i;
+const SC_SKIP=/^(node_modules|\.git|\.svn|\$recycle\.bin|system volume information|windows|program files|program files \(x86\)|programdata|appdata|android|\.cache|cache|caches|temp|tmp|lost\+found|proc|sys|dev|\.trash|\.thumbnails|deleted|library|recovery|config\.msi)$/i;
 const yld=()=>new Promise(r=>setTimeout(r,0));
 async function* scWalk(h,pre,dep){if(dep>14||SC.stop)return;
   let it;try{it=h.values()}catch(e){return}
@@ -2220,7 +2305,7 @@ async function nativoFile(p,n,m){const tot=APP.dimensione(p),parts=[],N=768*1024
 async function* scWalkNat(dir,pre,dep){if(dep>16||SC.stop)return;let l;try{l=JSON.parse(APP.elenca(dir))}catch(e){return}
   for(const e of l){if(SC.stop)return;
     if(e.d){if(SC_SKIP.test(e.n)||(e.n[0]==='.'&&e.n.length>1))continue;yield*scWalkNat(dir+'/'+e.n,pre+e.n+'/',dep+1)}
-    else{const p=dir+'/'+e.n;yield{path:pre+e.n,size:e.s,get:()=>nativoFile(p,e.n,e.m)}}}}
+    else{const p=dir+'/'+e.n;yield{path:pre+e.n,nativePath:p,size:e.s,get:()=>nativoFile(p,e.n,e.m)}}}}
 async function scNativo(){if(!APP.permessoTuttiFile()){$('#scSt').textContent='Concedi «Accesso a tutti i file» a LolloGpx nella schermata che si apre, poi torna qui e riprova.';APP.chiediPermessoTuttiFile();return}
   let r=[];try{r=JSON.parse(APP.radici())}catch(e){}
   $('#scRoots').innerHTML=r.map((x,i)=>`<button class="btn sec" data-r="${i}">💾 ${esc(x.nome)}</button>`).join('')+'<input type="text" id="scCust" placeholder="Oppure un percorso, es. /storage/emulated/0/Download">'+'<button class="btn sec" id="scCustGo">Scansiona questo percorso</button>';
@@ -2229,22 +2314,28 @@ async function scNativo(){if(!APP.permessoTuttiFile()){$('#scSt').textContent='C
     if(!p)return;$('#scRoots').innerHTML='';scRun(scWalkNat(p,n+'/',0))}}
 async function* scFiles(f){for(const x of f){if(SC.stop)return;const p=x.webkitRelativePath||x.name,seg=p.split('/').slice(0,-1);
   if(seg.some(g=>SC_SKIP.test(g)))continue;yield{path:p,get:async()=>x}}}
-async function scAdd(path,blobFn,size,mod,zip){
+async function scAdd(path,blobFn,size,mod,zip,nativePath){
   if(SC.items.some(x=>x.path===path))return;
   try{const t=await(await blobFn()).text();if(!/<gpx[\s>]/i.test(t.slice(0,3000))&&!/<gpx[\s>]/i.test(t))return;
     const r=parseGPX(t,path.split('/').pop());const np=r.tracks.reduce((a,x)=>a+x.pts.length,0);if(!np&&!r.wpts.length)return;
-    SC.items.push({path,blob:blobFn,size,mod,zip,nome:r.nome||path.split('/').pop(),np,nt:r.tracks.length,nw:r.wpts.length,dist:r.stat&&r.stat.dist||0,h:hashRec(r),st:''})}catch(e){}}
+    SC.items.push({path,blob:blobFn,size,mod,zip,nativePath:zip?null:nativePath,nome:r.nome||path.split('/').pop(),np,nt:r.tracks.length,nw:r.wpts.length,dist:r.stat&&r.stat.dist||0,h:hashRec(r),st:''})}catch(e){}}
 async function scRun(gen){SC.stop=false;SC.busy=true;SC.sel.clear();$('#scTools').hidden=true;$('#scPick').disabled=true;$('#scStop').hidden=false;
   let nf=0,tr=0;const t0=Date.now();
   for await(const f of gen){nf++;const n=f.path.toLowerCase();
     if(f.size!=null&&(f.size<150||f.size>60e6)&&/\.gpx$/.test(n))continue;
-    if(/\.gpx$/.test(n)){let file;try{file=await f.get()}catch(e){continue}if(file.size<150||file.size>60e6)continue;tr++;await scAdd(f.path,async()=>f.get(),file.size,file.lastModified,false)}
+    if(/\.gpx$/.test(n)){let file;try{file=await f.get()}catch(e){continue}if(file.size<150||file.size>60e6)continue;tr++;await scAdd(f.path,async()=>f.get(),file.size,file.lastModified,false,f.nativePath)}
     else if(/\.zip$/.test(n)){if(f.size!=null&&(f.size>300e6||f.size<100))continue;let file;try{file=await f.get()}catch(e){continue}if(file.size>300e6)continue;
       try{const sub=await leggiZip(file);for(const z of sub){if(/\.gpx$/i.test(z.path)&&!/__macosx/i.test(z.path))await scAdd(f.path+'/'+z.path,z.blob,0,file.lastModified,true)}}catch(e){}}
     if(nf%25===0){$('#scSt').textContent='Esaminati '+nf+' file · trovati '+SC.items.length+' GPX · '+((Date.now()-t0)/1000|0)+' s · '+f.path.slice(-60);await yld()}
     if(SC.items.length>=5000){SC.stop=true}}
   SC.busy=false;$('#scPick').disabled=false;$('#scStop').hidden=true;scClassifica();
-  $('#scSt').textContent=(SC.stop&&SC.items.length<5000?'Fermato. ':'Fatto. ')+nf+' file esaminati, '+SC.items.length+' GPX trovati'+(SC.items.length>=5000?' (limite 5000)':'')+'.'}
+  let collegati=0;
+  for(const rec of S.recs.filter(r=>!r.sourcePath)){
+    const candidati=SC.items.filter(x=>x.nativePath&&x.h===hashRec(rec));
+    if(candidati.length!==1)continue;
+    rec.sourcePath=candidati[0].nativePath;try{await DB.put(rec);collegati++}catch(e){delete rec.sourcePath}
+  }
+  $('#scSt').textContent=(SC.stop&&SC.items.length<5000?'Fermato. ':'Fatto. ')+nf+' file esaminati, '+SC.items.length+' GPX trovati'+(collegati?' · '+collegati+' file originali collegati':'')+(SC.items.length>=5000?' (limite 5000)':'')+'.'}
 function scClassifica(){const lib=new Set(S.recs.map(hashRec)),vis=new Set();
   SC.items.sort((a,b)=>a.path.localeCompare(b.path,'it'));
   for(const x of SC.items){x.st=lib.has(x.h)?'lib':vis.has(x.h)?'dup':'new';vis.add(x.h)}
@@ -2269,7 +2360,7 @@ $('#scNew').onclick=()=>{SC.sel=new Set(SC.items.map((x,i)=>x.st==='new'?i:-1).f
 $('#scNone').onclick=()=>{SC.sel.clear();scMostra()};
 $('#scList').onclick=e=>{const it=e.target.closest('.it');if(!it)return;const i=+it.dataset.i,cb=it.querySelector('input');if(e.target!==cb)cb.checked=!cb.checked;cb.checked?SC.sel.add(i):SC.sel.delete(i)};
 $('#scGo').onclick=async()=>{if(!SC.sel.size){toast('Seleziona almeno un file');return}
-  const v=[...SC.sel].map(i=>SC.items[i]).map(x=>({path:x.path,blob:x.blob}));$('#scSt').textContent='Importo '+v.length+' GPX…';
+  const v=[...SC.sel].map(i=>SC.items[i]).map(x=>({path:x.path,nativePath:x.nativePath,blob:x.blob}));$('#scSt').textContent='Importo '+v.length+' GPX…';
   try{await importaVoci(v);$('#scm').hidden=true}catch(e){$('#scSt').textContent='Errore: '+e.message}};
 /* ===== Dropbox ===== */
 const DBX={tok:()=>{try{return sessionStorage.getItem('dbx_tok')}catch(e){return null}},
@@ -2324,7 +2415,7 @@ $('#selbar').onclick=async e=>{
   else if(a==='merge')await unisciSel(L);
   else if(a==='exp')await esportaRecs(L);
   else if(a==='share')await condividiMolte(L);
-  else if(a==='del'){if(await conferma(`Eliminare ${L.length} tracce dalla libreria?`,'Elimina')){for(const r of L)await DB.del(r.id);S.recs=S.recs.filter(r=>!L.includes(r));S.sel=[];renderLib();toast('Eliminate')}}};
+  else if(a==='del'){if(L.length&&await conferma(`Spostare ${L.length} GPX in Deleted?`,'Sposta'))await spostaInDeleted(L)}};
 $('#bExpAll').onclick=()=>esportaRecs(S.recs.slice());
 function aiUI(){const c=aiCfg();$('#aiP').value=c.p;$('#aiM').value=c.m;$('#aiU').value=c.u;$('#aiK').value=c.k;$('#aiR').checked=c.r;$('#aiM').placeholder='Modello (vuoto = '+(AIDEF[c.p]||'a scelta')+')'}
 $('#aiP').onchange=()=>{$('#aiM').placeholder='Modello (vuoto = '+(AIDEF[$('#aiP').value]||'a scelta')+')'};
@@ -2339,7 +2430,7 @@ $('#quick').onclick=e=>{const b=e.target.closest('[data-q]');if(!b||!cur)return;
 
 /* ===== avvio ===== */
 (async()=>{
-  try{await DB.open();S.recs=await DB.all();S.recs.forEach(r=>{r.wpts=r.wpts||[];r.tags=r.tags||[];r.foto=r.foto||[];r.commenti=r.commenti||[];if(!r.stat)r.stat=calcStats(r)})}
+  try{await DB.open();S.recs=await DB.all();S.deleted=(await DB.deleted()).sort((a,b)=>a.deletedAt-b.deletedAt);S.recs.forEach(r=>{r.wpts=r.wpts||[];r.tags=r.tags||[];r.foto=r.foto||[];r.commenti=r.commenti||[];if(!r.stat)r.stat=calcStats(r)})}
   catch(e){$('#list').innerHTML='<div class="card warn">Archivio del browser non disponibile: '+esc(e.message)+'. Apri l\'app da Chrome (non in navigazione privata).</div>'}
   $('#fOrd').value=LSg('lg_ord')||'nome';
   renderLib();
