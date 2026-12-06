@@ -388,6 +388,8 @@ a{color:var(--prim)}
       <label>Livello sovrapposto<select id="gmOver" aria-label="Livello sovrapposto"></select></label>
       <label class="opacity-ctl" id="gmOpacity" hidden>Visibilità <input id="gmOpacityRange" type="range" min="0" max="100" step="1" aria-label="Visibilità del livello sovrapposto"><output id="gmOpacityVal" for="gmOpacityRange">100%</output></label>
       <label>Colori percorsi<select id="gmCol"><option value="">Per percorso</option><option value="diff">Per difficoltà</option></select></label>
+      <label><input type="checkbox" id="gmShowRte"> Mostra percorsi RTE</label>
+      <div class="sub">I GPX che contengono solo RTE restano visibili.</div>
       <div class="menu-actions"><button class="btn sec" id="gmCai" type="button">🥾 Sentieri CAI qui</button><button class="btn sec" id="gmZf" type="button">⤢ Mostra tutti</button></div>
       <div id="gmLeg" hidden></div>
     </div>
@@ -516,9 +518,10 @@ function calcStats(rec){
     if(x.t0!=null)s.t0=s.t0==null?x.t0:Math.min(s.t0,x.t0)}
   return s;
 }
-function bbox(rec){let a=90,b=180,c=-90,d=-180,ok=false;
+function visibleTracks(rec){const tracks=rec.tracks.filter(t=>!t.rte);return S.showRte||!tracks.length?rec.tracks:tracks}
+function bbox(rec,visible=false){let a=90,b=180,c=-90,d=-180,ok=false;
   const f=p=>{ok=true;if(p[0]<a)a=p[0];if(p[0]>c)c=p[0];if(p[1]<b)b=p[1];if(p[1]>d)d=p[1]};
-  rec.tracks.forEach(t=>t.pts.forEach(f));rec.wpts.forEach(f);return ok?[a,b,c,d]:null}
+  (visible?visibleTracks(rec):rec.tracks).forEach(t=>t.pts.forEach(f));rec.wpts.forEach(f);return ok?[a,b,c,d]:null}
 function dp(pts,tol){
   const n=pts.length;if(n<3)return pts.slice();
   const kx=R*Math.cos(pts[0][0]*rad)*rad,ky=R*rad,X=pts.map(p=>p[1]*kx),Y=pts.map(p=>p[0]*ky);
@@ -706,7 +709,7 @@ class Mappa{
 }
 
 /* ===== stato ===== */
-const S={recs:[],tag:'',sel:[],selMode:false,aiOut:null,open:new Set(['dati','info','foto','cmt']),base:LSg('lg_base')||'topo',over:OVER[LSg('lg_over')]?LSg('lg_over'):'',coords:LSg('lg_show_coords')==='1'};
+const S={recs:[],tag:'',sel:[],selMode:false,aiOut:null,open:new Set(['dati','info','foto','cmt']),base:LSg('lg_base')||'topo',over:OVER[LSg('lg_over')]?LSg('lg_over'):'',coords:LSg('lg_show_coords')==='1',showRte:LSg('lg_show_rte')==='1'};
 let cur=null,map=null;
 function overlayOpacity(key){const v=LSg('lg_overlay_opacity_'+key);return v!==null&&Number.isFinite(Number(v))?Math.max(0,Math.min(1,Number(v)/100)):(OVER[key]?.a??1)}
 function aggiornaOpacita(m,pref){
@@ -908,12 +911,13 @@ function filtrate(f=filtriLibreria()){
   return L.sort(k);
 }
 function thumb(cv,rec){
-  const c=cv.getContext('2d'),W=cv.width,H=cv.height;c.clearRect(0,0,W,H);const b=bbox(rec);if(!b)return;
+  const c=cv.getContext('2d'),W=cv.width,H=cv.height;c.clearRect(0,0,W,H);const b=bbox(rec,true);if(!b)return;
+  const vis=visibleTracks(rec);
   const kx=Math.cos((b[0]+b[2])/2*rad),w=(b[3]-b[1])*kx||1e-6,h=(b[2]-b[0])||1e-6,s=Math.min((W-10)/w,(H-10)/h);
   const X=p=>W/2+((p[1]-(b[1]+b[3])/2)*kx)*s,Y=p=>H/2-(p[0]-(b[0]+b[2])/2)*s;
   c.lineJoin='round';c.lineWidth=2;
-  rec.tracks.forEach((t,i)=>{c.strokeStyle=PAL[i%PAL.length];c.beginPath();const st=Math.max(1,Math.floor(t.pts.length/250));
-    for(let j=0;j<t.pts.length;j+=st){const p=t.pts[j];j?c.lineTo(X(p),Y(p)):c.moveTo(X(p),Y(p))}c.stroke()});
+  rec.tracks.forEach((t,i)=>{if(!vis.includes(t))return;c.strokeStyle=PAL[i%PAL.length];c.setLineDash(t.rte?[4,3]:[]);c.beginPath();const st=Math.max(1,Math.floor(t.pts.length/250));
+    for(let j=0;j<t.pts.length;j+=st){const p=t.pts[j];j?c.lineTo(X(p),Y(p)):c.moveTo(X(p),Y(p))}c.stroke();c.setLineDash([])});
   c.fillStyle=css('--acc');rec.wpts.slice(0,30).forEach(w=>{c.beginPath();c.arc(X([w.lat,w.lon]),Y([w.lat,w.lon]),2.5,0,7);c.fill()});
 }
 function renderLib(){
@@ -952,13 +956,13 @@ const curTrack=()=>cur.rec.tracks[cur.ti]||{pts:[],name:''};
 function prep(){const t=curTrack();cur.cum=cumul(t.pts);cur.sm=smooth(t.pts);if(cur.cur>=t.pts.length)cur.cur=null}
 function openDet(rec,tmp){
   chiudiMenuMappa();
-  cur={rec,ti:0,cur:null,undo:[]};S.aiOut=null;if(tmp)rec.tmp=true;
+  cur={rec,ti:Math.max(0,rec.tracks.findIndex(t=>!t.rte)),cur:null,undo:[]};S.aiOut=null;if(tmp)rec.tmp=true;
   const was=!$('#det').hidden;$('#det').hidden=false;if(!WIDE.matches)document.body.style.overflow='hidden';was?history.replaceState({det:1},''):history.pushState({det:1},'');
   if(!map){map=new Mappa($('#mapc'));map.onRot=()=>disegnaNord(map,'#cmpN');map.onDraw=()=>aggiornaCoordinate(map,'detCoord');map.onTap=mapTap;map.layers.push(drawLayers)}
   map.over=S.over;$('#overSel').value=S.over;aggiornaOpacita(map,'det');aggiornaCoordinate(map,'detCoord');
   map.base=S.base;$('#baseSel').value=S.base;
   prep();$('#dTit').textContent=rec.nome;
-  requestAnimationFrame(()=>{map.size();map.fit(bbox(rec));drawProf()});
+  requestAnimationFrame(()=>{map.size();map.fit(bbox(rec,true));drawProf()});
   renderTrSel();renderBody();$('.scroll').scrollTop=0;
 }
 function closeDet(pop){
@@ -969,7 +973,9 @@ function closeDet(pop){
 }
 function drawLayers(c,m){
   if(!cur)return;const rec=cur.rec;
+  const vis=visibleTracks(rec);
   rec.tracks.forEach((t,ti)=>{
+    if(!vis.includes(t))return;
     const sel=ti===cur.ti,pts=t.pts;if(!pts.length)return;
     const xy=[];let lx=-1e9,ly=-1e9;
     for(let i=0;i<pts.length;i++){const q=m.sc(pts[i][0],pts[i][1]);if(i&&i<pts.length-1&&Math.abs(q[0]-lx)+Math.abs(q[1]-ly)<1.5)continue;xy.push(q);lx=q[0];ly=q[1]}
@@ -1026,7 +1032,15 @@ function profPointer(e){
   while(a<b){const m=(a+b)>>1;if(c[m]<dd)a=m+1;else b=m}setCursor(a,false);
 }
 function renderTrSel(){
-  const T=cur.rec.tracks;$('#trSel').innerHTML=T.length>1?`<select id="selT">${T.map((t,i)=>`<option value="${i}" ${i===cur.ti?'selected':''}>${esc(t.name)}${t.rte?' (percorso)':''} – ${t.pts.length} punti</option>`).join('')}</select>`:'';
+  const T=cur.rec.tracks,V=visibleTracks(cur.rec),hasRte=T.some(t=>t.rte),hasTrk=T.some(t=>!t.rte);
+  $('#trSel').innerHTML=(hasRte&&hasTrk?`<label class="sub" style="display:block;margin-bottom:8px"><input type="checkbox" id="showRte" ${S.showRte?'checked':''}> Mostra percorsi RTE (linea tratteggiata)</label>`:hasRte?'<div class="sub" style="margin-bottom:8px">Questo GPX contiene solo un percorso RTE.</div>':'')+
+    (V.length>1?`<select id="selT">${T.map((t,i)=>V.includes(t)?`<option value="${i}" ${i===cur.ti?'selected':''}>${esc(t.name)}${t.rte?' (percorso RTE)':' (traccia TRK)'} – ${t.pts.length} punti</option>`:'').join('')}</select>`:'');
+}
+function setShowRte(on){
+  S.showRte=on;LSs('lg_show_rte',on?'1':'0');
+  if(cur&&!visibleTracks(cur.rec).includes(curTrack())){cur.ti=Math.max(0,cur.rec.tracks.findIndex(t=>!t.rte));cur.cur=null;prep();renderBody();drawProf();$('#cinfo').textContent='Tocca la mappa o il profilo per scegliere un punto.'}
+  if(cur){renderTrSel();map.fit(bbox(cur.rec,true))}
+  renderLib();GM.simp=new WeakMap();if(gm){$('#gmShowRte').checked=on;gm.draw()}
 }
 function kv(a,b){return `<div><span>${a}</span><b>${b}</b></div>`}
 function det(k,tit,inner){return `<details data-k="${k}" ${S.open.has(k)?'open':''}><summary>${tit}</summary>${inner}</details>`}
@@ -1501,8 +1515,8 @@ $('#overSel').onchange=e=>{S.over=e.target.value;LSs('lg_over',S.over);if(map){m
 $('#baseSel').onchange=e=>{S.base=e.target.value;LSs('lg_base',S.base);map.base=e.target.value;map.ok=0;map.err=0;map.draw()};
 $('#cmp').onclick=()=>scegliNord(map);
 $('#zd').onclick=()=>offApri();
-$('#zi').onclick=()=>map.zoomBy(1);$('#zo').onclick=()=>map.zoomBy(-1);$('#zf').onclick=()=>{map.fit(bbox(cur.rec))};
-$('#trSel').onchange=e=>{cur.ti=+e.target.value;cur.cur=null;prep();renderBody();map.draw();drawProf();$('#cinfo').textContent='Tocca la mappa o il profilo per scegliere un punto.'};
+$('#zi').onclick=()=>map.zoomBy(1);$('#zo').onclick=()=>map.zoomBy(-1);$('#zf').onclick=()=>{map.fit(bbox(cur.rec,true))};
+$('#trSel').onchange=e=>{if(e.target.id==='showRte'){setShowRte(e.target.checked);return}if(e.target.id!=='selT')return;cur.ti=+e.target.value;cur.cur=null;prep();renderBody();map.draw();drawProf();$('#cinfo').textContent='Tocca la mappa o il profilo per scegliere un punto.'};
 $('#prof').addEventListener('pointerdown',e=>{e.target.setPointerCapture(e.pointerId);profPointer(e)});
 $('#prof').addEventListener('pointermove',e=>{if(e.buttons||e.pointerType==='mouse')profPointer(e)});
 $('#dBody').addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;try{await azione(b.dataset.act,b)}catch(x){toast('Errore: '+x.message,5000)}});
@@ -1851,7 +1865,7 @@ const gmCol=r=>{if(GM.mode==='diff')return DCOL[dCod(r)]||'#9e9e9e';let h=0;for(
 function gmLeg(){const e=$('#gmLeg');if(GM.mode!=='diff'){e.hidden=true;return}const n={};GM.recs.forEach(r=>{const c=dCod(r)||'?';n[c]=(n[c]||0)+1});
   e.hidden=false;e.innerHTML=[...DORD,'?'].filter(k=>n[k]).map(k=>`<div><i style="background:${DCOL[k]||'#9e9e9e'}"></i>${k==='?'?'non indicata':k} (${n[k]})</div>`).join('')}
 function gmPts(r){let v=GM.simp.get(r);if(v)return v;
-  v=r.tracks.filter(t=>t.pts.length>1).map(t=>{let p=t.pts;if(p.length>3000){const k=Math.ceil(p.length/3000);p=p.filter((_,i)=>i%k===0||i===p.length-1)}return dp(p,15).map(q=>[q[0],q[1]])});
+  v=visibleTracks(r).filter(t=>t.pts.length>1).map(t=>{let p=t.pts;if(p.length>3000){const k=Math.ceil(p.length/3000);p=p.filter((_,i)=>i%k===0||i===p.length-1)}return{pts:dp(p,15).map(q=>[q[0],q[1]]),rte:!!t.rte}});
   GM.simp.set(r,v);return v}
 const SDA_COL={4:'#c62828',3:'#ef6c00',2:'#f9a825',1:'#9e9e9e'};
 function gmDrawCai(c,m){if(!GM.cai.length)return;c.save();c.setLineDash([7,5]);c.lineCap='round';
@@ -1862,16 +1876,17 @@ function gmDrawCai(c,m){if(!GM.cai.length)return;c.save();c.setLineDash([7,5]);c
 function gmDraw(c,m){const dpr=1;gmDrawCai(c,m);
   const vis=r=>{return true};
   const paint=(r,sel)=>{const col=sel?'#ff2d2d':gmCol(r);
-    for(const pl of gmPts(r)){const xy=pl.map(q=>m.sc(q[0],q[1]));
+    for(const pl of gmPts(r)){const xy=pl.pts.map(q=>m.sc(q[0],q[1]));
       if(!xy.some(q=>q[0]>-50&&q[0]<m.W+50&&q[1]>-50&&q[1]<m.H+50)&&xy.length<3)continue;
+      c.setLineDash(pl.rte?[9,7]:[]);
       c.lineJoin='round';c.lineCap='round';c.beginPath();xy.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));
       c.strokeStyle='rgba(255,255,255,.9)';c.lineWidth=sel?7:5;c.stroke();c.strokeStyle=col;c.lineWidth=sel?4:2.6;c.stroke();
-      const a=xy[0];c.fillStyle='#2e7d32';c.beginPath();c.arc(a[0],a[1],sel?6:3.5,0,7);c.fill();c.strokeStyle='#fff';c.lineWidth=1.5;c.stroke()}};
+      c.setLineDash([]);const a=xy[0];c.fillStyle='#2e7d32';c.beginPath();c.arc(a[0],a[1],sel?6:3.5,0,7);c.fill();c.strokeStyle='#fff';c.lineWidth=1.5;c.stroke()}};
   for(const r of GM.recs)if(r!==GM.sel)paint(r,false);
   if(GM.sel)paint(GM.sel,true)}
 function gmDist(px,py,ax,ay,bx,by){const dx=bx-ax,dy=by-ay,l=dx*dx+dy*dy;let t=l?((px-ax)*dx+(py-ay)*dy)/l:0;t=Math.max(0,Math.min(1,t));return Math.hypot(px-ax-t*dx,py-ay-t*dy)}
 function gmTap(x,y){let best=null,bd=18;
-  for(const r of GM.recs)for(const pl of gmPts(r)){let p=null;for(const q of pl){const s=gm.sc(q[0],q[1]);if(p){const d=gmDist(x,y,p[0],p[1],s[0],s[1]);if(d<bd){bd=d;best=r}}p=s}}
+  for(const r of GM.recs)for(const pl of gmPts(r)){let p=null;for(const q of pl.pts){const s=gm.sc(q[0],q[1]);if(p){const d=gmDist(x,y,p[0],p[1],s[0],s[1]);if(d<bd){bd=d;best=r}}p=s}}
   let cb=null,cd=16;if(!best)for(const f of GM.cai)for(const l of f.lines){let p=null;for(const q of l){const s=gm.sc(q[0],q[1]);if(p){const d=gmDist(x,y,p[0],p[1],s[0],s[1]);if(d<cd){cd=d;cb=f}}p=s}}
   GM.sel=best;GM.caiSel=cb;gm.draw();if(cb)caiCard(cb);else gmCard()}
 /* ===== catasto sentieri CAI (OSM2CAI / INFOMONT, dati OSM, licenza ODbL) ===== */
@@ -1917,7 +1932,7 @@ function gmCard(){const e=$('#gmCard'),r=GM.sel;if(!r){e.hidden=true;return}
   const st=r.stat||{};e.hidden=false;
   e.innerHTML=`<div><b>${esc(r.nome)}</b><small>${esc(r.luogo||'')}</small><small>${st.dist?(st.dist/1000).toFixed(1)+' km':''}${st.up?' · ↑ '+Math.round(st.up)+' m':''}${r.attivita?' · '+esc(r.attivita):''}</small></div><button class="btn" id="gmOpen">Apri</button>`;
   $('#gmOpen').onclick=()=>{const rr=r;$('#gm').hidden=true;openDet(rr)}}
-function gmFit(){const L=GM.recs.map(bbox).filter(Boolean);if(GM.esplora){centraZonaMappa();return}
+function gmFit(){const L=GM.recs.map(r=>bbox(r,true)).filter(Boolean);if(GM.esplora){centraZonaMappa();return}
   if(!L.length){gm.lat=45.05;gm.lon=7.3;gm.z=9;gm.draw();return}
   gm.fit([Math.min(...L.map(b=>b[0])),Math.min(...L.map(b=>b[1])),Math.max(...L.map(b=>b[2])),Math.max(...L.map(b=>b[3]))])}
 function centraZonaMappa(){
@@ -1945,8 +1960,8 @@ function gmApri(zona=$('#fZona').value,livello=''){
     $('#gmBase').innerHTML=h;$('#gmOver').innerHTML='<option value="">+ Livello sopra: nessuno</option>'+Object.keys(OVER).map(k=>`<option value="${k}">+ ${OVER[k].lab}</option>`).join('');
     $('#gmBase').onchange=e=>{S.base=e.target.value;LSs('lg_base',S.base);gm.base=S.base;gm.ok=0;gm.err=0;gm.draw()};
     $('#gmOver').onchange=e=>{S.over=e.target.value;LSs('lg_over',S.over);gm.over=S.over;aggiornaOpacita(gm,'gm');gm.draw()};
-    $('#gmCai').onclick=caiCarica;$('#gmCol').onchange=e=>{GM.mode=e.target.value;LSs('lg_gmcol',GM.mode);gmLeg();gm.draw()};$('#gmCmp').onclick=()=>scegliNord(gm);$('#gmZi').onclick=()=>gm.zoomBy(1);$('#gmZo').onclick=()=>gm.zoomBy(-1);$('#gmZf').onclick=gmFit}
-  GM.mode=LSg('lg_gmcol')||'';$('#gmCol').value=GM.mode;gmLeg();gm.base=S.base;gm.over=livello||S.over;$('#gmBase').value=S.base;$('#gmOver').value=gm.over;aggiornaOpacita(gm,'gm');aggiornaCoordinate(gm,'gmCoord');
+    $('#gmCai').onclick=caiCarica;$('#gmCol').onchange=e=>{GM.mode=e.target.value;LSs('lg_gmcol',GM.mode);gmLeg();gm.draw()};$('#gmShowRte').onchange=e=>setShowRte(e.target.checked);$('#gmCmp').onclick=()=>scegliNord(gm);$('#gmZi').onclick=()=>gm.zoomBy(1);$('#gmZo').onclick=()=>gm.zoomBy(-1);$('#gmZf').onclick=gmFit}
+  GM.mode=LSg('lg_gmcol')||'';$('#gmCol').value=GM.mode;$('#gmShowRte').checked=S.showRte;gmLeg();gm.base=S.base;gm.over=livello||S.over;$('#gmBase').value=S.base;$('#gmOver').value=gm.over;aggiornaOpacita(gm,'gm');aggiornaCoordinate(gm,'gmCoord');
   gm.size();gmFit()}
 function gmChiudi(fromPop){if($('#gm').hidden)return;mostraMenuMappa('gm',false);$('#gm').hidden=true;if(!fromPop&&history.state&&history.state.gm)history.back()}
 $('#bMap').onclick=()=>gmApri();$('#gmBack').onclick=()=>gmChiudi();

@@ -2,9 +2,11 @@
 
 Libreria GPX: catasto sentieri CAI, rete RPE Piemonte, difficoltà T/E/EE/EEA, mappe offline by Lollo ®2026
 
-Versione: **2.8.0**.
+Versione: **2.8.1**.
 
 La mappa è in primo piano: apri «☰ Mappa» per scegliere base, livello, trasparenza, colori, sentieri CAI e inquadratura. In basso a destra restano le coordinate se attivate. I comandi di zoom e la bussola sono sempre disponibili. Nella scheda GPX la mappa usa il 70% dell'altezza dello schermo sul telefono e il 76% su PC. Su PC la scheda occupa tutto lo schermo; il profilo e le informazioni restano raggiungibili scorrendo. La freccia in alto torna alla libreria.
+
+Nella scheda GPX si vedono inizialmente solo le tracce TRK. Se nel file è presente anche un percorso RTE, attiva «Mostra percorsi RTE (linea tratteggiata)» sotto la mappa. Lo stesso interruttore è in «☰ Mappa» nella mappa generale. La scelta viene ricordata sul dispositivo. I GPX che contengono solo RTE restano visibili. La visualizzazione non modifica i dati: esportazione e backup conservano entrambi gli elementi.
 
 In Config puoi attivare le coordinate del centro della mappa (latitudine e longitudine). Quando selezioni un livello sovrapposto compare un cursore da 0% a 100% per regolarne la visibilità. La regolazione è ricordata separatamente per ciascun livello e funziona su entrambe le mappe.
 
