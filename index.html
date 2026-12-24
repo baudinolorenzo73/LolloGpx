@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#10231c">
-<meta name="lollogpx-version" content="4.0.14">
+<meta name="lollogpx-version" content="4.0.15">
 <script src="versione.js"></script>
 <title>LolloGpx alpha</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -60,12 +60,46 @@ small.mut{opacity:.82}.badge{background:#e86a17;border-radius:999px;padding:1px 
 #profile{width:100%;height:110px;background:rgba(255,255,255,.10);border-radius:12px}
 .track .meta{display:block;opacity:.85;margin-top:2px}.track input[type=checkbox]{transform:scale(1.15)}
 @media(max-width:640px){#panel{left:10px;right:10px;top:auto;bottom:64px;width:auto;height:64vh}#layers{display:none}#layers.show{display:flex;top:66px}#top .name{max-width:34vw}#bottom .btn{padding:6px 7px;font-size:12px}}
+
+/* alpha.15: interfaccia come screenshot prova alpha.12 */
+#top,#bottom{display:none!important}
+#layers{display:none!important}#layers.show{display:flex!important;right:184px;top:92px;z-index:1160}
+#tools{left:8px;top:92px;width:66px;background:rgba(18,22,20,.95);border:1px solid rgba(255,255,255,.14);border-radius:19px;padding:6px;gap:4px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+#tools button{width:54px;height:55px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:transparent;border:0;border-radius:14px;color:#fff;font-size:11px;font-weight:650}
+#tools button .ico{font-size:20px;line-height:1}
+#tools button.on{background:#ef6c1a;color:#fff}
+#cutBtn,#joinBtn,#reverseBtn,#tools [data-tool="assisted"]{display:none!important}
+#modeBar{left:82px;top:92px;background:rgba(18,22,20,.92);border-radius:999px}
+#hudTitle{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:1002;background:rgba(18,22,20,.88);color:#fff;border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:8px 14px;font-weight:750;font-size:13px;max-width:62vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 6px 20px rgba(0,0,0,.28)}
+#rightStack{position:fixed;right:8px;top:92px;z-index:1002;width:168px;display:flex;flex-direction:column;gap:8px}
+.stackCard{display:flex;align-items:center;gap:10px;text-align:left;background:rgba(18,22,20,.94);color:#fff;border:1.5px solid #ef6c1a;border-radius:17px;padding:10px 12px;box-shadow:0 8px 22px rgba(0,0,0,.30)}
+.stackCard b{display:block;font-size:20px;line-height:1.05}.stackCard small{display:block;color:#b9beb9;font-size:13px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:112px}
+.stackIco{font-size:22px;color:#ef6c1a}.stackCard.pro{border-color:#8e6cc8}.stackCard.pro .stackIco{color:#b79ced}
+.stackCard.twins{border-color:#d94b3d}.stackCard.twins .stackIco{color:#ff7a6b}
+.stackCard.pwa{border-color:#4c8a5a}.stackCard.pwa .stackIco{color:#8fd19b}
+.stackCard.download{background:#ef6c1a;border-color:#ef6c1a;align-items:flex-start}.stackCard.download b{font-size:21px}.stackCard.download small{color:#fff;white-space:normal;line-height:1.25}
+#mapControls{position:fixed;right:8px;top:59vh;z-index:1002;display:flex;flex-direction:column;gap:7px}
+#mapControls button{width:49px;height:49px;border-radius:50%;background:rgba(18,22,20,.94);color:#fff;border:1px solid rgba(255,255,255,.16);font-size:20px;box-shadow:0 6px 18px rgba(0,0,0,.30)}
+#mapControls button.square{border-radius:13px}
+#hudCoords{position:fixed;left:82px;bottom:76px;z-index:1002;background:rgba(18,22,20,.92);color:#fff;border-radius:12px;padding:9px 12px;font-size:13px;font-weight:650}
+#hudStatus{position:fixed;left:50%;bottom:76px;transform:translateX(-18%);z-index:1003;background:rgba(18,22,20,.95);color:#fff;border-radius:999px;padding:11px 18px;font-weight:750;font-size:15px;box-shadow:0 8px 22px rgba(0,0,0,.32)}
+#hudStatus:before{content:"●";color:#ef6c1a;margin-right:8px}
+#hudStats{position:fixed;left:82px;bottom:18px;z-index:1002;background:rgba(18,22,20,.94);color:#fff;border-radius:999px;padding:13px 18px;font-size:18px;font-weight:800}
+#hudActions{position:fixed;right:8px;bottom:14px;z-index:1003;display:flex;gap:8px}
+#hudActions button{border:0;border-radius:15px;padding:14px 18px;font-size:17px;font-weight:800;color:#fff;background:rgba(55,61,58,.96);box-shadow:0 8px 22px rgba(0,0,0,.32)}
+#hudLibrary{background:#ef6c1a!important;position:relative}
+#hudCount{position:absolute;top:-9px;right:-5px;background:#2e7d32;color:#fff;border:2px solid #fff;border-radius:999px;min-width:24px;height:24px;line-height:20px;font-size:13px}
+.leaflet-control-zoom{display:none!important}
+.leaflet-control-attribution{background:rgba(18,22,20,.88)!important;color:#d8dcd8!important;border-radius:12px 0 0 0;padding:7px 9px!important;max-width:52vw;text-align:right}
+.leaflet-control-attribution a{color:#fff!important}
+#panel{top:66px;bottom:76px}
+@media(max-width:640px){#rightStack{width:154px;top:86px}.stackCard{padding:9px 10px}.stackCard b{font-size:18px}.stackCard.download b{font-size:19px}#tools{top:86px}#hudTitle{max-width:54vw;font-size:12px}#hudCoords{left:80px;bottom:74px;font-size:11px;padding:8px}#hudStatus{bottom:74px;font-size:13px;padding:10px 14px;transform:translateX(-8%)}#hudStats{left:80px;font-size:15px;padding:12px 14px}#hudActions button{font-size:15px;padding:13px 14px}#mapControls{top:57vh}}
 </style>
 </head>
 <body>
 <div id="map"></div>
 <div id="top" class="glass">
-  <div class="title">LolloGpx <small>alpha.14</small></div>
+  <div class="title">LolloGpx <small>alpha.15</small></div>
   <div class="name" id="trackName">Nessuna traccia</div>
   <div class="stats" id="stats"></div>
   <button class="btn" id="libBtn">Libreria</button>
@@ -94,6 +128,18 @@ small.mut{opacity:.82}.badge{background:#e86a17;border-radius:999px;padding:1px 
   <label><input type="checkbox" id="cycling"> Ciclabili</label><label><input type="checkbox" id="shade"> Ombreggiatura</label><label>Opacità livelli <input type="range" id="overlayOpacity" min="20" max="100" value="75"></label>
 </div>
 
+
+<div id="hudTitle">LolloGpx alpha.15</div>
+<div id="rightStack">
+ <button class="stackCard" id="stackMap"><span class="stackIco">▱</span><span><b>Mappa</b><small id="stackMapSub">Topografica</small></span></button>
+ <button class="stackCard pro" id="stackPro"><span class="stackIco">✦</span><span><b>Pro</b><small>Cosa manca</small></span></button>
+ <button class="stackCard twins" id="stackTwins"><span class="stackIco">▣</span><span><b>Gemelle</b><small>e Varianti</small></span></button>
+ <button class="stackCard pwa" id="stackPwa"><span class="stackIco">▯</span><span><b>PWA</b><small>alpha.15</small></span></button>
+ <button class="stackCard download" id="stackDownload"><span class="stackIco" style="color:#fff">⇩</span><span><b>Scarica<br>PWA<br>ZIP</b><small>LolloGpx-PWA-alpha.zip</small></span></button>
+</div>
+<div id="mapControls"><button id="compassBtn" title="Nord">◎<br><small style="font-size:11px">N</small></button><button id="locateBtn" class="square" title="Posizione">⌖</button><button id="zoomInBtn" class="square">+</button><button id="zoomOutBtn" class="square">−</button></div>
+<div id="hudCoords">◎ --</div><div id="hudStatus">Mano</div><div id="hudStats">-- km · D+ -- m</div>
+<div id="hudActions"><button id="hudLibrary">▭ Libreria<span id="hudCount">0</span></button><button id="hudTools">Strumenti</button></div>
 <aside id="panel" class="glass">
  <div class="tabs">
   <button data-tab="libreria" class="on">Libreria</button><button data-tab="modifica">Modifica</button><button data-tab="mappe">Mappe</button><button data-tab="online">Online</button><button data-tab="pro">Pro</button><button data-tab="gemelle">Gemelle</button><button data-tab="pwa">PWA</button><button id="panelClose">×</button>
@@ -174,7 +220,7 @@ small.mut{opacity:.82}.badge{background:#e86a17;border-radius:999px;padding:1px 
   <h2>PWA e pubblicazione</h2>
   <div id="pwaStatus" class="card"></div>
   <div class="row"><button class="btn" id="installBtn2">Installa app</button><button class="btn" id="clearCacheBtn">Pulisci cache app</button></div>
-  <div class="card"><b>Versione</b><br>4.0.0-alpha.14 · by Lollo ®2026<br><small class="mut">Pubblicabile con Pubblica su baudinolorenzo73/LolloGpx. Dopo la prima apertura online, app e libreria restano usabili offline.</small></div>
+  <div class="card"><b>Versione</b><br>4.0.0-alpha.15 · by Lollo ®2026<br><small class="mut">Pubblicabile con Pubblica su baudinolorenzo73/LolloGpx. Dopo la prima apertura online, app e libreria restano usabili offline.</small></div>
  </section>
 </aside>
 
@@ -326,7 +372,7 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;
 $('installBtn').onclick=async()=>{if(!deferredInstall)return;deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;$('installBtn').style.display='none'};
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js');
 
-// --- alpha.14: pannelli della prova ---
+// --- alpha.15: pannelli della prova ---
 const checkedTracks=new Set();let future=[],lassoSel=[],lassoRect=null,lassoStart=null;
 function openPanel(tab){$('panel').classList.add('open');if(tab)showTab(tab);drawProfile();updatePwaStatus()}
 function showTab(tab){document.querySelectorAll('.tabs [data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));document.querySelectorAll('.tabpage').forEach(p=>p.classList.toggle('on',p.id==='tab-'+tab));if(tab==='modifica')drawProfile();if(tab==='pwa')updatePwaStatus()}
@@ -379,7 +425,7 @@ function renderLibrary(){const q=$('search').value.toLowerCase(),fv=$('filterVal
  $('libBtn').innerHTML='Libreria'+(checkedTracks.size?' <span class="badge">'+checkedTracks.size+'</span>':'');}
 $('search').oninput=renderLibrary;$('filterValley').onchange=renderLibrary;
 function gpxXml(t){const segXml=t.segments.map(seg=>'<trkseg>'+seg.map(p=>'<trkpt lat="'+p[0]+'" lon="'+p[1]+'">'+(p[2]?'<ele>'+p[2]+'</ele>':'')+'</trkpt>').join('')+'</trkseg>').join('');
- return '<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="LolloGpx alpha.14" xmlns="http://www.topografix.com/GPX/1/1"><metadata><name>'+esc(t.name)+'</name></metadata><trk><name>'+esc(t.name)+'</name>'+segXml+'</trk></gpx>'}
+ return '<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="LolloGpx alpha.15" xmlns="http://www.topografix.com/GPX/1/1"><metadata><name>'+esc(t.name)+'</name></metadata><trk><name>'+esc(t.name)+'</name>'+segXml+'</trk></gpx>'}
 function fileName(t){return t.name.replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'-')+'.gpx'}
 async function exportZip(list,label){if(!list.length){toast('Nessuna traccia da esportare');return}const zip=new JSZip();list.forEach(t=>zip.file(fileName(t),gpxXml(t)));
  const blob=await zip.generateAsync({type:'blob'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='LolloGpx-'+label+'.zip';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast(list.length+' GPX esportati in ZIP, senza data e ora')}
@@ -437,6 +483,40 @@ $('clearCacheBtn').onclick=async()=>{if('caches' in window){const ks=await cache
 addEventListener('online',updatePwaStatus);addEventListener('offline',updatePwaStatus);
 
 load();tracks.forEach(guessMeta);render();fit(sel());refreshToolUi();
+
+// --- alpha.15: pelle come prova alpha.12 ---
+(function(){
+ const labels={hand:['✋','Mano'],ab:['➤','Selez.'],eraser:['◇','Gomma'],pencil:['✎','Matita'],lasso:['◯','Lazo']};
+ const order={hand:1,ab:2,eraser:3,pencil:4,lasso:5};
+ document.querySelectorAll('#tools [data-tool]').forEach(b=>{const l=labels[b.dataset.tool];if(l){b.innerHTML='<span class="ico">'+l[0]+'</span><span>'+l[1]+'</span>';b.style.order=order[b.dataset.tool]}});
+ $('undoBtn').innerHTML='<span class="ico">↩</span>';$('undoBtn').style.order=6;
+ $('redoBtn').innerHTML='<span class="ico">↪</span>';$('redoBtn').style.order=7;
+ const demo=tracks.find(t=>t.id==='demo');
+ if(demo){demo.color='#237a3c';if(demo.segments.flat().length<=6)demo.segments=[[[44.955,6.915,1520],[44.958,6.922,1545],[44.960,6.928,1560],[44.963,6.936,1590],[44.966,6.944,1625],[44.970,6.951,1660],[44.973,6.960,1705],[44.976,6.968,1740],[44.979,6.977,1780],[44.982,6.987,1820],[44.985,6.997,1855],[44.988,7.008,1880],[44.991,7.018,1905]]]}
+ $('stackMap').onclick=()=>openPanel('mappe');
+ $('stackPro').onclick=()=>openPanel('pro');
+ $('stackTwins').onclick=()=>openPanel('gemelle');
+ $('stackPwa').onclick=()=>openPanel('pwa');
+ $('hudLibrary').onclick=()=>openPanel('libreria');
+ $('hudTools').onclick=()=>openPanel('modifica');
+ $('zoomInBtn').onclick=()=>map.zoomIn();$('zoomOutBtn').onclick=()=>map.zoomOut();
+ $('compassBtn').onclick=()=>toast('Nord in alto');
+ $('locateBtn').onclick=()=>{map.locate({setView:true,maxZoom:15});toast('Cerco la posizione')};
+ $('stackDownload').onclick=async()=>{try{const zip=new JSZip();const files=['index.html','manifest.webmanifest','sw.js','versione.js','versione.json','README.md','icon-192.png','icon-512.png','maskable-512.png'];
+  for(const f of files){const r=await fetch(f);if(r.ok)zip.file(f,await r.blob())}
+  const blob=await zip.generateAsync({type:'blob'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='LolloGpx-PWA-alpha.zip';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('ZIP PWA scaricato')}
+  catch(e){toast('Download ZIP non riuscito da qui')}};
+ function updateHud(){const t=sel(),st=stats(t),c=map.getCenter();
+  $('hudTitle').textContent='LolloGpx alpha.15'+(t?' · '+t.name:'');
+  $('hudStats').textContent=t?((st.d/1000).toFixed(2).replace('.',',')+' km · D+ '+Math.round(st.up)+' m'):'Nessuna traccia';
+  $('hudCoords').textContent='◎ '+c.lat.toFixed(5)+', '+c.lng.toFixed(5)+' · z'+map.getZoom();
+  $('hudCount').textContent=tracks.length;
+  $('stackMapSub').textContent=$('baseLayer').selectedOptions[0].textContent;
+  const names={hand:'Mano',ab:selAB.length===1?'Seleziona B':'Seleziona A',eraser:'Gomma',pencil:'Matita libera',assisted:'Matita assistita',lasso:'Lazo'};
+  $('hudStatus').textContent=names[tool]||'Mano';}
+ map.on('move zoom',updateHud);setInterval(updateHud,700);updateHud();render();
+})();
+
 </script>
 </body>
 </html>

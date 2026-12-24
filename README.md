@@ -1,10 +1,10 @@
 # LolloGpx
 
-Versione: **4.0.0-alpha.14**
+Versione: **4.0.0-alpha.15**
 
 by Lollo ®2026
 
-Versione pubblicabile con interfaccia e pannelli della prova alpha: menu vetro, Libreria intelligente, Modifica con gomma e matita libera/assistita, Mappe e catalogo, Online Wikiloc, Pro, Gemelle e Varianti, pannello PWA.
+PWA pubblicabile con interfaccia come la prova alpha.12: dock strumenti con etichette, schede Mappa, Pro, Gemelle e PWA a destra, Libreria e Strumenti in basso, coordinate e statistiche sulla mappa vera.
 
 Sito: https://baudinolorenzo73.github.io/LolloGpx/
 
