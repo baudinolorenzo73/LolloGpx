@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#10231c">
-<meta name="lollogpx-version" content="4.0.13">
+<meta name="lollogpx-version" content="4.0.14">
 <script src="versione.js"></script>
 <title>LolloGpx alpha</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -40,16 +40,36 @@ button{font:inherit;cursor:pointer}
 #toast{position:fixed;left:50%;bottom:82px;transform:translateX(-50%);padding:9px 13px;z-index:1200;display:none;max-width:92vw;text-align:center;font-size:14px}
 .leaflet-control-attribution{font-size:10px}
 @media(max-width:640px){#top .stats{display:none}#tools button{width:40px;height:40px}#hint{font-size:12px}.btn{padding:7px 8px}}
+
+#top{right:auto;max-width:calc(100vw - 20px);padding:6px 8px;border-radius:16px}
+#tools{top:66px;padding:5px;gap:5px}#tools button{width:38px;height:38px;font-size:17px;border-radius:10px}
+#layers{top:66px;padding:7px;font-size:12px;max-width:170px}#layers input[type=range]{width:120px}
+#bottom{padding:6px 8px;border-radius:16px}
+#panel{position:fixed;right:10px;top:66px;bottom:66px;width:min(400px,94vw);z-index:1150;display:none;overflow:hidden;flex-direction:column}
+#panel.open{display:flex}.tabs{display:flex;gap:5px;padding:8px;overflow-x:auto;border-bottom:1px solid rgba(255,255,255,.18)}
+.tabs button{flex:0 0 auto;background:rgba(255,255,255,.13);color:#fff;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:6px 9px;font-size:12px}
+.tabs button.on{background:#e86a17}.tabpage{display:none;overflow:auto;padding:11px}.tabpage.on{display:block}
+.tabpage h2{margin:0 0 9px;font-size:18px}.tabpage h3{margin:14px 0 7px;font-size:14px}
+.card{background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:10px;margin:8px 0}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.row .btn{flex:1}
+.field{width:100%;padding:9px;border-radius:10px;border:0;margin:5px 0;font:inherit}
+small.mut{opacity:.82}.badge{background:#e86a17;border-radius:999px;padding:1px 6px;font-size:11px}
+#modeBar{position:fixed;left:58px;top:66px;z-index:1001;display:none;gap:5px;padding:5px}
+#modeBar button{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 10px;font-size:12px}
+#modeBar button.on{background:#e86a17}
+#profile{width:100%;height:110px;background:rgba(255,255,255,.10);border-radius:12px}
+.track .meta{display:block;opacity:.85;margin-top:2px}.track input[type=checkbox]{transform:scale(1.15)}
+@media(max-width:640px){#panel{left:10px;right:10px;top:auto;bottom:64px;width:auto;height:64vh}#layers{display:none}#layers.show{display:flex;top:66px}#top .name{max-width:34vw}#bottom .btn{padding:6px 7px;font-size:12px}}
 </style>
 </head>
 <body>
 <div id="map"></div>
 <div id="top" class="glass">
-  <div class="title">LolloGpx <small>alpha.13</small></div>
+  <div class="title">LolloGpx <small>alpha.14</small></div>
   <div class="name" id="trackName">Nessuna traccia</div>
   <div class="stats" id="stats"></div>
   <button class="btn" id="libBtn">Libreria</button>
-  <button class="btn" id="importBtn">Importa</button>
+  <button class="btn" id="importBtn">Importa</button><button class="btn" id="menuBtn">☰ Menu</button>
   <button class="btn" id="installBtn" style="display:none">Installa</button>
 </div>
 <div id="tools" class="glass">
@@ -59,28 +79,108 @@ button{font:inherit;cursor:pointer}
   <button data-tool="pencil" title="Matita libera">✏️</button>
   <button data-tool="assisted" title="Assistita su strade e sentieri">🧭</button>
   <button data-tool="eraser" title="Gomma">⌫</button>
-  <button id="joinBtn" title="Unisci i pezzi in un percorso">🔗</button>
+  <button data-tool="lasso" title="Lazo: seleziona punti">⬠</button><button id="joinBtn" title="Unisci i pezzi in un percorso">🔗</button>
   <button id="reverseBtn" title="Inverti traccia">⇅</button>
-  <button id="undoBtn" title="Annulla">↩</button>
+  <button id="undoBtn" title="Annulla">↩</button><button id="redoBtn" title="Ripeti">↪</button>
 </div>
+<div id="modeBar" class="glass"><button id="modeFree">Matita libera</button><button id="modeAssist">Assistita sentieri</button></div>
 <div id="layers" class="glass">
   <select id="baseLayer">
     <option value="topo">Topografica</option>
     <option value="osm">Strade</option>
-    <option value="sat">Satellite</option>
+    <option value="sat">Satellite</option><option value="ciclo">Ciclo</option><option value="lucido">Carta da lucido</option><option value="bianco">Foglio bianco</option>
   </select>
   <label><input type="checkbox" id="trails"> Sentieri</label>
-  <label><input type="checkbox" id="shade"> Ombreggiatura</label>
+  <label><input type="checkbox" id="cycling"> Ciclabili</label><label><input type="checkbox" id="shade"> Ombreggiatura</label><label>Opacità livelli <input type="range" id="overlayOpacity" min="20" max="100" value="75"></label>
 </div>
-<aside id="library" class="glass">
-  <h2>Libreria GPX</h2>
-  <input id="search" type="search" placeholder="Cerca traccia...">
+
+<aside id="panel" class="glass">
+ <div class="tabs">
+  <button data-tab="libreria" class="on">Libreria</button><button data-tab="modifica">Modifica</button><button data-tab="mappe">Mappe</button><button data-tab="online">Online</button><button data-tab="pro">Pro</button><button data-tab="gemelle">Gemelle</button><button data-tab="pwa">PWA</button><button id="panelClose">×</button>
+ </div>
+ <section id="tab-libreria" class="tabpage on">
+  <h2>Libreria GPX intelligente</h2>
+  <input id="search" class="field" type="search" placeholder="Cerca nome, vallata, partenza...">
+  <select id="filterValley" class="field"><option value="">Tutte le vallate / zone</option></select>
+  <div class="row"><button class="btn" id="importBtn2">Importa GPX o ZIP</button><button class="btn" id="autoCatalogBtn">Rinomina intelligente</button></div>
+  <div class="row" style="margin-top:6px"><button class="btn" id="exportSelZipBtn">ZIP scelti</button><button class="btn" id="exportAllZipBtn">ZIP tutti</button></div>
+  <label style="display:block;margin:9px 0"><input type="checkbox" id="privacyExport" checked> Export pulito: senza data, ora e autore</label>
   <div id="trackList"></div>
-  <button class="btn" id="importBtn2">Importa GPX o ZIP</button>
+  <small class="mut">Tocca una traccia in libreria o sulla mappa per selezionarla. Le spunte servono per export ZIP.</small>
+ </section>
+ <section id="tab-modifica" class="tabpage">
+  <h2>Modifica traccia</h2>
+  <div class="card"><b>Foglio, gomma e matita</b><br><small class="mut">Cancella con la gomma, il vuoto resta aperto. Ridisegna libero oppure assistita seguendo strade e sentieri.</small>
+  <div class="row" style="margin-top:8px"><button class="btn" id="toolFreeBtn">✏️ Libera</button><button class="btn" id="toolAssistBtn">🧭 Assistita</button><button class="btn" id="toolEraserBtn">⌫ Gomma</button></div>
+  <label style="display:block;margin-top:8px">Assistita: <select id="routingPref"><option value="draw">Segui il mio disegno e i sentieri</option><option value="short">Percorso breve</option></select></label></div>
+  <div class="card"><b>Tratto A-B</b><div id="abInfo"><small class="mut">Scegli A e B con ◎ sulla traccia.</small></div>
+  <div class="row" style="margin-top:8px"><button class="btn" id="cutBtn2">✂ Taglia aperto</button><button class="btn" id="keepBtn">Conserva tratto</button></div>
+  <div class="row" style="margin-top:6px"><button class="btn" id="joinBtn2">🔗 Unisci pezzi</button><button class="btn" id="reverseBtn2">⇅ Inverti</button></div></div>
+  <div class="row"><button class="btn" id="closeLoopBtn">Chiudi anello</button><button class="btn" id="outBackBtn">Andata e ritorno</button></div>
+  <div class="row" style="margin-top:6px"><button class="btn" id="simplifyBtn">Semplifica</button><button class="btn" id="normalizeBtn">Normalizza punti</button></div>
+  <h3>Lazo</h3><div class="card"><span id="lassoInfo">Usa ⬠ e trascina un rettangolo sui punti.</span>
+  <div class="row" style="margin-top:8px"><button class="btn" id="lassoDeleteBtn">Elimina punti lazo</button><button class="btn" id="lassoSimplifyBtn">Semplifica lazo</button></div></div>
+  <h3>Profilo altimetrico</h3><canvas id="profile" width="700" height="220"></canvas>
+  <small class="mut">Tocca il profilo per scegliere A e poi B.</small>
+  <h3>Cronologia</h3><div id="historyInfo" class="card">Annulla e Ripeti dalla barra strumenti.</div>
+ </section>
+ <section id="tab-mappe" class="tabpage">
+  <h2>Mappe online e offline</h2>
+  <div class="row"><button class="btn" data-preset="hike">Escursionismo</button><button class="btn" data-preset="sat">Satellite e sentieri</button></div>
+  <div class="row" style="margin-top:6px"><button class="btn" data-preset="road">Strade e sentieri</button><button class="btn" data-preset="lucido">Lucido</button><button class="btn" data-preset="bianco">Bianco</button></div>
+  <button class="btn" id="toggleLayersBtn" style="width:100%;margin-top:8px">Mostra o nascondi livelli rapidi</button>
+  <h3>Catalogo mappe</h3><input id="mapSearch" class="field" type="search" placeholder="Cerca mappa..."><div id="mapCatalog"></div>
+  <h3>Offline</h3>
+  <div class="card"><b>Piemonte</b><br><small class="mut">Pacchetto vettoriale PMTiles da preparare. App, libreria ed editor funzionano offline dopo la prima apertura.</small><div class="row" style="margin-top:7px"><button class="btn offlineBtn">Stato pacchetto</button></div></div>
+  <div class="card"><b>Valle d’Aosta</b><br><small class="mut">Pacchetto vettoriale PMTiles e sentieri regionali da collegare.</small><div class="row" style="margin-top:7px"><button class="btn offlineBtn">Stato pacchetto</button></div></div>
+  <h3>Prossime possibilità</h3>
+  <div class="card"><b>Foto aeree storiche ICCD</b><br><small class="mut">Aerofototeca Nazionale: ricerca fotogrammi intorno alla traccia.</small>
+  <div class="row" style="margin-top:7px"><button class="btn" id="iccdBtn">Apri WebGIS ICCD</button><button class="btn" id="copyCoordsBtn">Copia coordinate</button></div></div>
+ </section>
+ <section id="tab-online" class="tabpage">
+  <h2>Cerca GPX online</h2>
+  <div class="card"><b>Wikiloc</b> <span class="badge">Premium</span>
+  <input id="wikiPlace" class="field" placeholder="Luogo o vallata, es. Val Chisone">
+  <input id="wikiKeys" class="field" placeholder="Parole chiave, es. laghi rifugio">
+  <select id="wikiAct" class="field"><option>escursionismo</option><option>MTB</option><option>alpinismo</option><option>racchette da neve</option><option>corsa in montagna</option></select>
+  <div class="row"><button class="btn" id="wikiOpenBtn">Apri ricerca Wikiloc</button><button class="btn" id="wikiCopyBtn">Copia ricerca</button></div>
+  <small class="mut">Scarica il GPX da Wikiloc, poi importalo qui. LolloGpx non chiede la password.</small></div>
+  <div class="card"><b>Collega percorso Wikiloc</b>
+  <input id="wikiLink" class="field" placeholder="Incolla link percorso Wikiloc">
+  <button class="btn" id="wikiLinkBtn" style="width:100%">Riconosci link</button><div id="wikiLinkOut" style="margin-top:7px"></div></div>
+  <button class="btn" id="webGpxBtn" style="width:100%">Cerca GPX sul web</button>
+ </section>
+ <section id="tab-pro" class="tabpage">
+  <h2>Pro</h2>
+  <button class="btn" id="diagBtn" style="width:100%">Diagnostica traccia</button><div id="diagOut" class="card">Controllo punti, salti GPS, duplicati e quote.</div>
+  <h3>Scheda percorso</h3>
+  <select id="schedaCai" class="field"><option value="">Difficoltà CAI</option><option>T</option><option>E</option><option>EE</option><option>EEA</option><option>EAI</option></select>
+  <input id="schedaAcqua" class="field" placeholder="Acqua: fontane, rifugi, torrenti">
+  <input id="schedaExpo" class="field" placeholder="Esposizione e punti delicati">
+  <input id="schedaStagione" class="field" placeholder="Stagione consigliata">
+  <textarea id="schedaNote" class="field" rows="3" placeholder="Note percorso"></textarea>
+  <button class="btn" id="schedaSaveBtn" style="width:100%">Salva scheda</button>
+  <h3>Tempi e strumenti</h3><div id="timeOut" class="card">Tempo stimato Naismith sulla traccia selezionata.</div>
+  <div class="row"><button class="btn" id="waypointBtn">Waypoint al centro</button><button class="btn" id="segmentBtn">Salva segmento A-B</button></div>
+  <div id="segmentOut" class="card">Segmenti riutilizzabili salvati sul dispositivo.</div>
+ </section>
+ <section id="tab-gemelle" class="tabpage">
+  <h2>Gemelle e Varianti</h2>
+  <small class="mut">Confronta nome, partenza, arrivo e distanza. Non cancella mai da solo: decidi tu.</small>
+  <button class="btn" id="twinsBtn" style="width:100%;margin:10px 0">Analizza tracce simili</button>
+  <div id="twinsOut"></div>
+ </section>
+ <section id="tab-pwa" class="tabpage">
+  <h2>PWA e pubblicazione</h2>
+  <div id="pwaStatus" class="card"></div>
+  <div class="row"><button class="btn" id="installBtn2">Installa app</button><button class="btn" id="clearCacheBtn">Pulisci cache app</button></div>
+  <div class="card"><b>Versione</b><br>4.0.0-alpha.14 · by Lollo ®2026<br><small class="mut">Pubblicabile con Pubblica su baudinolorenzo73/LolloGpx. Dopo la prima apertura online, app e libreria restano usabili offline.</small></div>
+ </section>
 </aside>
+
 <div id="bottom" class="glass">
   <div id="hint">Mano: sposta la mappa. Importa un GPX o prova la demo.</div>
-  <button class="btn" id="renameBtn">Rinomina</button>
+  <button class="btn" id="profileBtn">Profilo</button><button class="btn" id="renameBtn">Rinomina</button>
   <button class="btn" id="exportBtn">Esporta GPX</button>
   <button class="btn" id="deleteBtn">Elimina</button>
 </div>
@@ -111,7 +211,7 @@ function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&l
 function sel(){return tracks.find(t=>t.id===selectedId)}
 function save(){try{localStorage.setItem('lollogpx-alpha',JSON.stringify(tracks))}catch(e){}}
 function load(){try{tracks=JSON.parse(localStorage.getItem('lollogpx-alpha')||'[]')}catch(e){tracks=[]}
- if(!tracks.length){tracks=[{id:'demo',name:'Demo Pragelato',color:colors[0],visible:true,segments:[[[44.955,6.915,1520],[44.962,6.935,1580],[44.971,6.952,1660],[44.978,6.972,1740],[44.984,6.995,1810],[44.991,7.018,1880]]]}]}
+ if(!tracks.length){tracks=[{id:'demo',name:'Demo Pragelato',color:colors[0],visible:true,segments:[[[44.955,6.915,1520],[44.958,6.922,1545],[44.960,6.928,1560],[44.963,6.936,1590],[44.966,6.944,1625],[44.970,6.951,1660],[44.973,6.960,1705],[44.976,6.968,1740],[44.979,6.977,1780],[44.982,6.987,1820],[44.985,6.997,1855],[44.988,7.008,1880],[44.991,7.018,1905]]]}]}
  selectedId=tracks[0].id}
 function pushHistory(){history.push(JSON.stringify(tracks));if(history.length>40)history.shift()}
 function distM(a,b){return map.distance([a[0],a[1]],[b[0],b[1]])}
@@ -155,7 +255,7 @@ async function mapClick(e){
   const p=[e.latlng.lat,e.latlng.lng,0];
   if(!assistedLast){pushHistory();t.segments.push([p]);assistedLast=p;render();toast('Partenza assistita scelta, tocca la destinazione');return}
   toast('Calcolo percorso assistito...');
-  try{const url='https://router.project-osrm.org/route/v1/foot/'+assistedLast[1]+','+assistedLast[0]+';'+p[1]+','+p[0]+'?overview=full&geometries=geojson';
+  try{const url='https://routing.openstreetmap.de/routed-foot/route/v1/driving/'+assistedLast[1]+','+assistedLast[0]+';'+p[1]+','+p[0]+'?overview=full&geometries=geojson';
    const r=await fetch(url),j=await r.json(),coords=j.routes[0].geometry.coordinates;
    const seg=t.segments[t.segments.length-1];coords.slice(1).forEach(c=>seg.push([c[1],c[0],0]));
   }catch(err){t.segments[t.segments.length-1].push(p);toast('Assistita non disponibile, aggiunto punto diretto')}
@@ -225,7 +325,118 @@ $('deleteBtn').onclick=()=>{const t=sel();if(!t)return;if(confirm('Eliminare '+t
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;$('installBtn').style.display=''});
 $('installBtn').onclick=async()=>{if(!deferredInstall)return;deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;$('installBtn').style.display='none'};
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js');
-load();render();fit(sel());
+
+// --- alpha.14: pannelli della prova ---
+const checkedTracks=new Set();let future=[],lassoSel=[],lassoRect=null,lassoStart=null;
+function openPanel(tab){$('panel').classList.add('open');if(tab)showTab(tab);drawProfile();updatePwaStatus()}
+function showTab(tab){document.querySelectorAll('.tabs [data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));document.querySelectorAll('.tabpage').forEach(p=>p.classList.toggle('on',p.id==='tab-'+tab));if(tab==='modifica')drawProfile();if(tab==='pwa')updatePwaStatus()}
+document.querySelectorAll('.tabs [data-tab]').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+$('panelClose').onclick=()=>$('panel').classList.remove('open');
+$('libBtn').onclick=()=>openPanel('libreria');$('menuBtn').onclick=()=>openPanel('modifica');$('profileBtn').onclick=()=>openPanel('modifica');
+bases.ciclo=L.tileLayer('https://{s}.tile-cyclosm.openstreetmap.fr/cyclosm/{z}/{x}/{y}.png',{maxZoom:18,attribution:'CyclOSM, OpenStreetMap'});
+bases.lucido=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,opacity:.32,attribution:'OpenStreetMap'});
+bases.bianco=L.layerGroup();
+const cycling=L.tileLayer('https://tile.waymarkedtrails.org/cycling/{z}/{x}/{y}.png',{maxZoom:18,opacity:.75});
+$('cycling').onchange=e=>e.target.checked?cycling.addTo(map):map.removeLayer(cycling);
+$('overlayOpacity').oninput=e=>{const o=e.target.value/100;trails.setOpacity(o);cycling.setOpacity(o);shade.setOpacity(Math.min(.55,o))};
+$('toggleLayersBtn').onclick=()=>$('layers').classList.toggle('show');
+function setBase(name){$('baseLayer').value=name;map.removeLayer(base);base=bases[name].addTo(map);if(base.bringToBack)base.bringToBack();document.body.style.background=name==='bianco'?'#f7f3e8':'#10231c'}
+$('baseLayer').onchange=e=>setBase(e.target.value);
+document.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>{const p=b.dataset.preset;
+ if(p==='hike'){setBase('topo');$('trails').checked=true;trails.addTo(map)}
+ if(p==='sat'){setBase('sat');$('trails').checked=true;trails.addTo(map)}
+ if(p==='road'){setBase('osm');$('trails').checked=true;trails.addTo(map)}
+ if(p==='lucido')setBase('lucido');if(p==='bianco')setBase('bianco');toast('Preset mappa applicato')});
+const mapCatalogData=[
+ ['Topografica','Base','topo'],['Strade OpenStreetMap','Base','osm'],['Satellite Esri','Base','sat'],['CyclOSM','Base','ciclo'],['Carta da lucido','Base','lucido'],['Foglio bianco','Base','bianco'],
+ ['Sentieri Waymarked Trails','Overlay','trails'],['Ciclabili Waymarked Trails','Overlay','cycling'],['Ombreggiatura Esri','Rilievo','shade'],
+ ['Piemonte BDTRE','Italia','soon'],['Ortofoto Piemonte','Italia','soon'],['Valle d’Aosta Ortofoto','Italia','soon'],['Sentieri Valle d’Aosta','Italia','soon'],['RPE Piemonte','Italia','soon'],['Foto storiche ICCD','Storiche','iccd']];
+function renderMapCatalog(){const q=($('mapSearch').value||'').toLowerCase();$('mapCatalog').innerHTML=mapCatalogData.filter(m=>m.join(' ').toLowerCase().includes(q)).map(m=>'<div class="card"><b>'+esc(m[0])+'</b> <small class="mut">'+esc(m[1])+'</small><div class="row" style="margin-top:7px"><button class="btn mapUse" data-map="'+m[2]+'">Usa</button></div></div>').join('');
+ document.querySelectorAll('.mapUse').forEach(b=>b.onclick=()=>{const v=b.dataset.map;
+  if(bases[v])setBase(v);else if(v==='trails'){$('trails').checked=true;trails.addTo(map)}else if(v==='cycling'){$('cycling').checked=true;cycling.addTo(map)}
+  else if(v==='shade'){$('shade').checked=true;shade.addTo(map)}else if(v==='iccd')window.open('https://afn.cultura.gov.it/webgis','_blank');
+  else toast('Sorgente regionale da collegare nella PWA vera');});}
+$('mapSearch').oninput=renderMapCatalog;renderMapCatalog();
+document.querySelectorAll('.offlineBtn').forEach(b=>b.onclick=()=>toast('Offline: app e libreria sì. Pacchetto mappe PMTiles da preparare per Piemonte e Valle d’Aosta'));
+$('iccdBtn').onclick=()=>window.open('https://afn.cultura.gov.it/webgis','_blank');
+$('copyCoordsBtn').onclick=async()=>{const t=sel(),p=t&&t.segments.flat()[0],c=map.getCenter(),txt=(p?p[0].toFixed(6)+', '+p[1].toFixed(6):c.lat.toFixed(6)+', '+c.lng.toFixed(6));try{await navigator.clipboard.writeText(txt);toast('Coordinate copiate: '+txt)}catch(e){prompt('Coordinate',txt)}};
+const valleyWords=[['Val Chisone',['chisone','pragelato','sestriere','fenestrelle']],['Val Germanasca',['germanasca','prali','pomaretto']],['Val Pellice',['pellice','torre pellice','bobbio']],['Val Susa',['susa','bardonecchia','oulx','cesana']],['Valli di Lanzo',['lanzo','ala di stura','balme']],['Valle Orco',['orco','ceresole','locana']],['Val Maira',['maira','acceglio','dronero']],['Val Varaita',['varaita','sampeyre','pontechianale']],['Val d’Ayas',['ayas','champoluc','brusson']],['Valle d’Aosta',['courmayeur','cervinia','aosta','cogne']],['Piemonte',['piemonte','torino','cuneo']]];
+function guessMeta(t){const n=t.name.toLowerCase();let v='Da catalogare';for(const [name,words] of valleyWords){if(words.some(w=>n.includes(w))){v=name;break}}
+ if(!t.vallata)t.vallata=v;if(!t.partenza){const p=t.segments.flat()[0];t.partenza=p?p[0].toFixed(4)+', '+p[1].toFixed(4):''}return t}
+function renderLibrary(){const q=$('search').value.toLowerCase(),fv=$('filterValley').value,box=$('trackList');box.innerHTML='';
+ const valleys=[...new Set(tracks.map(t=>guessMeta(t).vallata))].sort();const cur=$('filterValley').value;
+ $('filterValley').innerHTML='<option value="">Tutte le vallate / zone</option>'+valleys.map(v=>'<option '+(v===cur?'selected':'')+'>'+esc(v)+'</option>').join('');
+ tracks.filter(t=>{guessMeta(t);return(!fv||t.vallata===fv)&&(t.name+' '+t.vallata+' '+t.partenza).toLowerCase().includes(q)}).forEach(t=>{const st=stats(t);
+  const div=document.createElement('div');div.className='track'+(t.id===selectedId?' sel':'');
+  div.innerHTML='<label><input type="checkbox" class="chk" '+(checkedTracks.has(t.id)?'checked':'')+'> <b style="display:inline">'+esc(t.name)+'</b></label><span class="meta">'+esc(t.vallata)+' · partenza '+esc(t.partenza)+'</span><small>'+(st.d/1000).toFixed(2)+' km · D+ '+Math.round(st.up)+' m · '+st.n+' punti · '+t.segments.length+' pezzi</small><div class="row"><button class="btn eye">'+(t.visible===false?'Mostra':'Nascondi')+'</button><button class="btn exp">GPX</button><button class="btn dup">Duplica</button><button class="btn del">Elimina</button></div>';
+  div.onclick=()=>{selectedId=t.id;selAB=[];render();fit(t)};
+  div.querySelector('.chk').onclick=e=>{e.stopPropagation();e.target.checked?checkedTracks.add(t.id):checkedTracks.delete(t.id)};
+  div.querySelector('.eye').onclick=e=>{e.stopPropagation();t.visible=t.visible===false?true:false;render()};
+  div.querySelector('.exp').onclick=e=>{e.stopPropagation();exportTrack(t)};
+  div.querySelector('.dup').onclick=e=>{e.stopPropagation();pushHistory();const c=JSON.parse(JSON.stringify(t));c.id='t'+Date.now();c.name=t.name+' copia';tracks.push(c);selectedId=c.id;render()};
+  div.querySelector('.del').onclick=e=>{e.stopPropagation();if(confirm('Eliminare '+t.name+'?')){pushHistory();tracks=tracks.filter(x=>x.id!==t.id);selectedId=tracks[0]?.id||null;render()}};
+  box.appendChild(div)});
+ $('libBtn').innerHTML='Libreria'+(checkedTracks.size?' <span class="badge">'+checkedTracks.size+'</span>':'');}
+$('search').oninput=renderLibrary;$('filterValley').onchange=renderLibrary;
+function gpxXml(t){const segXml=t.segments.map(seg=>'<trkseg>'+seg.map(p=>'<trkpt lat="'+p[0]+'" lon="'+p[1]+'">'+(p[2]?'<ele>'+p[2]+'</ele>':'')+'</trkpt>').join('')+'</trkseg>').join('');
+ return '<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="LolloGpx alpha.14" xmlns="http://www.topografix.com/GPX/1/1"><metadata><name>'+esc(t.name)+'</name></metadata><trk><name>'+esc(t.name)+'</name>'+segXml+'</trk></gpx>'}
+function fileName(t){return t.name.replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'-')+'.gpx'}
+async function exportZip(list,label){if(!list.length){toast('Nessuna traccia da esportare');return}const zip=new JSZip();list.forEach(t=>zip.file(fileName(t),gpxXml(t)));
+ const blob=await zip.generateAsync({type:'blob'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='LolloGpx-'+label+'.zip';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast(list.length+' GPX esportati in ZIP, senza data e ora')}
+$('exportSelZipBtn').onclick=()=>exportZip(tracks.filter(t=>checkedTracks.has(t.id)),'scelti');
+$('exportAllZipBtn').onclick=()=>exportZip(tracks,'tutti');
+$('autoCatalogBtn').onclick=()=>{pushHistory();let n=0;tracks.forEach(t=>{guessMeta(t);if(/^(track|traccia|gpx|demo)/i.test(t.name)&&t.vallata!=='Da catalogare'){t.name=t.vallata+' - '+t.name;n++}});render();toast(n?n+' nomi catalogati':'Catalogo aggiornato: vallata e partenza controllate')};
+function refreshToolUi(){$('modeBar').style.display=(tool==='pencil'||tool==='assisted')?'flex':'none';$('modeFree').classList.toggle('on',tool==='pencil');$('modeAssist').classList.toggle('on',tool==='assisted');
+ $('abInfo').innerHTML=selAB.length?'<small class="mut">A e B scelti: '+selAB.length+'/2. Taglio lasciato aperto.</small>':'<small class="mut">Scegli A e B con ◎ sulla traccia.</small>'}
+document.querySelectorAll('#tools [data-tool]').forEach(b=>b.onclick=()=>{setTool(b.dataset.tool);if(tool==='lasso'){map.dragging.disable();map.getContainer().style.touchAction='none';$('hint').textContent='Lazo: trascina un rettangolo sui punti da selezionare.'}refreshToolUi()});
+$('modeFree').onclick=$('toolFreeBtn').onclick=()=>{setTool('pencil');refreshToolUi()};
+$('modeAssist').onclick=$('toolAssistBtn').onclick=()=>{setTool('assisted');refreshToolUi();toast($('routingPref').value==='short'?'Assistita breve':'Assistita: segue disegno, strade e sentieri')};
+$('toolEraserBtn').onclick=()=>{setTool('eraser');refreshToolUi()};
+$('cutBtn2').onclick=()=>$('cutBtn').click();$('joinBtn2').onclick=()=>$('joinBtn').click();$('reverseBtn2').onclick=()=>$('reverseBtn').click();
+$('keepBtn').onclick=()=>{const t=sel();if(!t||selAB.length<2||selAB[0].seg!==selAB[1].seg){toast('Scegli A e B sullo stesso pezzo');return}pushHistory();const si=selAB[0].seg,a=Math.min(selAB[0].idx,selAB[1].idx),b=Math.max(selAB[0].idx,selAB[1].idx);t.segments=[t.segments[si].slice(a,b+1)];selAB=[];render();toast('Conservato solo il tratto A-B')};
+$('closeLoopBtn').onclick=()=>{const t=sel(),pts=t&&t.segments.flat();if(!pts||pts.length<2)return;pushHistory();t.segments[t.segments.length-1].push(pts[0]);render();toast('Anello chiuso')};
+$('outBackBtn').onclick=()=>{const t=sel();if(!t)return;pushHistory();const pts=t.segments.flat();t.segments=[pts.concat(pts.slice(0,-1).reverse())];render();toast('Andata e ritorno creata')};
+$('simplifyBtn').onclick=()=>{const t=sel();if(!t)return;pushHistory();t.segments=t.segments.map(s=>s.filter((p,i)=>i===0||i===s.length-1||i%2===0));render();toast('Traccia semplificata')};
+$('normalizeBtn').onclick=()=>{const t=sel();if(!t)return;pushHistory();t.segments=t.segments.map(s=>s.filter((p,i)=>i===0||distM(s[i-1],p)>5));render();toast('Punti troppo vicini normalizzati')};
+map.getContainer().addEventListener('pointerdown',ev=>{if(tool!=='lasso')return;lassoStart=pointerLatLng(ev);if(lassoRect)map.removeLayer(lassoRect);lassoRect=L.rectangle([lassoStart,lassoStart],{color:'#e86a17',weight:2,dashArray:'5 5'}).addTo(map)});
+map.getContainer().addEventListener('pointermove',ev=>{if(tool==='lasso'&&lassoStart&&lassoRect)lassoRect.setBounds(L.latLngBounds(lassoStart,pointerLatLng(ev)))});
+addEventListener('pointerup',()=>{if(tool!=='lasso'||!lassoStart)return;const b=lassoRect.getBounds(),t=sel();lassoSel=[];if(t)t.segments.forEach((seg,si)=>seg.forEach((p,i)=>{if(b.contains([p[0],p[1]]))lassoSel.push({seg:si,idx:i})}));lassoStart=null;$('lassoInfo').textContent=lassoSel.length+' punti selezionati col lazo.';toast(lassoSel.length+' punti nel lazo');openPanel('modifica')});
+$('lassoDeleteBtn').onclick=()=>{const t=sel();if(!t||!lassoSel.length)return;pushHistory();const kill=new Set(lassoSel.map(x=>x.seg+':'+x.idx));t.segments=t.segments.flatMap((seg,si)=>{const parts=[];let cur=[];seg.forEach((p,i)=>{if(kill.has(si+':'+i)){if(cur.length)parts.push(cur);cur=[]}else cur.push(p)});if(cur.length)parts.push(cur);return parts.filter(s=>s.length)});lassoSel=[];render();toast('Punti lazo eliminati, vuoto aperto')};
+$('lassoSimplifyBtn').onclick=()=>$('simplifyBtn').click();
+function drawProfile(){const c=$('profile');if(!c)return;const x=c.getContext('2d'),t=sel();x.clearRect(0,0,c.width,c.height);if(!t)return;const pts=t.segments.flat();if(pts.length<2)return;
+ const es=pts.map(p=>p[2]||0),min=Math.min(...es),max=Math.max(...es),rg=Math.max(1,max-min);x.strokeStyle='#ffb27a';x.lineWidth=4;x.beginPath();
+ pts.forEach((p,i)=>{const px=i/(pts.length-1)*(c.width-30)+15,py=c.height-20-((p[2]||0)-min)/rg*(c.height-45);i?x.lineTo(px,py):x.moveTo(px,py)});x.stroke();
+ x.fillStyle='#fff';x.font='24px system-ui';x.fillText(Math.round(min)+' m',15,28);x.fillText(Math.round(max)+' m',c.width-105,28)}
+$('profile').onclick=e=>{const t=sel();if(!t)return;const r=e.target.getBoundingClientRect(),pts=[];t.segments.forEach((seg,si)=>seg.forEach((p,i)=>pts.push({seg:si,idx:i})));const k=Math.round((e.clientX-r.left)/r.width*(pts.length-1));if(selAB.length>=2)selAB=[];selAB.push(pts[Math.max(0,Math.min(pts.length-1,k))]);render();refreshToolUi();toast(selAB.length===1?'A scelto dal profilo':'B scelto dal profilo')};
+setInterval(()=>{if($('panel').classList.contains('open')){drawProfile();refreshToolUi()}},900);
+$('undoBtn').onclick=()=>{if(!history.length){toast('Niente da annullare');return}future.push(JSON.stringify(tracks));tracks=JSON.parse(history.pop());if(!sel()&&tracks.length)selectedId=tracks[0].id;selAB=[];render();toast('Annullato')};
+$('redoBtn').onclick=()=>{if(!future.length){toast('Niente da ripetere');return}history.push(JSON.stringify(tracks));tracks=JSON.parse(future.pop());if(!sel()&&tracks.length)selectedId=tracks[0].id;selAB=[];render();toast('Ripetuto')};
+function wikiQuery(){return [$('wikiPlace').value,$('wikiKeys').value,$('wikiAct').value].filter(Boolean).join(' ')}
+$('wikiOpenBtn').onclick=()=>window.open('https://www.wikiloc.com/wikiloc/find.do?q='+encodeURIComponent(wikiQuery()),'_blank');
+$('wikiCopyBtn').onclick=async()=>{try{await navigator.clipboard.writeText(wikiQuery());toast('Ricerca Wikiloc copiata')}catch(e){prompt('Ricerca Wikiloc',wikiQuery())}};
+$('wikiLinkBtn').onclick=()=>{const v=$('wikiLink').value,m=v.match(/(\d{5,})/);$('wikiLinkOut').innerHTML=m?'Percorso Wikiloc riconosciuto, ID <b>'+m[1]+'</b>. Scarica GPX Originale e importalo in Libreria.':'Link non riconosciuto: incolla il link completo del percorso.';const t=sel();if(t&&m){t.source='Wikiloc';t.sourceUrl=v;t.sourceId=m[1];save()}};
+$('webGpxBtn').onclick=()=>window.open('https://www.google.com/search?q='+encodeURIComponent((wikiQuery()||'Piemonte escursionismo')+' filetype:gpx'),' _blank'.trim());
+$('diagBtn').onclick=()=>{const t=sel();if(!t)return;let dup=0,jump=0,spike=0;const pts=t.segments.flat();for(let i=1;i<pts.length;i++){const d=distM(pts[i-1],pts[i]);if(d<1)dup++;if(d>500)jump++;if(Math.abs((pts[i][2]||0)-(pts[i-1][2]||0))>120)spike++}
+ const st=stats(t),hours=st.d/1000/4+st.up/600;$('diagOut').innerHTML='<b>'+esc(t.name)+'</b><br>'+pts.length+' punti · '+(st.d/1000).toFixed(2)+' km · D+ '+Math.round(st.up)+' m<br>Duplicati vicini: '+dup+' · salti oltre 500 m: '+jump+' · salti quota: '+spike;
+ $('timeOut').innerHTML='Tempo Naismith stimato: <b>'+Math.floor(hours)+' h '+Math.round((hours%1)*60)+' min</b> circa, soste escluse.'};
+$('schedaSaveBtn').onclick=()=>{const t=sel();if(!t)return;t.scheda={cai:$('schedaCai').value,acqua:$('schedaAcqua').value,expo:$('schedaExpo').value,stagione:$('schedaStagione').value,note:$('schedaNote').value};save();toast('Scheda percorso salvata')};
+$('waypointBtn').onclick=()=>{const t=sel();if(!t)return;t.waypoints=t.waypoints||[];const c=map.getCenter();t.waypoints.push({lat:c.lat,lon:c.lng,name:'Waypoint '+(t.waypoints.length+1)});L.marker(c).addTo(map).bindPopup('Waypoint LolloGpx').openPopup();save();toast('Waypoint aggiunto al centro mappa')};
+$('segmentBtn').onclick=()=>{const t=sel();if(!t||selAB.length<2||selAB[0].seg!==selAB[1].seg){toast('Scegli A e B sullo stesso pezzo');return}const a=Math.min(selAB[0].idx,selAB[1].idx),b=Math.max(selAB[0].idx,selAB[1].idx),seg=t.segments[selAB[0].seg].slice(a,b+1);
+ const all=JSON.parse(localStorage.getItem('lollogpx-segmenti')||'[]');all.push({name:t.name+' segmento',points:seg});localStorage.setItem('lollogpx-segmenti',JSON.stringify(all));$('segmentOut').textContent=all.length+' segmenti salvati. Ultimo: '+seg.length+' punti.';toast('Segmento salvato')};
+function similarity(a,b){const pa=a.segments.flat(),pb=b.segments.flat();if(!pa.length||!pb.length)return 0;const sa=stats(a),sb=stats(b);
+ const dScore=Math.max(0,1-Math.abs(sa.d-sb.d)/Math.max(sa.d,sb.d,1));
+ const start=Math.max(0,1-distM(pa[0],pb[0])/2000),end=Math.max(0,1-distM(pa[pa.length-1],pb[pb.length-1])/2000);
+ const wa=new Set(a.name.toLowerCase().split(/\W+/)),wb=new Set(b.name.toLowerCase().split(/\W+/));let inter=0;wa.forEach(w=>{if(w&&wb.has(w))inter++});
+ const name=inter/Math.max(1,Math.min(wa.size,wb.size));return Math.round((dScore*.4+start*.25+end*.25+name*.1)*100)}
+$('twinsBtn').onclick=()=>{const out=[];for(let i=0;i<tracks.length;i++)for(let j=i+1;j<tracks.length;j++){const s=similarity(tracks[i],tracks[j]);if(s>=45)out.push([s,tracks[i],tracks[j]])}
+ out.sort((a,b)=>b[0]-a[0]);$('twinsOut').innerHTML=out.length?out.map(x=>'<div class="card"><b>'+x[0]+'% simili</b><br>'+esc(x[1].name)+'<br>'+esc(x[2].name)+'<div class="row" style="margin-top:7px"><button class="btn twinShow" data-a="'+x[1].id+'" data-b="'+x[2].id+'">Mostra entrambe</button></div></div>').join(''):'<div class="card">Nessuna gemella evidente. Importa più GPX e riprova.</div>';
+ document.querySelectorAll('.twinShow').forEach(b=>b.onclick=()=>{tracks.forEach(t=>t.visible=(t.id===b.dataset.a||t.id===b.dataset.b));selectedId=b.dataset.a;render();fit(sel())})};
+function updatePwaStatus(){const el=$('pwaStatus');if(el)el.innerHTML='<b>Stato</b><br>'+(navigator.onLine?'Online':'Offline')+' · '+(matchMedia('(display-mode: standalone)').matches?'App installata':'Browser')+'<br><small class="mut">HTTPS: '+(location.protocol==='https:'?'sì':'no')+' · Service worker: '+('serviceWorker' in navigator?'supportato':'non supportato')+'</small>'}
+$('installBtn2').onclick=()=>{if(deferredInstall)$('installBtn').click();else toast('Usa menu Chrome: Installa app o Aggiungi a schermata Home')};
+$('clearCacheBtn').onclick=async()=>{if('caches' in window){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}toast('Cache app pulita. Ricarica la pagina')};
+addEventListener('online',updatePwaStatus);addEventListener('offline',updatePwaStatus);
+
+load();tracks.forEach(guessMeta);render();fit(sel());refreshToolUi();
 </script>
 </body>
 </html>
