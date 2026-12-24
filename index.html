@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10231c">
+<meta name="lollogpx-version" content="4.0.13">
+<script src="versione.js"></script>
+<title>LolloGpx alpha</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#10231c}
+#map{position:fixed;inset:0}
+.glass{background:rgba(16,35,28,.72);color:#fff;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.22);border-radius:14px;box-shadow:0 4px 18px rgba(0,0,0,.28)}
+#top{position:fixed;top:10px;left:10px;right:10px;display:flex;gap:8px;align-items:center;padding:7px 9px;z-index:1000}
+#top .title{font-weight:800;white-space:nowrap}#top .name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:.95}
+#top .stats{font-size:12px;opacity:.85;white-space:nowrap}
+button{font:inherit;cursor:pointer}
+.btn{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:7px 10px;font-size:13px}
+.btn:active,.btn.on{background:#e86a17;border-color:#ffb27a}
+#tools{position:fixed;left:10px;top:76px;display:flex;flex-direction:column;gap:6px;padding:6px;z-index:1000}
+#tools button{width:42px;height:42px;border-radius:11px;background:rgba(255,255,255,.13);color:#fff;border:1px solid rgba(255,255,255,.22);font-size:18px}
+#tools button.on{background:#e86a17}
+#layers{position:fixed;right:10px;top:76px;padding:8px;z-index:1000;font-size:13px;display:flex;flex-direction:column;gap:6px}
+#layers select{border-radius:8px;padding:5px}
+#bottom{position:fixed;left:10px;right:10px;bottom:10px;display:flex;gap:8px;align-items:center;padding:7px 9px;z-index:1000}
+#hint{flex:1;font-size:13px;min-width:0}
+#library{position:fixed;left:10px;top:76px;bottom:76px;width:min(340px,86vw);padding:12px;z-index:1100;display:none;overflow:auto}
+#library.open{display:block}
+#library h2{margin:2px 0 10px;font-size:18px}
+#search{width:100%;padding:9px;border-radius:10px;border:0;margin-bottom:10px}
+.track{padding:10px;border-radius:12px;background:rgba(255,255,255,.11);margin-bottom:8px;cursor:pointer}
+.track.sel{outline:2px solid #e86a17}
+.track b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.track small{opacity:.82}
+.track .row{display:flex;gap:6px;margin-top:7px}
+#toast{position:fixed;left:50%;bottom:82px;transform:translateX(-50%);padding:9px 13px;z-index:1200;display:none;max-width:92vw;text-align:center;font-size:14px}
+.leaflet-control-attribution{font-size:10px}
+@media(max-width:640px){#top .stats{display:none}#tools button{width:40px;height:40px}#hint{font-size:12px}.btn{padding:7px 8px}}
+</style>
+</head>
+<body>
+<div id="map"></div>
+<div id="top" class="glass">
+  <div class="title">LolloGpx <small>alpha.13</small></div>
+  <div class="name" id="trackName">Nessuna traccia</div>
+  <div class="stats" id="stats"></div>
+  <button class="btn" id="libBtn">Libreria</button>
+  <button class="btn" id="importBtn">Importa</button>
+  <button class="btn" id="installBtn" style="display:none">Installa</button>
+</div>
+<div id="tools" class="glass">
+  <button data-tool="hand" class="on" title="Mano: sposta mappa">✋</button>
+  <button data-tool="ab" title="Seleziona punti A e B">◎</button>
+  <button id="cutBtn" title="Taglia tra A e B, lascia aperto">✂</button>
+  <button data-tool="pencil" title="Matita libera">✏️</button>
+  <button data-tool="assisted" title="Assistita su strade e sentieri">🧭</button>
+  <button data-tool="eraser" title="Gomma">⌫</button>
+  <button id="joinBtn" title="Unisci i pezzi in un percorso">🔗</button>
+  <button id="reverseBtn" title="Inverti traccia">⇅</button>
+  <button id="undoBtn" title="Annulla">↩</button>
+</div>
+<div id="layers" class="glass">
+  <select id="baseLayer">
+    <option value="topo">Topografica</option>
+    <option value="osm">Strade</option>
+    <option value="sat">Satellite</option>
+  </select>
+  <label><input type="checkbox" id="trails"> Sentieri</label>
+  <label><input type="checkbox" id="shade"> Ombreggiatura</label>
+</div>
+<aside id="library" class="glass">
+  <h2>Libreria GPX</h2>
+  <input id="search" type="search" placeholder="Cerca traccia...">
+  <div id="trackList"></div>
+  <button class="btn" id="importBtn2">Importa GPX o ZIP</button>
+</aside>
+<div id="bottom" class="glass">
+  <div id="hint">Mano: sposta la mappa. Importa un GPX o prova la demo.</div>
+  <button class="btn" id="renameBtn">Rinomina</button>
+  <button class="btn" id="exportBtn">Esporta GPX</button>
+  <button class="btn" id="deleteBtn">Elimina</button>
+</div>
+<div id="toast" class="glass"></div>
+<input id="fileInput" type="file" accept=".gpx,.zip,application/gpx+xml,application/zip" multiple hidden>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const colors=['#e86a17','#1976d2','#2e7d32','#8e24aa','#c62828','#00838f'];
+let tracks=[],selectedId=null,tool='hand',selAB=[],history=[],assistedLast=null,deferredInstall=null;
+const map=L.map('map',{zoomControl:false}).setView([44.95,6.95],12);
+L.control.zoom({position:'bottomright'}).addTo(map);
+const bases={
+ topo:L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',{maxZoom:17,attribution:'OpenTopoMap, OpenStreetMap'}),
+ osm:L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'OpenStreetMap'}),
+ sat:L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:18,attribution:'Esri'})
+};
+let base=bases.topo.addTo(map);
+const trails=L.tileLayer('https://tile.waymarkedtrails.org/hiking/{z}/{x}/{y}.png',{maxZoom:18,opacity:.75});
+const shade=L.tileLayer('https://services.arcgisonline.com/ArcGIS/rest/services/Elevation/World_Hillshade/MapServer/tile/{z}/{y}/{x}',{maxZoom:16,opacity:.38});
+$('baseLayer').onchange=e=>{map.removeLayer(base);base=bases[e.target.value].addTo(map);base.bringToBack()};
+$('trails').onchange=e=>e.target.checked?trails.addTo(map):map.removeLayer(trails);
+$('shade').onchange=e=>e.target.checked?shade.addTo(map):map.removeLayer(shade);
+const layerGroup=L.layerGroup().addTo(map);
+function toast(msg){const t=$('toast');t.textContent=msg;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',3200)}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function sel(){return tracks.find(t=>t.id===selectedId)}
+function save(){try{localStorage.setItem('lollogpx-alpha',JSON.stringify(tracks))}catch(e){}}
+function load(){try{tracks=JSON.parse(localStorage.getItem('lollogpx-alpha')||'[]')}catch(e){tracks=[]}
+ if(!tracks.length){tracks=[{id:'demo',name:'Demo Pragelato',color:colors[0],visible:true,segments:[[[44.955,6.915,1520],[44.962,6.935,1580],[44.971,6.952,1660],[44.978,6.972,1740],[44.984,6.995,1810],[44.991,7.018,1880]]]}]}
+ selectedId=tracks[0].id}
+function pushHistory(){history.push(JSON.stringify(tracks));if(history.length>40)history.shift()}
+function distM(a,b){return map.distance([a[0],a[1]],[b[0],b[1]])}
+function stats(t){let d=0,up=0,n=0;if(!t)return{d,up,n};t.segments.forEach(s=>{n+=s.length;for(let i=1;i<s.length;i++){d+=distM(s[i-1],s[i]);const e=(s[i][2]||0)-(s[i-1][2]||0);if(e>0)up+=e}});return{d,up,n}}
+function render(){
+ layerGroup.clearLayers();
+ tracks.forEach(t=>{if(t.visible===false)return;t.segments.forEach(seg=>{if(seg.length<2)return;
+   const line=L.polyline(seg.map(p=>[p[0],p[1]]),{color:t.color,weight:t.id===selectedId?5:3,opacity:.92}).addTo(layerGroup);
+   line.on('click',e=>{selectedId=t.id;render();mapClick(e)});
+ })});
+ selAB.forEach((s,i)=>{const t=sel();if(t&&t.segments[s.seg]&&t.segments[s.seg][s.idx]){const p=t.segments[s.seg][s.idx];L.marker([p[0],p[1]]).addTo(layerGroup).bindTooltip(i?'B':'A',{permanent:true,direction:'top'})}});
+ const t=sel(),st=stats(t);
+ $('trackName').textContent=t?t.name:'Nessuna traccia';
+ $('stats').textContent=t?((st.d/1000).toFixed(2)+' km · D+ '+Math.round(st.up)+' m · '+st.n+' punti'):'';
+ renderLibrary();save();
+}
+function renderLibrary(){
+ const q=$('search').value.toLowerCase(),box=$('trackList');box.innerHTML='';
+ tracks.filter(t=>t.name.toLowerCase().includes(q)).forEach(t=>{const st=stats(t);
+  const div=document.createElement('div');div.className='track'+(t.id===selectedId?' sel':'');
+  div.innerHTML='<b>'+esc(t.name)+'</b><small>'+(st.d/1000).toFixed(2)+' km · D+ '+Math.round(st.up)+' m · '+t.segments.length+' pezzi</small><div class="row"><button class="btn eye">'+(t.visible===false?'Mostra':'Nascondi')+'</button><button class="btn exp">GPX</button></div>';
+  div.onclick=()=>{selectedId=t.id;selAB=[];render();fit(t)};
+  div.querySelector('.eye').onclick=e=>{e.stopPropagation();t.visible=t.visible===false?true:false;render()};
+  div.querySelector('.exp').onclick=e=>{e.stopPropagation();exportTrack(t)};
+  box.appendChild(div)});
+}
+function fit(t){if(!t)return;const pts=t.segments.flat().map(p=>[p[0],p[1]]);if(pts.length)map.fitBounds(pts,{padding:[70,70]})}
+function nearest(latlng){const t=sel();if(!t)return null;let best=null;
+ t.segments.forEach((seg,si)=>seg.forEach((p,i)=>{const d=map.distance(latlng,[p[0],p[1]]);if(!best||d<best.d)best={seg:si,idx:i,d}}));return best}
+function setTool(next){tool=next;assistedLast=null;
+ document.querySelectorAll('#tools [data-tool]').forEach(b=>b.classList.toggle('on',b.dataset.tool===tool));
+ const drawing=(tool==='pencil'||tool==='eraser');
+ if(drawing){map.dragging.disable();map.getContainer().style.touchAction='none'}else{map.dragging.enable();map.getContainer().style.touchAction=''}
+ $('hint').textContent={hand:'Mano: sposta la mappa.',ab:'Tocca due punti della traccia: A e B, poi premi le forbici.',pencil:'Matita: disegna col dito, penna o mouse. Crea un nuovo pezzo.',assisted:'Assistita: tocca i punti, il percorso segue strade e sentieri.',eraser:'Gomma: passa sopra i punti da cancellare. Il vuoto resta aperto.'}[tool];
+}
+document.querySelectorAll('#tools [data-tool]').forEach(b=>b.onclick=()=>setTool(b.dataset.tool));
+async function mapClick(e){
+ if(tool==='ab'){const n=nearest(e.latlng);if(!n)return;if(selAB.length>=2)selAB=[];selAB.push(n);render();
+  toast(selAB.length===1?'Punto A scelto, tocca B':'A e B scelti: premi le forbici per tagliare');return}
+ if(tool==='assisted'){const t=sel();if(!t){toast('Importa o crea prima una traccia');return}
+  const p=[e.latlng.lat,e.latlng.lng,0];
+  if(!assistedLast){pushHistory();t.segments.push([p]);assistedLast=p;render();toast('Partenza assistita scelta, tocca la destinazione');return}
+  toast('Calcolo percorso assistito...');
+  try{const url='https://router.project-osrm.org/route/v1/foot/'+assistedLast[1]+','+assistedLast[0]+';'+p[1]+','+p[0]+'?overview=full&geometries=geojson';
+   const r=await fetch(url),j=await r.json(),coords=j.routes[0].geometry.coordinates;
+   const seg=t.segments[t.segments.length-1];coords.slice(1).forEach(c=>seg.push([c[1],c[0],0]));
+  }catch(err){t.segments[t.segments.length-1].push(p);toast('Assistita non disponibile, aggiunto punto diretto')}
+  assistedLast=p;render();return}
+}
+map.on('click',mapClick);
+$('cutBtn').onclick=()=>{const t=sel();if(!t||selAB.length<2){toast('Prima scegli A e B con lo strumento ◎');return}
+ if(selAB[0].seg!==selAB[1].seg){toast('A e B devono stare sullo stesso pezzo');return}
+ pushHistory();const si=selAB[0].seg;let a=Math.min(selAB[0].idx,selAB[1].idx),b=Math.max(selAB[0].idx,selAB[1].idx);
+ const seg=t.segments[si],before=seg.slice(0,a+1),after=seg.slice(b);
+ t.segments.splice(si,1,...[before,after].filter(s=>s.length));selAB=[];render();
+ toast('Tratto cancellato. Il taglio resta aperto: ridisegnalo tu')};
+$('joinBtn').onclick=()=>{const t=sel();if(!t||t.segments.length<2){toast('C’è già un solo pezzo');return}
+ pushHistory();t.segments=[t.segments.flat()];render();toast('Pezzi uniti in un unico percorso')};
+$('reverseBtn').onclick=()=>{const t=sel();if(!t)return;pushHistory();t.segments=t.segments.slice().reverse().map(s=>s.slice().reverse());render();toast('Traccia invertita')};
+$('undoBtn').onclick=()=>{if(!history.length){toast('Niente da annullare');return}tracks=JSON.parse(history.pop());if(!sel()&&tracks.length)selectedId=tracks[0].id;selAB=[];render();toast('Annullato')};
+let drawing=false,lastErase=0;
+function pointerLatLng(ev){const r=map.getContainer().getBoundingClientRect();return map.containerPointToLatLng([ev.clientX-r.left,ev.clientY-r.top])}
+function eraseAt(latlng){const t=sel();if(!t)return;const c=map.latLngToContainerPoint(latlng);
+ t.segments=t.segments.flatMap(seg=>{const parts=[];let cur=[];
+  seg.forEach(p=>{const pc=map.latLngToContainerPoint([p[0],p[1]]);
+   if(Math.hypot(pc.x-c.x,pc.y-c.y)<26){if(cur.length)parts.push(cur);cur=[]}else cur.push(p)});
+  if(cur.length)parts.push(cur);return parts.filter(s=>s.length)});render()}
+map.getContainer().addEventListener('pointerdown',ev=>{
+ if(tool!=='pencil'&&tool!=='eraser')return;const t=sel();if(!t){toast('Importa prima una traccia');return}
+ drawing=true;pushHistory();const ll=pointerLatLng(ev);
+ if(tool==='pencil'){t.segments.push([[ll.lat,ll.lng,0]]);render()}else eraseAt(ll);
+});
+map.getContainer().addEventListener('pointermove',ev=>{
+ if(!drawing)return;const t=sel(),ll=pointerLatLng(ev);if(!t)return;
+ if(tool==='pencil'){const seg=t.segments[t.segments.length-1],last=seg[seg.length-1];
+  if(!last||map.distance(ll,[last[0],last[1]])>8){seg.push([ll.lat,ll.lng,0]);render()}}
+ else if(Date.now()-lastErase>70){lastErase=Date.now();eraseAt(ll)}
+});
+addEventListener('pointerup',()=>{if(drawing){drawing=false;render();toast(tool==='pencil'?'Pezzo disegnato. Uniscilo quando vuoi':'Gomma passata, vuoto lasciato aperto')}});
+function parseGPX(text,fallback){
+ const doc=new DOMParser().parseFromString(text,'application/xml');
+ const name=(doc.querySelector('metadata > name')||doc.querySelector('trk > name')||{}).textContent||fallback.replace(/\.gpx$/i,'');
+ let segs=[...doc.querySelectorAll('trkseg')].map(seg=>[...seg.querySelectorAll('trkpt')].map(pt=>[+pt.getAttribute('lat'),+pt.getAttribute('lon'),+(pt.querySelector('ele')?.textContent||0)]));
+ if(!segs.flat().length)segs=[[...doc.querySelectorAll('rtept')].map(pt=>[+pt.getAttribute('lat'),+pt.getAttribute('lon'),+(pt.querySelector('ele')?.textContent||0)])];
+ segs=segs.filter(s=>s.length);if(!segs.length)throw new Error('GPX vuoto');
+ return{id:'t'+Date.now()+Math.random().toString(16).slice(2),name:name.trim(),color:colors[tracks.length%colors.length],visible:true,segments:segs};
+}
+async function importFiles(files){pushHistory();let ok=0;
+ for(const f of files){
+  try{
+   if(/\.zip$/i.test(f.name)){const zip=await JSZip.loadAsync(f);
+    for(const entry of Object.values(zip.files)){if(!entry.dir&&/\.gpx$/i.test(entry.name)){tracks.push(parseGPX(await entry.async('text'),entry.name.split('/').pop()));ok++}}}
+   else{tracks.push(parseGPX(await f.text(),f.name));ok++}
+  }catch(e){toast('Non riesco a leggere '+f.name)}
+ }
+ if(ok){selectedId=tracks[tracks.length-1].id;render();fit(sel());toast(ok+' tracce importate')}
+}
+$('importBtn').onclick=$('importBtn2').onclick=()=>$('fileInput').click();
+$('fileInput').onchange=e=>{importFiles([...e.target.files]);e.target.value=''};
+$('libBtn').onclick=()=>$('library').classList.toggle('open');
+$('search').oninput=renderLibrary;
+function exportTrack(t){if(!t)return;
+ const segXml=t.segments.map(seg=>'<trkseg>'+seg.map(p=>'<trkpt lat="'+p[0]+'" lon="'+p[1]+'">'+(p[2]?'<ele>'+p[2]+'</ele>':'')+'</trkpt>').join('')+'</trkseg>').join('');
+ const xml='<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="LolloGpx alpha" xmlns="http://www.topografix.com/GPX/1/1"><metadata><name>'+esc(t.name)+'</name></metadata><trk><name>'+esc(t.name)+'</name>'+segXml+'</trk></gpx>';
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([xml],{type:'application/gpx+xml'}));
+ a.download=t.name.replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'-')+'.gpx';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+ toast('GPX esportato senza data e ora')}
+$('exportBtn').onclick=()=>exportTrack(sel());
+$('renameBtn').onclick=()=>{const t=sel();if(!t)return;const n=prompt('Nuovo nome traccia',t.name);if(n&&n.trim()){pushHistory();t.name=n.trim();render()}};
+$('deleteBtn').onclick=()=>{const t=sel();if(!t)return;if(confirm('Eliminare '+t.name+' dalla libreria?')){pushHistory();tracks=tracks.filter(x=>x.id!==t.id);selectedId=tracks[0]?.id||null;render()}};
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;$('installBtn').style.display=''});
+$('installBtn').onclick=async()=>{if(!deferredInstall)return;deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;$('installBtn').style.display='none'};
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js');
+load();render();fit(sel());
+</script>
+</body>
+</html>
