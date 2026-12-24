@@ -28,5 +28,27 @@
       "type": "image/png",
       "purpose": "maskable"
     }
+  ],
+  "shortcuts": [
+    {
+      "name": "Libreria",
+      "short_name": "Libreria",
+      "url": "./?tab=libreria"
+    },
+    {
+      "name": "Editor",
+      "short_name": "Editor",
+      "url": "./?tab=modifica"
+    },
+    {
+      "name": "Mappe",
+      "short_name": "Mappe",
+      "url": "./?tab=mappe"
+    },
+    {
+      "name": "Gemelle",
+      "short_name": "Gemelle",
+      "url": "./?tab=gemelle"
+    }
   ]
 }
