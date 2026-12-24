@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#10231c">
-<meta name="lollogpx-version" content="4.0.15">
+<meta name="lollogpx-version" content="4.0.16">
 <script src="versione.js"></script>
 <title>LolloGpx alpha</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -61,7 +61,7 @@ small.mut{opacity:.82}.badge{background:#e86a17;border-radius:999px;padding:1px 
 .track .meta{display:block;opacity:.85;margin-top:2px}.track input[type=checkbox]{transform:scale(1.15)}
 @media(max-width:640px){#panel{left:10px;right:10px;top:auto;bottom:64px;width:auto;height:64vh}#layers{display:none}#layers.show{display:flex;top:66px}#top .name{max-width:34vw}#bottom .btn{padding:6px 7px;font-size:12px}}
 
-/* alpha.15: interfaccia come screenshot prova alpha.12 */
+/* alpha.16: interfaccia come screenshot prova alpha.12 */
 #top,#bottom{display:none!important}
 #layers{display:none!important}#layers.show{display:flex!important;right:184px;top:92px;z-index:1160}
 #tools{left:8px;top:92px;width:66px;background:rgba(18,22,20,.95);border:1px solid rgba(255,255,255,.14);border-radius:19px;padding:6px;gap:4px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
@@ -94,12 +94,15 @@ small.mut{opacity:.82}.badge{background:#e86a17;border-radius:999px;padding:1px 
 .leaflet-control-attribution a{color:#fff!important}
 #panel{top:66px;bottom:76px}
 @media(max-width:640px){#rightStack{width:154px;top:86px}.stackCard{padding:9px 10px}.stackCard b{font-size:18px}.stackCard.download b{font-size:19px}#tools{top:86px}#hudTitle{max-width:54vw;font-size:12px}#hudCoords{left:80px;bottom:74px;font-size:11px;padding:8px}#hudStatus{bottom:74px;font-size:13px;padding:10px 14px;transform:translateX(-8%)}#hudStats{left:80px;font-size:15px;padding:12px 14px}#hudActions button{font-size:15px;padding:13px 14px}#mapControls{top:57vh}}
+
+/* alpha.16: icone SVG, menu principale senza PWA e Scarica ZIP */
+.ico{display:flex;align-items:center;justify-content:center;line-height:0}.ico svg{width:25px;height:25px}#undoBtn .ico svg,#redoBtn .ico svg{width:24px;height:24px}.stackIco{display:flex;align-items:center;justify-content:center;width:30px;height:30px;flex:0 0 30px}.stackIco svg{width:27px;height:27px}#hudActions button{display:inline-flex;align-items:center;gap:8px}.hudIco{display:flex;line-height:0}.hudIco svg{width:22px;height:22px}#mapControls button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0}#mapControls svg{width:25px;height:25px}#compassBtn small{font-size:10px;line-height:1;font-weight:800}#modeBar button{display:inline-flex;align-items:center;gap:6px}#modeBar svg{width:17px;height:17px}.btnIco{display:inline-flex;vertical-align:-4px;margin-right:6px;line-height:0}.btnIco svg{width:18px;height:18px}
 </style>
 </head>
 <body>
 <div id="map"></div>
 <div id="top" class="glass">
-  <div class="title">LolloGpx <small>alpha.15</small></div>
+  <div class="title">LolloGpx <small>alpha.16</small></div>
   <div class="name" id="trackName">Nessuna traccia</div>
   <div class="stats" id="stats"></div>
   <button class="btn" id="libBtn">Libreria</button>
@@ -117,7 +120,7 @@ small.mut{opacity:.82}.badge{background:#e86a17;border-radius:999px;padding:1px 
   <button id="reverseBtn" title="Inverti traccia">⇅</button>
   <button id="undoBtn" title="Annulla">↩</button><button id="redoBtn" title="Ripeti">↪</button>
 </div>
-<div id="modeBar" class="glass"><button id="modeFree">Matita libera</button><button id="modeAssist">Assistita sentieri</button></div>
+<div id="modeBar" class="glass"><button id="modeFree"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.2-4.2L16.6 4.4a2.1 2.1 0 0 1 3 3L8.2 18.8z"/><path d="m14.8 6.2 3 3"/></svg>Matita libera</button><button id="modeAssist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path stroke-dasharray="3 3" d="M8.2 16.2c3.8-1.2 2.2-5.8 6-7.4"/></svg>Assistita sentieri</button></div>
 <div id="layers" class="glass">
   <select id="baseLayer">
     <option value="topo">Topografica</option>
@@ -129,17 +132,15 @@ small.mut{opacity:.82}.badge{background:#e86a17;border-radius:999px;padding:1px 
 </div>
 
 
-<div id="hudTitle">LolloGpx alpha.15</div>
+<div id="hudTitle">LolloGpx alpha.16</div>
 <div id="rightStack">
- <button class="stackCard" id="stackMap"><span class="stackIco">▱</span><span><b>Mappa</b><small id="stackMapSub">Topografica</small></span></button>
- <button class="stackCard pro" id="stackPro"><span class="stackIco">✦</span><span><b>Pro</b><small>Cosa manca</small></span></button>
- <button class="stackCard twins" id="stackTwins"><span class="stackIco">▣</span><span><b>Gemelle</b><small>e Varianti</small></span></button>
- <button class="stackCard pwa" id="stackPwa"><span class="stackIco">▯</span><span><b>PWA</b><small>alpha.15</small></span></button>
- <button class="stackCard download" id="stackDownload"><span class="stackIco" style="color:#fff">⇩</span><span><b>Scarica<br>PWA<br>ZIP</b><small>LolloGpx-PWA-alpha.zip</small></span></button>
+ <button class="stackCard" id="stackMap"><span class="stackIco"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><span><b>Mappa</b><small id="stackMapSub">Topografica</small></span></button>
+ <button class="stackCard pro" id="stackPro"><span class="stackIco"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4l1.7 4.8L17.5 10.5l-4.8 1.7L11 17l-1.7-4.8L4.5 10.5l4.8-1.7z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg></span><span><b>Pro</b><small>Cosa manca</small></span></button>
+ <button class="stackCard twins" id="stackTwins"><span class="stackIco"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span><span><b>Gemelle</b><small>e Varianti</small></span></button>
 </div>
-<div id="mapControls"><button id="compassBtn" title="Nord">◎<br><small style="font-size:11px">N</small></button><button id="locateBtn" class="square" title="Posizione">⌖</button><button id="zoomInBtn" class="square">+</button><button id="zoomOutBtn" class="square">−</button></div>
+<div id="mapControls"><button id="compassBtn" title="Nord"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg><small>N</small></button><button id="locateBtn" class="square" title="Posizione"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/></svg></button><button id="zoomInBtn" class="square" title="Zoom avanti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button id="zoomOutBtn" class="square" title="Zoom indietro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></button></div>
 <div id="hudCoords">◎ --</div><div id="hudStatus">Mano</div><div id="hudStats">-- km · D+ -- m</div>
-<div id="hudActions"><button id="hudLibrary">▭ Libreria<span id="hudCount">0</span></button><button id="hudTools">Strumenti</button></div>
+<div id="hudActions"><button id="hudLibrary"><span class="hudIco"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>Libreria<span id="hudCount">0</span></button><button id="hudTools"><span class="hudIco"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></span>Strumenti</button></div>
 <aside id="panel" class="glass">
  <div class="tabs">
   <button data-tab="libreria" class="on">Libreria</button><button data-tab="modifica">Modifica</button><button data-tab="mappe">Mappe</button><button data-tab="online">Online</button><button data-tab="pro">Pro</button><button data-tab="gemelle">Gemelle</button><button data-tab="pwa">PWA</button><button id="panelClose">×</button>
@@ -219,8 +220,8 @@ small.mut{opacity:.82}.badge{background:#e86a17;border-radius:999px;padding:1px 
  <section id="tab-pwa" class="tabpage">
   <h2>PWA e pubblicazione</h2>
   <div id="pwaStatus" class="card"></div>
-  <div class="row"><button class="btn" id="installBtn2">Installa app</button><button class="btn" id="clearCacheBtn">Pulisci cache app</button></div>
-  <div class="card"><b>Versione</b><br>4.0.0-alpha.15 · by Lollo ®2026<br><small class="mut">Pubblicabile con Pubblica su baudinolorenzo73/LolloGpx. Dopo la prima apertura online, app e libreria restano usabili offline.</small></div>
+  <div class="row"><button class="btn" id="installBtn2">Installa app</button><button class="btn" id="clearCacheBtn">Pulisci cache app</button></div><div class="row" style="margin-top:6px"><button class="btn" id="downloadPwaZipBtn"><span class="btnIco"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4"/><path d="M5 20h14"/></svg></span>Scarica ZIP PWA</button></div>
+  <div class="card"><b>Versione</b><br>4.0.0-alpha.16 · by Lollo ®2026<br><small class="mut">Pubblicabile con Pubblica su baudinolorenzo73/LolloGpx. Dopo la prima apertura online, app e libreria restano usabili offline.</small></div>
  </section>
 </aside>
 
@@ -232,6 +233,10 @@ small.mut{opacity:.82}.badge{background:#e86a17;border-radius:999px;padding:1px 
 </div>
 <div id="toast" class="glass"></div>
 <input id="fileInput" type="file" accept=".gpx,.zip,application/gpx+xml,application/zip" multiple hidden>
+<script>
+// alpha.16: icone dock subito, senza aspettare Leaflet
+(function(){const labels={hand:['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 12V6.5a1.5 1.5 0 0 1 3 0V11m0-6.5v-1a1.5 1.5 0 0 1 3 0V11m0-6a1.5 1.5 0 0 1 3 0v7m0-4a1.5 1.5 0 0 1 3 0v6c0 4-2.5 7-6.5 7S7 18.5 5.6 15L4 11.5c-.4-1 .8-2 1.7-1.3L8 12"/></svg>','Mano'],ab:['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5 19 11l-6.2 1.8L10 19z" fill="currentColor" stroke="none"/><path d="M12.8 12.8 17.2 17.2"/></svg>','Selez.'],eraser:['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 21-4.2-4.2a2 2 0 0 1 0-2.8L12.4 4.4a2 2 0 0 1 2.8 0l4.4 4.4a2 2 0 0 1 0 2.8L13 18.2"/><path d="M7 21h14"/><path d="m8.5 12.5 6 6"/></svg>','Gomma'],pencil:['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.2-4.2L16.6 4.4a2.1 2.1 0 0 1 3 3L8.2 18.8z"/><path d="m14.8 6.2 3 3"/></svg>','Matita'],lasso:['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke-dasharray="3.2 3" d="M12 3.5c4.8 0 8.5 3.2 8.5 7.3S16.8 18 12 18 3.5 14.9 3.5 10.8 7.2 3.5 12 3.5z"/><path d="M7.5 16.8c-.8 1.8-2 3-3.7 3.7"/><circle cx="12" cy="10.8" r="1.1" fill="currentColor" stroke="none"/></svg>','Lazo']};const order={hand:1,ab:2,eraser:3,pencil:4,lasso:5};document.querySelectorAll('#tools [data-tool]').forEach(b=>{const l=labels[b.dataset.tool];if(l){b.innerHTML='<span class="ico">'+l[0]+'</span><span>'+l[1]+'</span>';b.style.order=order[b.dataset.tool]}});const u=document.getElementById('undoBtn'),r=document.getElementById('redoBtn');if(u){u.innerHTML='<span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h9.5a5.5 5.5 0 0 1 0 11H11"/></svg></span>';u.style.order=6}if(r){r.innerHTML='<span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9h-9.5a5.5 5.5 0 0 0 0 11H13"/></svg></span>';r.style.order=7}})();
+</script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
@@ -372,7 +377,7 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;
 $('installBtn').onclick=async()=>{if(!deferredInstall)return;deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;$('installBtn').style.display='none'};
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js');
 
-// --- alpha.15: pannelli della prova ---
+// --- alpha.16: pannelli della prova ---
 const checkedTracks=new Set();let future=[],lassoSel=[],lassoRect=null,lassoStart=null;
 function openPanel(tab){$('panel').classList.add('open');if(tab)showTab(tab);drawProfile();updatePwaStatus()}
 function showTab(tab){document.querySelectorAll('.tabs [data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));document.querySelectorAll('.tabpage').forEach(p=>p.classList.toggle('on',p.id==='tab-'+tab));if(tab==='modifica')drawProfile();if(tab==='pwa')updatePwaStatus()}
@@ -425,7 +430,7 @@ function renderLibrary(){const q=$('search').value.toLowerCase(),fv=$('filterVal
  $('libBtn').innerHTML='Libreria'+(checkedTracks.size?' <span class="badge">'+checkedTracks.size+'</span>':'');}
 $('search').oninput=renderLibrary;$('filterValley').onchange=renderLibrary;
 function gpxXml(t){const segXml=t.segments.map(seg=>'<trkseg>'+seg.map(p=>'<trkpt lat="'+p[0]+'" lon="'+p[1]+'">'+(p[2]?'<ele>'+p[2]+'</ele>':'')+'</trkpt>').join('')+'</trkseg>').join('');
- return '<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="LolloGpx alpha.15" xmlns="http://www.topografix.com/GPX/1/1"><metadata><name>'+esc(t.name)+'</name></metadata><trk><name>'+esc(t.name)+'</name>'+segXml+'</trk></gpx>'}
+ return '<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="LolloGpx alpha.16" xmlns="http://www.topografix.com/GPX/1/1"><metadata><name>'+esc(t.name)+'</name></metadata><trk><name>'+esc(t.name)+'</name>'+segXml+'</trk></gpx>'}
 function fileName(t){return t.name.replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'-')+'.gpx'}
 async function exportZip(list,label){if(!list.length){toast('Nessuna traccia da esportare');return}const zip=new JSZip();list.forEach(t=>zip.file(fileName(t),gpxXml(t)));
  const blob=await zip.generateAsync({type:'blob'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='LolloGpx-'+label+'.zip';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast(list.length+' GPX esportati in ZIP, senza data e ora')}
@@ -484,30 +489,30 @@ addEventListener('online',updatePwaStatus);addEventListener('offline',updatePwaS
 
 load();tracks.forEach(guessMeta);render();fit(sel());refreshToolUi();
 
-// --- alpha.15: pelle come prova alpha.12 ---
+// --- alpha.16: pelle come prova alpha.12 ---
 (function(){
- const labels={hand:['✋','Mano'],ab:['➤','Selez.'],eraser:['◇','Gomma'],pencil:['✎','Matita'],lasso:['◯','Lazo']};
+ const labels={hand:['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 12V6.5a1.5 1.5 0 0 1 3 0V11m0-6.5v-1a1.5 1.5 0 0 1 3 0V11m0-6a1.5 1.5 0 0 1 3 0v7m0-4a1.5 1.5 0 0 1 3 0v6c0 4-2.5 7-6.5 7S7 18.5 5.6 15L4 11.5c-.4-1 .8-2 1.7-1.3L8 12"/></svg>','Mano'],ab:['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5 19 11l-6.2 1.8L10 19z" fill="currentColor" stroke="none"/><path d="M12.8 12.8 17.2 17.2"/></svg>','Selez.'],eraser:['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 21-4.2-4.2a2 2 0 0 1 0-2.8L12.4 4.4a2 2 0 0 1 2.8 0l4.4 4.4a2 2 0 0 1 0 2.8L13 18.2"/><path d="M7 21h14"/><path d="m8.5 12.5 6 6"/></svg>','Gomma'],pencil:['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.2-4.2L16.6 4.4a2.1 2.1 0 0 1 3 3L8.2 18.8z"/><path d="m14.8 6.2 3 3"/></svg>','Matita'],lasso:['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke-dasharray="3.2 3" d="M12 3.5c4.8 0 8.5 3.2 8.5 7.3S16.8 18 12 18 3.5 14.9 3.5 10.8 7.2 3.5 12 3.5z"/><path d="M7.5 16.8c-.8 1.8-2 3-3.7 3.7"/><circle cx="12" cy="10.8" r="1.1" fill="currentColor" stroke="none"/></svg>','Lazo']};
  const order={hand:1,ab:2,eraser:3,pencil:4,lasso:5};
  document.querySelectorAll('#tools [data-tool]').forEach(b=>{const l=labels[b.dataset.tool];if(l){b.innerHTML='<span class="ico">'+l[0]+'</span><span>'+l[1]+'</span>';b.style.order=order[b.dataset.tool]}});
- $('undoBtn').innerHTML='<span class="ico">↩</span>';$('undoBtn').style.order=6;
- $('redoBtn').innerHTML='<span class="ico">↪</span>';$('redoBtn').style.order=7;
+ $('undoBtn').innerHTML='<span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h9.5a5.5 5.5 0 0 1 0 11H11"/></svg></span>';$('undoBtn').style.order=6;
+ $('redoBtn').innerHTML='<span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9h-9.5a5.5 5.5 0 0 0 0 11H13"/></svg></span>';$('redoBtn').style.order=7;
  const demo=tracks.find(t=>t.id==='demo');
  if(demo){demo.color='#237a3c';if(demo.segments.flat().length<=6)demo.segments=[[[44.955,6.915,1520],[44.958,6.922,1545],[44.960,6.928,1560],[44.963,6.936,1590],[44.966,6.944,1625],[44.970,6.951,1660],[44.973,6.960,1705],[44.976,6.968,1740],[44.979,6.977,1780],[44.982,6.987,1820],[44.985,6.997,1855],[44.988,7.008,1880],[44.991,7.018,1905]]]}
  $('stackMap').onclick=()=>openPanel('mappe');
  $('stackPro').onclick=()=>openPanel('pro');
  $('stackTwins').onclick=()=>openPanel('gemelle');
- $('stackPwa').onclick=()=>openPanel('pwa');
+ 
  $('hudLibrary').onclick=()=>openPanel('libreria');
  $('hudTools').onclick=()=>openPanel('modifica');
  $('zoomInBtn').onclick=()=>map.zoomIn();$('zoomOutBtn').onclick=()=>map.zoomOut();
  $('compassBtn').onclick=()=>toast('Nord in alto');
  $('locateBtn').onclick=()=>{map.locate({setView:true,maxZoom:15});toast('Cerco la posizione')};
- $('stackDownload').onclick=async()=>{try{const zip=new JSZip();const files=['index.html','manifest.webmanifest','sw.js','versione.js','versione.json','README.md','icon-192.png','icon-512.png','maskable-512.png'];
+ $('downloadPwaZipBtn').onclick=async()=>{try{const zip=new JSZip();const files=['index.html','manifest.webmanifest','sw.js','versione.js','versione.json','README.md','icon-192.png','icon-512.png','maskable-512.png'];
   for(const f of files){const r=await fetch(f);if(r.ok)zip.file(f,await r.blob())}
   const blob=await zip.generateAsync({type:'blob'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='LolloGpx-PWA-alpha.zip';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('ZIP PWA scaricato')}
   catch(e){toast('Download ZIP non riuscito da qui')}};
  function updateHud(){const t=sel(),st=stats(t),c=map.getCenter();
-  $('hudTitle').textContent='LolloGpx alpha.15'+(t?' · '+t.name:'');
+  $('hudTitle').textContent='LolloGpx alpha.16'+(t?' · '+t.name:'');
   $('hudStats').textContent=t?((st.d/1000).toFixed(2).replace('.',',')+' km · D+ '+Math.round(st.up)+' m'):'Nessuna traccia';
   $('hudCoords').textContent='◎ '+c.lat.toFixed(5)+', '+c.lng.toFixed(5)+' · z'+map.getZoom();
   $('hudCount').textContent=tracks.length;
