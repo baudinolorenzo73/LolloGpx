@@ -1,10 +1,17 @@
 # LolloGpx
 
-Versione: **4.0.0-alpha.23**
+Versione: **4.0.0-alpha.24**
 
 by Lollo ®2026
 
 PWA pubblicabile costruita dalla alpha.18 e dalle specifiche MD delle prove alpha.
+
+## alpha.24: tracce visibili e più veloce
+
+- Tracce più spesse, con bordo bianco (nero quella selezionata) e colori più vivaci. I colori salvati non cambiano.
+- Toccando una traccia con lo strumento **Mano** si apre una scheda con Scheda, Modifica e GPX. Sul telefono succede anche toccandola in Libreria.
+- Ricerca, ridisegno della mappa e Annulla più leggeri con tante tracce.
+- Molti sentieri KML/GeoJSON importati insieme valgono un solo passo di Annulla.
 
 ## alpha.23: dati più al sicuro
 
@@ -33,7 +40,7 @@ PWA pubblicabile costruita dalla alpha.18 e dalle specifiche MD delle prove alph
 - **Backup:** data e ora nel nome, include WMS personalizzato e impostazioni di registrazione. Il ripristino si può annullare; unendo restano anche le raccolte.
 - **Registrazione:** Stop non resta più bloccato con soli punti isolati; il recupero usa la bozza più recente.
 
-La grafica non cambia. Non ancora fatto: velocità con librerie grandi (prevista alpha.24).
+La grafica non cambia. Non ancora fatto: velocità con librerie grandi (migliorata in alpha.24).
 
 ## Novità alpha.20c: scelta tracce e azioni in blocco
 
