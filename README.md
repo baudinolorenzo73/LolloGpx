@@ -6,6 +6,12 @@ by Lollo ®2026
 
 PWA pubblicabile costruita dalla alpha.18 e dalle specifiche MD delle prove alpha.
 
+## Novità 4.0.0-alpha.29
+
+- In basso: REC, Libreria e **Menu**. Il Menu è un elenco: Configura mappa, Le mie tracce, Cerca sentieri, Modifica traccia, Configurazione, Altro.
+- **Configurazione**: registrazione, velocità di cammino, backup, app; le voci avanzate sono chiuse.
+- **Percorsi pianificati (linee tratteggiate)**: se un file GPX ha anche la traccia registrata restano nascosti (interruttore in Configura mappa). Nessun dato viene cancellato.
+
 ## alpha.28: un solo progetto per PWA e APK
 
 - Lo stesso ZIP pubblica il sito e compila l'app Android (APK nelle Releases del repository). Istruzioni in [LEGGIMI.txt](LEGGIMI.txt).
