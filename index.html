@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#10231c">
-<meta name="lollogpx-version" content="4.0.20">
+<meta name="lollogpx-version" content="4.0.20c">
 <script src="versione.js"></script>
 <title>LolloGpx alpha</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -61,7 +61,7 @@ small.mut{opacity:.82}.badge{background:#e86a17;border-radius:999px;padding:1px 
 .track .meta{display:block;opacity:.85;margin-top:2px}.track input[type=checkbox]{transform:scale(1.15)}
 @media(max-width:640px){#panel{left:10px;right:10px;top:auto;bottom:64px;width:auto;height:64vh}#layers{display:none}#layers.show{display:flex;top:66px}#top .name{max-width:34vw}#bottom .btn{padding:6px 7px;font-size:12px}}
 
-/* alpha.20: interfaccia come screenshot prova alpha.12 */
+/* alpha.20c: interfaccia come screenshot prova alpha.12 */
 #top,#bottom{display:none!important}
 #layers{display:none!important}#layers.show{display:flex!important;right:184px;top:92px;z-index:1160}
 #tools{left:8px;top:92px;width:66px;background:rgba(18,22,20,.95);border:1px solid rgba(255,255,255,.14);border-radius:19px;padding:6px;gap:4px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
@@ -95,10 +95,10 @@ small.mut{opacity:.82}.badge{background:#e86a17;border-radius:999px;padding:1px 
 #panel{top:66px;bottom:76px}
 @media(max-width:640px){#rightStack{width:154px;top:86px}.stackCard{padding:9px 10px}.stackCard b{font-size:18px}.stackCard.download b{font-size:19px}#tools{top:86px}#hudTitle{max-width:54vw;font-size:12px}#hudCoords{left:80px;bottom:74px;font-size:11px;padding:8px}#hudStatus{bottom:74px;font-size:13px;padding:10px 14px;transform:translateX(-8%)}#hudStats{left:80px;font-size:15px;padding:12px 14px}#hudActions button{font-size:15px;padding:13px 14px}#mapControls{top:57vh}}
 
-/* alpha.20: icone SVG, menu principale senza PWA e Scarica ZIP */
+/* alpha.20c: icone SVG, menu principale senza PWA e Scarica ZIP */
 .ico{display:flex;align-items:center;justify-content:center;line-height:0}.ico svg{width:25px;height:25px}#undoBtn .ico svg,#redoBtn .ico svg{width:24px;height:24px}.stackIco{display:flex;align-items:center;justify-content:center;width:30px;height:30px;flex:0 0 30px}.stackIco svg{width:27px;height:27px}#hudActions button{display:inline-flex;align-items:center;gap:8px}.hudIco{display:flex;line-height:0}.hudIco svg{width:22px;height:22px}#mapControls button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0}#mapControls svg{width:25px;height:25px}#compassBtn small{font-size:10px;line-height:1;font-weight:800}#modeBar button{display:inline-flex;align-items:center;gap:6px}#modeBar svg{width:17px;height:17px}.btnIco{display:inline-flex;vertical-align:-4px;margin-right:6px;line-height:0}.btnIco svg{width:18px;height:18px}
 
-/* alpha.20: livelli, Pro, lazo, dati */
+/* alpha.20c: livelli, Pro, lazo, dati */
 .levelCard{background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:10px;margin:8px 0}
 .levelHead{display:flex;align-items:center;gap:8px}.levelHead b{flex:1}.eyeBtn{width:42px;height:38px;border-radius:10px;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.25)}
 .eyeBtn.on{background:#2e7d32}.levelCard label{display:block;margin-top:8px;font-size:13px}.levelCard input[type=range]{width:100%}
@@ -110,11 +110,11 @@ small.mut{opacity:.82}.badge{background:#e86a17;border-radius:999px;padding:1px 
 #panel{background:rgba(16,35,28,.92)}#panel .tabs{flex:0 0 auto}#panel .tabpage{min-height:0;flex:1}.track .row .btn{min-width:0}.diagIssue{line-height:1.35}
 @media(max-width:640px){#gapBar17{bottom:126px;left:8px;right:8px;transform:none}}
 
-/* alpha.20 */
+/* alpha.20c */
 #gestureBadge18{position:fixed;left:50%;top:112px;transform:translateX(-50%);z-index:1300;display:none;background:rgba(16,35,28,.92);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:8px 13px;font-weight:800;box-shadow:0 8px 24px rgba(0,0,0,.35);pointer-events:none}
 details.card summary{cursor:pointer;font-weight:800}details.card{margin-top:8px}.filterGrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}.filterGrid .field{margin:0}.track .row{flex-wrap:wrap}.track .row .btn{flex:1 1 68px}.btn.on{background:#2e7d32!important}
 
-/* alpha.20: registrazione GPX */
+/* alpha.20c: registrazione GPX */
 #recordBtn{background:#b71c1c!important;min-width:82px;justify-content:center}
 #recordBtn .recDot20{width:11px;height:11px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.25);display:inline-block}
 #recordBtn.recording20{background:#d32f2f!important;animation:recPulse20 1.15s ease-in-out infinite}
@@ -131,12 +131,24 @@ body.recording20 #hudCoords,body.recording20 #hudStatus,body.recording20 #hudSta
 .recStart20{background:#c62828!important;border-color:#ff8a80!important;font-weight:850}.recStop20{background:#7f1d1d!important}.btn:disabled{opacity:.42;cursor:not-allowed}
 @media(max-width:640px){#hudActions{gap:6px}#hudActions button{font-size:14px;padding:12px 10px}#recordBtn{min-width:74px}#recordBar20{left:78px;bottom:70px;padding:8px}.recStats20 b{font-size:16px}.recBtns20 button{font-size:13px;padding:10px 3px}.recGrid20{grid-template-columns:repeat(2,1fr)}}
 
+
+/* alpha.20c: Gemelle veloce con librerie grandi */
+#trackList .track,#twinsOut .card{content-visibility:auto;contain-intrinsic-size:auto 150px}
+.twinsProgress20{height:10px;background:rgba(255,255,255,.16);border-radius:999px;overflow:hidden;margin:8px 0}.twinsProgress20>div{height:100%;width:0;background:#ef6c1a;transition:width .15s}
+#twinsBtn.running20{background:#7f1d1d!important}
+
+
+/* alpha.20c: scelta tracce e azioni in blocco */
+.bulkGrid20{display:grid;grid-template-columns:1fr 1fr;gap:6px}.bulkGrid20 .btn{width:100%}
+.twinCard20.selected20{outline:2px solid #ef6c1a;outline-offset:-2px}.twinChoose20{float:right;background:rgba(239,108,26,.22);border:1px solid rgba(255,183,77,.55);border-radius:999px;padding:4px 9px;font-size:13px}.twinChoose20 input{width:18px;height:18px;vertical-align:-4px}
+#bulkLibrary20 .field,#twinsBulk20 .field{margin:4px 0 8px}
+
 </style>
 </head>
 <body>
 <div id="map"></div>
 <div id="top" class="glass">
-  <div class="title">LolloGpx <small>alpha.20</small></div>
+  <div class="title">LolloGpx <small>alpha.20c</small></div>
   <div class="name" id="trackName">Nessuna traccia</div>
   <div class="stats" id="stats"></div>
   <button class="btn" id="libBtn">Libreria</button>
@@ -166,7 +178,7 @@ body.recording20 #hudCoords,body.recording20 #hudStatus,body.recording20 #hudSta
 </div>
 
 
-<div id="hudTitle">LolloGpx alpha.20</div>
+<div id="hudTitle">LolloGpx alpha.20c</div>
 <div id="rightStack">
  <button class="stackCard" id="stackMap"><span class="stackIco"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><span><b>Mappa</b><small id="stackMapSub">Topografica</small></span></button>
  <button class="stackCard pro" id="stackPro"><span class="stackIco"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4l1.7 4.8L17.5 10.5l-4.8 1.7L11 17l-1.7-4.8L4.5 10.5l4.8-1.7z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg></span><span><b>Pro</b><small>Cosa manca</small></span></button>
@@ -182,7 +194,7 @@ body.recording20 #hudCoords,body.recording20 #hudStatus,body.recording20 #hudSta
   <div><small>Tempo</small><b id="liveTime20">00:00</b></div>
   <div><small>Distanza</small><b id="liveDistance20">0 m</b></div>
   <div><small>Velocità</small><b id="liveSpeed20">--</b></div>
-  <div><small>Quota/D+</small><b id="liveEle20">--</b></div>
+  <div><small>Quota · D+</small><b id="liveEle20">--</b></div>
  </div>
  <div class="recBtns20"><button id="livePause20">⏸ Pausa</button><button id="liveWaypoint20">📍 Punto</button><button id="liveFollow20" class="on">◎ Segui</button><button id="liveStop20">■ Stop</button></div>
 </div>
@@ -235,8 +247,39 @@ body.recording20 #hudCoords,body.recording20 #hudStatus,body.recording20 #hudSta
   <label style="display:block;margin:9px 0">Export GPX <select id="exportMode" class="field"><option value="clean">Pulito: niente data, ora, autore, waypoint</option><option value="complete">Completo ricostruito: waypoint, tempi, estensioni</option><option value="original">Originale se non modificata</option></select></label>
   <div class="row"><button class="btn" id="backupBtn17">Backup JSON completo</button><button class="btn" id="restoreBtn17">Ripristina backup</button></div><input id="restoreInput17" type="file" accept=".json,application/json" hidden>
   <small class="mut">Libreria in IndexedDB. Import conserva GPX originale, TRK, RTE, waypoint, tempi ed estensioni.</small>
+  
+  <div class="card" id="bulkLibrary20">
+   <b>Scelta tracce e azioni in blocco</b><br><small class="mut" id="bulkCount20">0 tracce spuntate</small>
+   <div class="bulkGrid20" style="margin:8px 0">
+    <button class="btn" data-bulk-select20="filtered">Spunta filtrate</button>
+    <button class="btn" data-bulk-select20="all">Spunta tutte</button>
+    <button class="btn" data-bulk-select20="invert">Inverti filtrate</button>
+    <button class="btn" data-bulk-select20="none">Nessuna spunta</button>
+   </div>
+   <label>Azione<select id="bulkAction20" class="field">
+    <option value="show">Mostra sulla mappa</option>
+    <option value="hide">Nascondi dalla mappa</option>
+    <option value="favorite">Segna preferite ★</option>
+    <option value="unfavorite">Togli preferite</option>
+    <option value="lock">Blocca</option>
+    <option value="unlock">Sblocca</option>
+    <option value="deleted">Sposta in Deleted</option>
+    <option value="restore">Ripristina da Deleted</option>
+    <option value="duplicate">Duplica</option>
+    <option value="exportZip">Esporta ZIP GPX</option>
+    <option value="collectionAdd">Aggiungi alla collezione scelta sopra</option>
+    <option value="collectionRemove">Togli dalla collezione scelta sopra</option>
+   </select></label>
+   <label>Applica a<select id="bulkScope20" class="field">
+    <option value="checked">Tracce spuntate</option>
+    <option value="filtered">Tracce nei filtri</option>
+    <option value="all">Tutte le tracce in libreria</option>
+   </select></label>
+   <button class="btn" id="bulkApply20" style="width:100%">Applica azione</button>
+   <small class="mut">Deleted è ripristinabile. Le tracce bloccate vengono saltate quando l’azione è “Sposta in Deleted”.</small>
+  </div>
   <div id="trackList"></div>
-  <small class="mut">Tocca una traccia in libreria o sulla mappa per selezionarla. Le spunte servono per export ZIP.</small>
+  <small class="mut">Tocca una traccia in libreria o sulla mappa per selezionarla. Le spunte servono per export ZIP e azioni in blocco.</small>
  </section>
  
   <section id="tab-registra" class="tabpage">
@@ -328,8 +371,8 @@ body.recording20 #hudCoords,body.recording20 #hudStatus,body.recording20 #hudSta
     <div id="customWmsStatus19" style="margin-top:7px"><small class="mut">Nessun WMS personalizzato salvato.</small></div>
    </div>
   <h3>Offline</h3>
-  <div class="card"><b>Piemonte</b><br><small class="mut">BDTRE e ortofoto AGEA sono nel catalogo regionale qui sopra. Pacchetto vettoriale PMTiles offline da preparare in alpha.20.</small><div class="row" style="margin-top:7px"><button class="btn offlineBtn">Stato pacchetto</button></div></div>
-  <div class="card"><b>Valle d’Aosta</b><br><small class="mut">Ortofoto 2024 WMS attiva online e geoSentieri ufficiale collegato. Pacchetto PMTiles offline da preparare in alpha.20.</small><div class="row" style="margin-top:7px"><button class="btn offlineBtn">Stato pacchetto</button></div></div>
+  <div class="card"><b>Piemonte</b><br><small class="mut">BDTRE e ortofoto AGEA sono nel catalogo regionale qui sopra. Pacchetto vettoriale PMTiles offline da preparare in alpha.20c.</small><div class="row" style="margin-top:7px"><button class="btn offlineBtn">Stato pacchetto</button></div></div>
+  <div class="card"><b>Valle d’Aosta</b><br><small class="mut">Ortofoto 2024 WMS attiva online e geoSentieri ufficiale collegato. Pacchetto PMTiles offline da preparare in alpha.20c.</small><div class="row" style="margin-top:7px"><button class="btn offlineBtn">Stato pacchetto</button></div></div>
   <h3>Prossime possibilità</h3>
   <div class="card"><b>Foto aeree storiche ICCD</b><br><small class="mut">Aerofototeca Nazionale: ricerca fotogrammi intorno alla traccia.</small>
   <div class="row" style="margin-top:7px"><button class="btn" id="iccdBtn">Apri WebGIS ICCD</button><button class="btn" id="copyCoordsBtn">Copia coordinate</button></div></div>
@@ -371,7 +414,7 @@ body.recording20 #hudCoords,body.recording20 #hudStatus,body.recording20 #hudSta
  </section>
  <section id="tab-gemelle" class="tabpage">
   <h2>Gemelle e Varianti</h2>
-  <small class="mut">Confronta nome, partenza, arrivo e distanza. Non cancella mai da solo: decidi tu.</small>
+  <small class="mut">Confronta forma, nome, partenza, arrivo e distanza a blocchi, senza bloccare la pagina. Mostra 50 risultati alla volta. Non cancella mai da solo: decidi tu.</small>
   <button class="btn" id="twinsBtn" style="width:100%;margin:10px 0">Analizza tracce simili</button>
   <div id="twinsOut"></div>
  </section>
@@ -379,7 +422,7 @@ body.recording20 #hudCoords,body.recording20 #hudStatus,body.recording20 #hudSta
   <h2>PWA e pubblicazione</h2>
   <div id="pwaStatus" class="card"></div>
   <div class="row"><button class="btn" id="installBtn2">Installa app</button><button class="btn" id="clearCacheBtn">Pulisci cache app</button></div><div class="row" style="margin-top:6px"><button class="btn" id="downloadPwaZipBtn"><span class="btnIco"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4"/><path d="M5 20h14"/></svg></span>Scarica ZIP PWA</button></div>
-  <div class="card"><b>Versione</b><br>4.0.0-alpha.20 · by Lollo ®2026<br><small class="mut">Pubblicabile con Pubblica su baudinolorenzo73/LolloGpx. Dopo la prima apertura online, app e libreria restano usabili offline.</small></div>
+  <div class="card"><b>Versione</b><br>4.0.0-alpha.20c · by Lollo ®2026<br><small class="mut">Pubblicabile con Pubblica su baudinolorenzo73/LolloGpx. Dopo la prima apertura online, app e libreria restano usabili offline.</small></div>
  </section>
 </aside>
 
@@ -532,7 +575,7 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;
 $('installBtn').onclick=async()=>{if(!deferredInstall)return;deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;$('installBtn').style.display='none'};
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js');
 
-// --- alpha.20: pannelli della prova ---
+// --- alpha.20c: pannelli della prova ---
 const checkedTracks=new Set();let future=[],lassoSel=[],lassoRect=null,lassoStart=null;
 function openPanel(tab){$('panel').classList.add('open');if(tab)showTab(tab);drawProfile();updatePwaStatus()}
 function showTab(tab){document.querySelectorAll('.tabs [data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));document.querySelectorAll('.tabpage').forEach(p=>p.classList.toggle('on',p.id==='tab-'+tab));if(tab==='modifica')drawProfile();if(tab==='pwa')updatePwaStatus()}
@@ -585,7 +628,7 @@ function renderLibrary(){const q=$('search').value.toLowerCase(),fv=$('filterVal
  $('libBtn').innerHTML='Libreria'+(checkedTracks.size?' <span class="badge">'+checkedTracks.size+'</span>':'');}
 $('search').oninput=renderLibrary;$('filterValley').onchange=renderLibrary;
 function gpxXml(t){const segXml=t.segments.map(seg=>'<trkseg>'+seg.map(p=>'<trkpt lat="'+p[0]+'" lon="'+p[1]+'">'+(p[2]?'<ele>'+p[2]+'</ele>':'')+'</trkpt>').join('')+'</trkseg>').join('');
- return '<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="LolloGpx alpha.20" xmlns="http://www.topografix.com/GPX/1/1"><metadata><name>'+esc(t.name)+'</name></metadata><trk><name>'+esc(t.name)+'</name>'+segXml+'</trk></gpx>'}
+ return '<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="LolloGpx alpha.20c" xmlns="http://www.topografix.com/GPX/1/1"><metadata><name>'+esc(t.name)+'</name></metadata><trk><name>'+esc(t.name)+'</name>'+segXml+'</trk></gpx>'}
 function fileName(t){return t.name.replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'-')+'.gpx'}
 async function exportZip(list,label){if(!list.length){toast('Nessuna traccia da esportare');return}const zip=new JSZip();list.forEach(t=>zip.file(fileName(t),gpxXml(t)));
  const blob=await zip.generateAsync({type:'blob'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='LolloGpx-'+label+'.zip';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast(list.length+' GPX esportati in ZIP, senza data e ora')}
@@ -644,7 +687,7 @@ addEventListener('online',updatePwaStatus);addEventListener('offline',updatePwaS
 
 load();tracks.forEach(guessMeta);render();fit(sel());refreshToolUi();
 
-// --- alpha.20: pelle come prova alpha.12 ---
+// --- alpha.20c: pelle come prova alpha.12 ---
 (function(){
  const labels={hand:['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 12V6.5a1.5 1.5 0 0 1 3 0V11m0-6.5v-1a1.5 1.5 0 0 1 3 0V11m0-6a1.5 1.5 0 0 1 3 0v7m0-4a1.5 1.5 0 0 1 3 0v6c0 4-2.5 7-6.5 7S7 18.5 5.6 15L4 11.5c-.4-1 .8-2 1.7-1.3L8 12"/></svg>','Mano'],ab:['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5 19 11l-6.2 1.8L10 19z" fill="currentColor" stroke="none"/><path d="M12.8 12.8 17.2 17.2"/></svg>','Selez.'],eraser:['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 21-4.2-4.2a2 2 0 0 1 0-2.8L12.4 4.4a2 2 0 0 1 2.8 0l4.4 4.4a2 2 0 0 1 0 2.8L13 18.2"/><path d="M7 21h14"/><path d="m8.5 12.5 6 6"/></svg>','Gomma'],pencil:['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.2-4.2L16.6 4.4a2.1 2.1 0 0 1 3 3L8.2 18.8z"/><path d="m14.8 6.2 3 3"/></svg>','Matita'],lasso:['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke-dasharray="3.2 3" d="M12 3.5c4.8 0 8.5 3.2 8.5 7.3S16.8 18 12 18 3.5 14.9 3.5 10.8 7.2 3.5 12 3.5z"/><path d="M7.5 16.8c-.8 1.8-2 3-3.7 3.7"/><circle cx="12" cy="10.8" r="1.1" fill="currentColor" stroke="none"/></svg>','Lazo']};
  const order={hand:1,ab:2,eraser:3,pencil:4,lasso:5};
@@ -667,7 +710,7 @@ load();tracks.forEach(guessMeta);render();fit(sel());refreshToolUi();
   const blob=await zip.generateAsync({type:'blob'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='LolloGpx-PWA-alpha.zip';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('ZIP PWA scaricato')}
   catch(e){toast('Download ZIP non riuscito da qui')}};
  function updateHud(){const t=sel(),st=stats(t),c=map.getCenter();
-  $('hudTitle').textContent='LolloGpx alpha.20'+(t?' · '+t.name:'');
+  $('hudTitle').textContent='LolloGpx alpha.20c'+(t?' · '+t.name:'');
   $('hudStats').textContent=t?((st.d/1000).toFixed(2).replace('.',',')+' km · D+ '+Math.round(st.up)+' m'):'Nessuna traccia';
   $('hudCoords').textContent='◎ '+c.lat.toFixed(5)+', '+c.lng.toFixed(5)+' · z'+map.getZoom();
   $('hudCount').textContent=tracks.length;
@@ -679,7 +722,7 @@ load();tracks.forEach(guessMeta);render();fit(sel());refreshToolUi();
 
 </script>
 <script>
-// --- alpha.20: due dita con gomma, matita, lazo, assistita ---
+// --- alpha.20c: due dita con gomma, matita, lazo, assistita ---
 // Un dito usa lo strumento. Il secondo dito annulla il tratto in corso e passa alla mappa.
 // Sollevando un dito lo strumento non riparte: bisogna sollevare anche l'altro.
 const gesture18={pointers:new Map(),active:false,anchor:null,anchorMid:null,anchorDist:0,anchorZoom:0,snapshot:null,historyLen:0,historyMetaLen:0,lassoSelSnapshot:null,suppressClickUntil:0,penActive:false,mouseActive:false};
@@ -775,7 +818,7 @@ addEventListener('click',ev=>{
 addEventListener('gesturestart',ev=>{if(gestureTool18())ev.preventDefault()},{passive:false});
 window.LolloGesture18={state:gesture18,isActive:()=>gesture18.active};
 
-// --- alpha.20: dati sicuri, libreria, export, livelli mappa ---
+// --- alpha.20c: dati sicuri, libreria, export, livelli mappa ---
 let savedSegments17=[];try{savedSegments17=JSON.parse(localStorage.getItem('lollogpx-segmenti')||'[]')}catch(e){savedSegments17=[]}
 let mapSettings17={base:'topo',baseVisible:true,baseOpacity:100,reliefVisible:false,reliefOpacity:35,reliefIntensity:70,reliefBlend:'multiply',overlayVisible:true,overlaySource:'trails',overlayOpacity:75,trackVisible:true,trackOpacity:92,swap:false};
 try{Object.assign(mapSettings17,JSON.parse(localStorage.getItem('lollogpx-map-settings')||'{}'))}catch(e){}
@@ -811,7 +854,7 @@ renderLibrary=function(){const q=($('search').value||'').toLowerCase(),fv=$('fil
  if(!list.length)box.innerHTML='<div class="card">Nessuna traccia in questa vista.</div>';
  list.forEach(t=>{const st=stats(t);const div=document.createElement('div');div.className='track'+(t.id===selectedId?' sel':'');
   const badges=[t.kind==='rte'?'<span class="badge">RTE</span>':'',t.deleted?'<span class="badge" style="background:#c62828">Deleted</span>':'',t.favorite?'<span class="badge" style="background:#f9a825">★</span>':'',t.locked?'<span class="badge" style="background:#455a64">Lucchetto</span>':'',t.originalText?'<span class="badge" style="background:#2e7d32">Originale</span>':''].join(' ');
-  div.innerHTML='<label><input type="checkbox" class="chk" '+(checkedTracks.has(t.id)?'checked':'')+(t.deleted?' disabled':'')+'> <b style="display:inline">'+esc(t.name)+'</b></label> '+badges+'<span class="meta">'+esc(t.vallata||'')+' · partenza '+esc(t.partenza||'')+(t.source?' · '+esc(t.source):'')+'</span><small>'+(st.d/1000).toFixed(2)+' km · D+ '+Math.round(st.up)+' m · D- '+Math.round(st.down)+' m · '+st.n+' punti · '+t.segments.length+' pezzi · '+(t.waypoints||[]).length+' waypoint</small><div class="row"><button class="btn eye">'+(t.visible===false?'Mostra':'Nascondi')+'</button><button class="btn exp">GPX</button><button class="btn dup">Duplica</button><button class="btn fav">'+(t.favorite?'★':'☆')+'</button></div><div class="row" style="margin-top:6px"><button class="btn lock">'+(t.locked?'Sblocca':'Blocca')+'</button><label class="btn" style="text-align:center">Colore <input type="color" class="col" value="'+esc(t.color||'#e86a17')+'" style="width:34px;height:24px;vertical-align:middle"></label>'+(t.deleted?'<button class="btn restore">Ripristina</button><button class="btn perm">Elimina vero</button>':'<button class="btn del">Deleted</button>')+'</div>';
+  div.innerHTML='<label><input type="checkbox" class="chk" '+(checkedTracks.has(t.id)?'checked':'')+'> <b style="display:inline">'+esc(t.name)+'</b></label> '+badges+'<span class="meta">'+esc(t.vallata||'')+' · partenza '+esc(t.partenza||'')+(t.source?' · '+esc(t.source):'')+'</span><small>'+(st.d/1000).toFixed(2)+' km · D+ '+Math.round(st.up)+' m · D- '+Math.round(st.down)+' m · '+st.n+' punti · '+t.segments.length+' pezzi · '+(t.waypoints||[]).length+' waypoint</small><div class="row"><button class="btn eye">'+(t.visible===false?'Mostra':'Nascondi')+'</button><button class="btn exp">GPX</button><button class="btn dup">Duplica</button><button class="btn fav">'+(t.favorite?'★':'☆')+'</button></div><div class="row" style="margin-top:6px"><button class="btn lock">'+(t.locked?'Sblocca':'Blocca')+'</button><label class="btn" style="text-align:center">Colore <input type="color" class="col" value="'+esc(t.color||'#e86a17')+'" style="width:34px;height:24px;vertical-align:middle"></label>'+(t.deleted?'<button class="btn restore">Ripristina</button><button class="btn perm">Elimina vero</button>':'<button class="btn del">Deleted</button>')+'</div>';
   div.onclick=()=>{if(t.deleted){toast('Traccia in Deleted: ripristinala per modificarla');return}selectedId=t.id;selAB=[];lassoSel=[];render();fit(t)};
   div.querySelector('.chk').onclick=e=>{e.stopPropagation();e.target.checked?checkedTracks.add(t.id):checkedTracks.delete(t.id);renderLibrary()};
   div.querySelector('.eye').onclick=e=>{e.stopPropagation();t.visible=t.visible===false;render()};
@@ -844,13 +887,13 @@ gpxXml=function(t,mode){mode=mode||($('exportMode')?$('exportMode').value:'clean
  const meta=t.metadata||{};let metadata='<metadata><name>'+esc(t.name)+'</name>';if(mode==='complete'){if(meta.desc)metadata+='<desc>'+esc(meta.desc)+'</desc>';if(meta.author)metadata+='<author><name>'+esc(meta.author)+'</name></author>';if(meta.time)metadata+='<time>'+esc(meta.time)+'</time>';if(meta.keywords)metadata+='<keywords>'+esc(meta.keywords)+'</keywords>';if(meta.link)metadata+='<link href="'+esc(meta.link)+'"></link>'}metadata+='</metadata>';
  let wpts='';if(mode==='complete')wpts=(t.waypoints||[]).map(w=>{let inner='';if(w.ele!==null&&w.ele!==undefined)inner+='<ele>'+w.ele+'</ele>';if(w.time)inner+='<time>'+esc(w.time)+'</time>';inner+='<name>'+esc(w.name||'Waypoint')+'</name>';if(w.desc)inner+='<desc>'+esc(w.desc)+'</desc>';if(w.sym)inner+='<sym>'+esc(w.sym)+'</sym>';if(w.type)inner+='<type>'+esc(w.type)+'</type>';return '<wpt lat="'+w.lat+'" lon="'+w.lon+'">'+inner+'</wpt>'}).join('');
  let body='';if(t.kind==='rte'){body='<rte><name>'+esc(t.name)+'</name>'+(mode==='complete'&&t.desc?'<desc>'+esc(t.desc)+'</desc>':'')+(mode==='complete'&&t.type?'<type>'+esc(t.type)+'</type>':'')+t.segments.flat().map(p=>pointXml17(p,mode,'rtept')).join('')+'</rte>'}else{body='<trk><name>'+esc(t.name)+'</name>'+(mode==='complete'&&t.desc?'<desc>'+esc(t.desc)+'</desc>':'')+(mode==='complete'&&t.type?'<type>'+esc(t.type)+'</type>':'')+t.segments.map(seg=>'<trkseg>'+seg.map(p=>pointXml17(p,mode,'trkpt')).join('')+'</trkseg>').join('')+'</trk>'}
- return '<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="LolloGpx alpha.20" xmlns="http://www.topografix.com/GPX/1/1">'+metadata+wpts+body+'</gpx>'};
+ return '<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="LolloGpx alpha.20c" xmlns="http://www.topografix.com/GPX/1/1">'+metadata+wpts+body+'</gpx>'};
 function downloadBlob17(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
 exportTrack=function(t){if(!t)return;const mode=$('exportMode')?$('exportMode').value:'clean';const originalUsed=mode==='original'&&t.originalText&&!isModified17(t);downloadBlob17(new Blob([gpxXml(t,mode)],{type:'application/gpx+xml'}),fileName(t));toast(originalUsed?'GPX originale esportato':mode==='complete'||mode==='original'?'GPX completo ricostruito esportato':'GPX pulito esportato: niente data, ora, autore e waypoint')};
 async function exportZip17(list,label){list=list.filter(t=>!t.deleted);if(!list.length){toast('Nessuna traccia da esportare');return}const zip=new JSZip();const used=new Set();list.forEach(t=>{let name=fileName(t),base=name.replace(/\.gpx$/i,''),k=2;while(used.has(name.toLowerCase())){name=base+'-'+k+'.gpx';k++}used.add(name.toLowerCase());zip.file(name,gpxXml(t))});const blob=await zip.generateAsync({type:'blob'});downloadBlob17(blob,'LolloGpx-'+label+'.zip');toast(list.length+' GPX esportati in ZIP')}
 $('exportSelZipBtn').onclick=()=>exportZip17(tracks.filter(t=>checkedTracks.has(t.id)),'scelti');
 $('exportAllZipBtn').onclick=()=>exportZip17(activeTracks17(),'tutti');
-function backupJson17(){const data={app:'LolloGpx',version:'4.0.0-alpha.20',exportedAt:new Date().toISOString(),tracks:tracks,savedSegments:savedSegments17,mapSettings:mapSettings17};downloadBlob17(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),'LolloGpx-backup-alpha20.json');toast('Backup completo scaricato, Deleted incluso')}
+function backupJson17(){const data={app:'LolloGpx',version:'4.0.0-alpha.20c',exportedAt:new Date().toISOString(),tracks:tracks,savedSegments:savedSegments17,mapSettings:mapSettings17};downloadBlob17(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),'LolloGpx-backup-alpha20.json');toast('Backup completo scaricato, Deleted incluso')}
 async function restoreJson17(file){try{const data=JSON.parse(await file.text());if(!data||!Array.isArray(data.tracks))throw new Error('backup non riconosciuto');const replace=confirm('Backup con '+data.tracks.length+' tracce.\nOK: sostituisci la libreria attuale.\nAnnulla: unisci alla libreria attuale.');pushHistory('Restore backup');if(replace){tracks=data.tracks.map(ensureTrack17);savedSegments17=data.savedSegments||[]}else{const ids=new Set(tracks.map(t=>t.id));data.tracks.map(ensureTrack17).forEach(t=>{if(ids.has(t.id))t.id='t'+Date.now()+Math.random().toString(16).slice(2);tracks.push(t)});savedSegments17=savedSegments17.concat(data.savedSegments||[])}if(data.mapSettings)Object.assign(mapSettings17,data.mapSettings);selectedId=(activeTracks17()[0]||tracks[0]||{}).id||null;applyMapSettings17();render();fit(sel());toast('Backup ripristinato')}catch(e){toast('Restore non riuscito: '+e.message)}}
 // Livelli mappa a quattro piani
 function ensurePanes17(){[['basePane',200],['reliefPane',210],['overlayPane',220],['trackPane',450],['lassoPane',460]].forEach(([name,z])=>{if(!map.getPane(name))map.createPane(name);map.getPane(name).style.zIndex=z});map.getPane('reliefPane').style.mixBlendMode=mapSettings17.reliefBlend;map.getPane('reliefPane').style.filter='contrast('+(0.65+mapSettings17.reliefIntensity/100)+')'}
@@ -873,7 +916,7 @@ function applyMapSettings17(){ensurePanes17();const s=mapSettings17;
 setBase=function(name){mapSettings17.base=name;mapSettings17.baseVisible=true;if(name==='lucido'&&mapSettings17.baseOpacity>60)mapSettings17.baseOpacity=35;applyMapSettings17();render()};
 function composition17(kind){const s=mapSettings17;if(kind==='solo'){s.baseVisible=true;s.reliefVisible=false;s.overlayVisible=false}if(kind==='relief'){s.baseVisible=true;s.reliefVisible=true;s.overlayVisible=false}if(kind==='trails'){s.baseVisible=true;s.reliefVisible=false;s.overlayVisible=true;if(s.overlaySource==='none')s.overlaySource='trails'}if(kind==='all'){s.baseVisible=true;s.reliefVisible=true;s.overlayVisible=true;if(s.overlaySource==='none')s.overlaySource='trails'}s.trackVisible=true;applyMapSettings17();render()}
 
-// --- alpha.20: lazo libero, gomma, matita, assistita ---
+// --- alpha.20c: lazo libero, gomma, matita, assistita ---
 let lassoPolygon17=null,lassoPoints17=[],lassoDrawing17=false,lassoMoveArmed17=false,lassoMoveStart17=null,lassoMoveOriginal17=null,eraserRadius17=26,lastGap17=null,assistedSketch17=null,assistedStartClick17=null;
 const _setTool16=setTool;
 setTool=function(next){const t=sel();if(t&&t.locked&&['pencil','assisted','eraser','lasso'].includes(next)){toast('Traccia bloccata: sbloccala in Libreria per modificarla');next='hand'}_setTool16(next);
@@ -938,7 +981,7 @@ function douglasPeucker17(seg,toleranceM){if(seg.length<3)return seg;const lat0=
  while(stack.length){const [a,b]=stack.pop();let max=0,index=-1;const A=xy[a],B=xy[b],dx=B.x-A.x,dy=B.y-A.y,len=Math.hypot(dx,dy)||1;for(let i=a+1;i<b;i++){const dist=Math.abs(dy*xy[i].x-dx*xy[i].y+B.x*A.y-B.y*A.x)/len;if(dist>max){max=dist;index=i}}if(max>toleranceM&&index>0){keep.add(index);stack.push([a,index],[index,b])}}
  return seg.filter((p,i)=>keep.has(i))}
 
-// --- alpha.20: Pro, diagnostica, gemelle, PWA, avvio ---
+// --- alpha.20c: Pro, diagnostica, gemelle, PWA, avvio ---
 let diagIssues17=[],diagMarker17=null,pendingRepair17=null,idbLoaded17=false;
 const _scheduleSave17=scheduleSave17;scheduleSave17=function(){if(!idbLoaded17)return;_scheduleSave17()};
 const _render17=render;render=function(){_render17();renderWaypoints17();renderStats17(false)};
@@ -1004,7 +1047,7 @@ similarity=function(a,b){const pa=a.segments.flat(),pb=b.segments.flat();if(!pa.
 updatePwaStatus=async function(){const el=$('pwaStatus');if(!el)return;let storage='non disponibile';try{if(navigator.storage&&navigator.storage.estimate){const e=await navigator.storage.estimate();storage=Math.round((e.usage||0)/1048576*10)/10+' MB usati su circa '+Math.round((e.quota||0)/1048576)+' MB'}}catch(e){}
  el.innerHTML='<b>Stato</b><br>'+(navigator.onLine?'Online':'Offline')+' · '+(matchMedia('(display-mode: standalone)').matches?'App installata':'Browser')+'<br><small class="mut">HTTPS: '+(location.protocol==='https:'?'sì':'no')+' · Service worker: '+('serviceWorker' in navigator?'supportato':'non supportato')+'<br>Libreria: IndexedDB '+(idbLoaded17?'attivo':'in caricamento')+' · Storage: '+storage+'</small>'};
 
-// --- alpha.20: collegamenti interfaccia e avvio ---
+// --- alpha.20c: collegamenti interfaccia e avvio ---
 document.querySelectorAll('#tools [data-tool]').forEach(b=>b.onclick=()=>setTool(b.dataset.tool));
 $('modeFree').onclick=$('toolFreeBtn').onclick=()=>setTool('pencil');
 $('modeAssist').onclick=$('toolAssistBtn').onclick=()=>{setTool('assisted');applyMapSettings17();if(mapSettings17.base!=='topo'||!mapSettings17.overlayVisible){mapSettings17.base='topo';mapSettings17.baseVisible=true;mapSettings17.overlayVisible=true;if(mapSettings17.overlaySource==='none')mapSettings17.overlaySource='trails';applyMapSettings17();render()}};
@@ -1084,16 +1127,16 @@ $('twinsBtn').onclick=()=>{const list=activeTracks17(),out=[];for(let i=0;i<list
  document.querySelectorAll('.twinDeleted').forEach(b=>b.onclick=()=>{const t=tracks.find(x=>x.id===b.dataset.b);if(!t||t.locked){toast(t?'Seconda traccia bloccata':'Traccia non trovata');return}pushHistory('Gemella in Deleted');t.deleted=true;t.deletedAt=Date.now();render();$('twinsBtn').click();toast('Seconda in Deleted, ripristinabile')});
  document.querySelectorAll('.twinMerge').forEach(b=>b.onclick=()=>{const a=tracks.find(x=>x.id===b.dataset.a),c=tracks.find(x=>x.id===b.dataset.b);if(!a||!c)return;pushHistory('Unisci gemelle in copia');const merged=ensureTrack17({id:'t'+Date.now(),name:a.name+' + '+c.name,color:colors[tracks.length%colors.length],visible:true,kind:'trk',segments:smartJoinSegments17(clone17(a.segments).concat(clone17(c.segments))),waypoints:clone17((a.waypoints||[]).concat(c.waypoints||[])),createdAt:Date.now()});tracks.push(merged);selectedId=merged.id;render();fit(merged);toast('Copia unita creata, gemelle intatte')})};
 // PWA ZIP
-$('downloadPwaZipBtn').onclick=async()=>{try{const zip=new JSZip();zip.file('.nojekyll','');const files=['index.html','manifest.webmanifest','sw.js','versione.js','versione.json','README.md','icon-192.png','icon-512.png','maskable-512.png'];for(const f of files){const r=await fetch(f);if(r.ok)zip.file(f,await r.blob())}downloadBlob17(await zip.generateAsync({type:'blob'}),'LolloGpx-PWA-alpha20.zip');toast('ZIP PWA alpha.20 scaricato, .nojekyll incluso')}catch(e){toast('Download ZIP non riuscito da qui')}};
-// Avvio alpha.20
+$('downloadPwaZipBtn').onclick=async()=>{try{const zip=new JSZip();zip.file('.nojekyll','');const files=['index.html','manifest.webmanifest','sw.js','versione.js','versione.json','README.md','icon-192.png','icon-512.png','maskable-512.png'];for(const f of files){const r=await fetch(f);if(r.ok)zip.file(f,await r.blob())}downloadBlob17(await zip.generateAsync({type:'blob'}),'LolloGpx-PWA-alpha20c.zip');toast('ZIP PWA alpha.20c scaricato, .nojekyll incluso')}catch(e){toast('Download ZIP non riuscito da qui')}};
+// Avvio alpha.20c
 tracks.forEach(ensureTrack17);applyMapSettings17();render();renderHistory17();renderSegments17();renderWaypoints17();renderTimes17();renderMeasure17();renderStats17(true);
-setInterval(()=>{const t=sel();$('hudTitle').textContent='LolloGpx alpha.20'+(t?' · '+t.name:'');$('hudCount').textContent=activeTracks17().length;const names={hand:'Mano',ab:selAB.length===1?'Seleziona B':'Seleziona A',eraser:'Gomma',pencil:'Matita libera',assisted:'Matita assistita',lasso:'Lazo'};$('hudStatus').textContent=names[tool]||'Mano'},700);
+setInterval(()=>{const t=sel();$('hudTitle').textContent='LolloGpx alpha.20c'+(t?' · '+t.name:'');$('hudCount').textContent=activeTracks17().length;const names={hand:'Mano',ab:selAB.length===1?'Seleziona B':'Seleziona A',eraser:'Gomma',pencil:'Matita libera',assisted:'Matita assistita',lasso:'Lazo'};$('hudStatus').textContent=names[tool]||'Mano'},700);
 (async()=>{try{const state=await idbGet17('state');if(state&&Array.isArray(state.tracks)){tracks=state.tracks.map(ensureTrack17);selectedId=state.selectedId&&tracks.some(t=>t.id===state.selectedId&&!t.deleted)?state.selectedId:((activeTracks17()[0]||tracks[0]||{}).id||null);savedSegments17=state.savedSegments||savedSegments17;if(state.mapSettings)Object.assign(mapSettings17,state.mapSettings);toast('Libreria caricata da IndexedDB')}else{toast('Libreria migrata in IndexedDB')}}catch(e){toast('IndexedDB non disponibile: uso salvataggio locale di riserva')}idbLoaded17=true;tracks.forEach(guessMeta);applyMapSettings17();render();renderSegments17();fit(sel());save();updatePwaStatus();
  const tab=new URLSearchParams(location.search).get('tab');if(['libreria','modifica','mappe','online','pro','gemelle','pwa'].includes(tab))openPanel(tab)})();
-window.LolloGpx17={version:'4.0.0-alpha.20',parseGPXAll17:parseGPXAll17,gpxXml:gpxXml,analyzeTrack17:analyzeTrack17,pointInPolygon17:pointInPolygon17,getTracks:()=>tracks};
+window.LolloGpx17={version:'4.0.0-alpha.20c',parseGPXAll17:parseGPXAll17,gpxXml:gpxXml,analyzeTrack17:analyzeTrack17,pointInPolygon17:pointInPolygon17,getTracks:()=>tracks};
 
 
-// --- alpha.20: collezioni, raccolte, filtri, export, privacy ---
+// --- alpha.20c: collezioni, raccolte, filtri, export, privacy ---
 let extras18={collections:[],savedFilters:[],privacyZones:[],mapFollow:false,privacy:{mode:'none',start:300,end:300,zoneRadius:500},updatedAt:0};
 try{Object.assign(extras18,JSON.parse(localStorage.getItem('lollogpx-alpha18')||'{}'))}catch(e){}
 extras18.collections=extras18.collections||[];extras18.savedFilters=extras18.savedFilters||[];extras18.privacyZones=extras18.privacyZones||[];extras18.privacy=Object.assign({mode:'none',start:300,end:300,zoneRadius:500},extras18.privacy||{});
@@ -1145,7 +1188,7 @@ renderLibrary=function(){const box=$('trackList');if(!box)return;populateFilterO
  if(!list.length)box.innerHTML='<div class="card">Nessuna traccia con questi filtri.</div>';
  list.forEach(t=>{const st=stats(t);const div=document.createElement('div');div.className='track'+(t.id===selectedId?' sel':'');div.dataset.id=t.id;
   const badges=[t.kind==='rte'?'<span class="badge">RTE</span>':'',t.deleted?'<span class="badge" style="background:#c62828">Deleted</span>':'',t.favorite?'<span class="badge" style="background:#f9a825">★</span>':'',t.locked?'<span class="badge" style="background:#455a64">Lucchetto</span>':'',t.originalText?'<span class="badge" style="background:#2e7d32">Originale</span>':''].concat(t.collections.map(id=>'<span class="badge" style="background:#6a1b9a">'+esc(collectionName18(id))+'</span>')).join(' ');
-  div.innerHTML='<label><input type="checkbox" class="chk" '+(checkedTracks.has(t.id)?'checked':'')+(t.deleted?' disabled':'')+'> <b style="display:inline">'+esc(t.name)+'</b></label> '+badges+'<span class="meta">'+esc(t.vallata||'')+' · partenza '+esc(t.partenza||'')+' · '+esc(t.activity)+' · '+t.year+(t.source?' · '+esc(t.source):'')+'</span><small>'+(st.d/1000).toFixed(2)+' km · D+ '+Math.round(st.up)+' m · D- '+Math.round(st.down)+' m · '+st.n+' punti · '+t.segments.length+' pezzi · '+(t.waypoints||[]).length+' waypoint</small><div class="row"><button class="btn eye">'+(t.visible===false?'Mostra':'Nascondi')+'</button><button class="btn exp">GPX</button><button class="btn dup">Duplica</button><button class="btn fav">'+(t.favorite?'★':'☆')+'</button></div><div class="row" style="margin-top:6px"><button class="btn rename18">Rinomina</button><button class="btn data18">Dati</button><button class="btn lock">'+(t.locked?'Sblocca':'Blocca')+'</button><label class="btn" style="text-align:center">Colore <input type="color" class="col" value="'+esc(t.color||'#e86a17')+'" style="width:34px;height:24px;vertical-align:middle"></label>'+(t.deleted?'<button class="btn restore">Ripristina</button><button class="btn perm">Elimina vero</button>':'<button class="btn del">Deleted</button>')+'</div>';
+  div.innerHTML='<label><input type="checkbox" class="chk" '+(checkedTracks.has(t.id)?'checked':'')+'> <b style="display:inline">'+esc(t.name)+'</b></label> '+badges+'<span class="meta">'+esc(t.vallata||'')+' · partenza '+esc(t.partenza||'')+' · '+esc(t.activity)+' · '+t.year+(t.source?' · '+esc(t.source):'')+'</span><small>'+(st.d/1000).toFixed(2)+' km · D+ '+Math.round(st.up)+' m · D- '+Math.round(st.down)+' m · '+st.n+' punti · '+t.segments.length+' pezzi · '+(t.waypoints||[]).length+' waypoint</small><div class="row"><button class="btn eye">'+(t.visible===false?'Mostra':'Nascondi')+'</button><button class="btn exp">GPX</button><button class="btn dup">Duplica</button><button class="btn fav">'+(t.favorite?'★':'☆')+'</button></div><div class="row" style="margin-top:6px"><button class="btn rename18">Rinomina</button><button class="btn data18">Dati</button><button class="btn lock">'+(t.locked?'Sblocca':'Blocca')+'</button><label class="btn" style="text-align:center">Colore <input type="color" class="col" value="'+esc(t.color||'#e86a17')+'" style="width:34px;height:24px;vertical-align:middle"></label>'+(t.deleted?'<button class="btn restore">Ripristina</button><button class="btn perm">Elimina vero</button>':'<button class="btn del">Deleted</button>')+'</div>';
   div.onclick=()=>{if(t.deleted){toast('Traccia in Deleted: ripristinala per modificarla');return}selectedId=t.id;selAB=[];lassoSel=[];render();fit(t)};
   div.querySelector('.chk').onclick=e=>{e.stopPropagation();e.target.checked?checkedTracks.add(t.id):checkedTracks.delete(t.id);renderLibrary()};
   div.querySelector('.eye').onclick=e=>{e.stopPropagation();t.visible=t.visible===false;render()};
@@ -1166,7 +1209,7 @@ renderLibrary=function(){const box=$('trackList');if(!box)return;populateFilterO
 // Salvataggio extras anche in IndexedDB e backup
 const _save17=save;save=function(){saveExtras18();_save17()};
 scheduleSave17=function(){clearTimeout(saveTimer17);saveTimer17=setTimeout(async()=>{try{await idbSet17('state',{tracks:tracks,selectedId:selectedId,savedSegments:savedSegments17,mapSettings:mapSettings17,alpha18:extras18,updatedAt:Date.now()})}catch(e){}},250)};
-backupJson17=function(){const data={app:'LolloGpx',version:'4.0.0-alpha.20',exportedAt:new Date().toISOString(),tracks:tracks,savedSegments:savedSegments17,mapSettings:mapSettings17,alpha18:extras18};downloadBlob17(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),'LolloGpx-backup-alpha20.json');toast('Backup completo alpha.20 scaricato, Deleted e collezioni inclusi')};
+backupJson17=function(){const data={app:'LolloGpx',version:'4.0.0-alpha.20c',exportedAt:new Date().toISOString(),tracks:tracks,savedSegments:savedSegments17,mapSettings:mapSettings17,alpha18:extras18};downloadBlob17(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),'LolloGpx-backup-alpha20.json');toast('Backup completo alpha.20c scaricato, Deleted e collezioni inclusi')};
 restoreJson17=async function(file){try{const data=JSON.parse(await file.text());if(!data||!Array.isArray(data.tracks))throw new Error('backup non riconosciuto');const replace=confirm('Backup con '+data.tracks.length+' tracce.\nOK: sostituisci la libreria attuale.\nAnnulla: unisci alla libreria attuale.');pushHistory('Restore backup');if(replace){tracks=data.tracks.map(t=>ensureTrack18(ensureTrack17(t)));savedSegments17=data.savedSegments||[];if(data.alpha18)extras18=Object.assign(extras18,data.alpha18)}else{const ids=new Set(tracks.map(t=>t.id));data.tracks.map(t=>ensureTrack18(ensureTrack17(t))).forEach(t=>{if(ids.has(t.id))t.id='t'+Date.now()+Math.random().toString(16).slice(2);tracks.push(t)});savedSegments17=savedSegments17.concat(data.savedSegments||[]);if(data.alpha18){const cids=new Set(extras18.collections.map(c=>c.id));(data.alpha18.collections||[]).forEach(c=>{if(!cids.has(c.id))extras18.collections.push(c)});const zids=new Set(extras18.privacyZones.map(z=>z.id));(data.alpha18.privacyZones||[]).forEach(z=>{if(!zids.has(z.id))extras18.privacyZones.push(z)})}}if(data.mapSettings)Object.assign(mapSettings17,data.mapSettings);selectedId=(activeTracks17()[0]||tracks[0]||{}).id||null;saveExtras18();applyMapSettings17();render();fit(sel());toast('Backup ripristinato')}catch(e){toast('Restore non riuscito: '+e.message)}};
 // Privacy applicata solo alla copia esportata
 function privacySettings18(){const p=extras18.privacy;if($('privacyMode18'))p.mode=$('privacyMode18').value;if($('privacyStart18'))p.start=Math.max(0,+ $('privacyStart18').value||0);if($('privacyEnd18'))p.end=Math.max(0,+ $('privacyEnd18').value||0);if($('privacyZoneRadius18'))p.zoneRadius=Math.max(10,+ $('privacyZoneRadius18').value||500);return p}
@@ -1180,7 +1223,7 @@ const _gpxXml17=gpxXml;
 gpxXml=function(t,mode){mode=mode||($('exportMode')?$('exportMode').value:'clean');let out;
  if(privacyActive18()){const copy=applyPrivacy18(clone17(t));out=_gpxXml17(copy,mode==='original'?'complete':mode)}
  else out=_gpxXml17(t,mode);
- return out.replace('LolloGpx alpha.20','LolloGpx alpha.20')};
+ return out.replace('LolloGpx alpha.20c','LolloGpx alpha.20c')};
 function exportScope18(){const scope=$('exportScope18')?$('exportScope18').value:'filtered';let list=scope==='checked'?tracks.filter(t=>checkedTracks.has(t.id)):scope==='all'?activeTracks17():filteredTracks18();return list.filter(t=>!t.deleted)}
 function safeFolder18(s){return String(s||'Senza nome').replace(/[\\/:*?"<>|]+/g,'-').trim()||'Senza nome'}
 async function exportFolders18(){const list=exportScope18();if(!list.length){toast('Nessuna traccia da esportare');return}const by=$('folderBy18')?$('folderBy18').value:'vallata';const zip=new JSZip();const used=new Set();let files=0;
@@ -1192,13 +1235,13 @@ function multitrackGpx18(list){let mode=$('exportMode')?$('exportMode').value:'c
   if(mode==='complete')(t.waypoints||[]).forEach(w=>{let inner='';if(w.ele!==null&&w.ele!==undefined)inner+='<ele>'+w.ele+'</ele>';if(w.time)inner+='<time>'+esc(w.time)+'</time>';inner+='<name>'+esc(w.name||'Waypoint')+'</name>';if(w.desc)inner+='<desc>'+esc(w.desc)+'</desc>';if(w.sym)inner+='<sym>'+esc(w.sym)+'</sym>';if(w.type)inner+='<type>'+esc(w.type)+'</type>';wpts.push('<wpt lat="'+w.lat+'" lon="'+w.lon+'">'+inner+'</wpt>')});
   if(t.kind==='rte')bodies.push('<rte><name>'+esc(t.name)+'</name>'+t.segments.flat().map(p=>pointXml17(p,mode,'rtept')).join('')+'</rte>');
   else bodies.push('<trk><name>'+esc(t.name)+'</name>'+t.segments.map(seg=>'<trkseg>'+seg.map(p=>pointXml17(p,mode,'trkpt')).join('')+'</trkseg>').join('')+'</trk>')});
- return'<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="LolloGpx alpha.20" xmlns="http://www.topografix.com/GPX/1/1"><metadata><name>LolloGpx multitrack</name></metadata>'+wpts.join('')+bodies.join('')+'</gpx>'}
+ return'<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="LolloGpx alpha.20c" xmlns="http://www.topografix.com/GPX/1/1"><metadata><name>LolloGpx multitrack</name></metadata>'+wpts.join('')+bodies.join('')+'</gpx>'}
 function exportMulti18(){const list=exportScope18();if(!list.length){toast('Nessuna traccia da esportare');return}downloadBlob17(new Blob([multitrackGpx18(list)],{type:'application/gpx+xml'}),'LolloGpx-multitrack.gpx');toast(list.length+' tracce in un GPX multitrack'+(privacyActive18()?'. Privacy applicata alla copia':''))}
 function csvText18(list){const q=v=>'"'+String(v===null||v===undefined?'':v).replace(/"/g,'""')+'"';const rows=[['Nome','Vallata','Partenza','Attività','Anno','Collezioni','Km','D+ m','D- m','Punti','Pezzi','Waypoint','Preferita','Deleted','Tipo']];
  list.forEach(t=>{ensureTrack18(t);guessMeta(t);const st=stats(t);rows.push([t.name,t.vallata||'',t.partenza||'',t.activity,t.year,t.collections.map(collectionName18).join(', '),(st.d/1000).toFixed(2).replace('.',','),Math.round(st.up),Math.round(st.down),st.n,t.segments.length,(t.waypoints||[]).length,t.favorite?'sì':'no',t.deleted?'sì':'no',t.kind])});
  return'\ufeff'+rows.map(r=>r.map(q).join(';')).join('\r\n')}
 function exportCsv18(){const list=exportScope18();if(!list.length){toast('Nessuna traccia da esportare');return}downloadBlob17(new Blob([csvText18(list)],{type:'text/csv;charset=utf-8'}),'LolloGpx-libreria.csv');toast(list.length+' righe CSV esportate')}
-// Collegamenti alpha.20
+// Collegamenti alpha.20c
 ['search','filterValley','filterCollection18','filterActivity18','filterYear18','filterMinKm18','filterMaxKm18','filterMinUp18','filterMaxUp18'].forEach(id=>{const el=$(id);if(el){el.oninput=()=>render();el.onchange=()=>render()}});
 if($('libraryView17'))$('libraryView17').onchange=e=>{libraryView17=e.target.value;render()};
 if($('librarySort17'))$('librarySort17').onchange=e=>{librarySort17=e.target.value;render()};
@@ -1219,18 +1262,18 @@ if($('exportCsv18'))$('exportCsv18').onclick=exportCsv18;
 if($('addPrivacyZone18'))$('addPrivacyZone18').onclick=()=>{const c=map.getCenter();const radius=Math.max(10,+$('privacyZoneRadius18').value||500);const name=prompt('Nome zona privacy','Zona privacy '+(extras18.privacyZones.length+1));if(!name)return;extras18.privacyZones.push({id:'z'+Date.now(),name:name.trim()||'Zona privacy',lat:c.lat,lon:c.lng,radius});if(extras18.privacy.mode==='none'){extras18.privacy.mode='zones';$('privacyMode18').value='zones'}saveExtras18();renderPrivacyZones18();toast('Zona privacy aggiunta al centro mappa')};
 if($('backupBtn17'))$('backupBtn17').onclick=backupJson17;
 if($('restoreInput17'))$('restoreInput17').onchange=e=>{if(e.target.files[0])restoreJson17(e.target.files[0]);e.target.value=''};
-if($('downloadPwaZipBtn'))$('downloadPwaZipBtn').onclick=async()=>{try{const zip=new JSZip();zip.file('.nojekyll','');const files=['index.html','manifest.webmanifest','sw.js','versione.js','versione.json','README.md','icon-192.png','icon-512.png','maskable-512.png'];for(const f of files){const r=await fetch(f);if(r.ok)zip.file(f,await r.blob())}downloadBlob17(await zip.generateAsync({type:'blob'}),'LolloGpx-PWA-alpha20.zip');toast('ZIP PWA alpha.20 scaricato, .nojekyll incluso')}catch(e){toast('Download ZIP non riuscito da qui')}};
-// Inizializza UI alpha.20
+if($('downloadPwaZipBtn'))$('downloadPwaZipBtn').onclick=async()=>{try{const zip=new JSZip();zip.file('.nojekyll','');const files=['index.html','manifest.webmanifest','sw.js','versione.js','versione.json','README.md','icon-192.png','icon-512.png','maskable-512.png'];for(const f of files){const r=await fetch(f);if(r.ok)zip.file(f,await r.blob())}downloadBlob17(await zip.generateAsync({type:'blob'}),'LolloGpx-PWA-alpha20c.zip');toast('ZIP PWA alpha.20c scaricato, .nojekyll incluso')}catch(e){toast('Download ZIP non riuscito da qui')}};
+// Inizializza UI alpha.20c
 if($('privacyMode18'))$('privacyMode18').value=extras18.privacy.mode;
 if($('privacyStart18'))$('privacyStart18').value=extras18.privacy.start;
 if($('privacyEnd18'))$('privacyEnd18').value=extras18.privacy.end;
 if($('privacyZoneRadius18'))$('privacyZoneRadius18').value=extras18.privacy.zoneRadius;
 tracks.forEach(ensureTrack18);populateFilterOptions18();renderLibrary();
 setTimeout(async()=>{try{const state=await idbGet17('state');if(state&&state.alpha18&&(state.alpha18.updatedAt||0)>(extras18.updatedAt||0)){extras18=Object.assign(extras18,state.alpha18);saveExtras18();render()}}catch(e){}},900);
-window.LolloGpx18={version:'4.0.0-alpha.20',filteredTracks18,applyPrivacy18,multitrackGpx18,csvText18,getExtras:()=>extras18,gesture:window.LolloGesture18};
+window.LolloGpx18={version:'4.0.0-alpha.20c',filteredTracks18,applyPrivacy18,multitrackGpx18,csvText18,getExtras:()=>extras18,gesture:window.LolloGesture18};
 
 
-// --- alpha.20: sorgenti regionali verificate e sentieri importabili ---
+// --- alpha.20c: sorgenti regionali verificate e sentieri importabili ---
 let extras19={customWms:null,lastTrailSearch:null};
 try{Object.assign(extras19,JSON.parse(localStorage.getItem('lollogpx-alpha19')||'{}'))}catch(e){}
 function saveExtras19(){try{localStorage.setItem('lollogpx-alpha19',JSON.stringify(extras19))}catch(e){}}
@@ -1329,10 +1372,10 @@ renderRegional19();
 if(extras19.customWms){try{createCustomWms19(extras19.customWms.url,extras19.customWms.layer,extras19.customWms.name)}catch(e){}}
 renderCustomWms19();
 applyMapSettings17();render();
-window.LolloGpx19={version:'4.0.0-alpha.20',regionalSources19:regionalSources19,buildTrailQuery19:buildTrailQuery19,parseOsmRelation19:parseOsmRelation19,importOsmRelationData19:importOsmRelationData19,parseGeoJson19:parseGeoJson19,parseKml19:parseKml19,createCustomWms19:createCustomWms19,getExtras:()=>extras19};
+window.LolloGpx19={version:'4.0.0-alpha.20c',regionalSources19:regionalSources19,buildTrailQuery19:buildTrailQuery19,parseOsmRelation19:parseOsmRelation19,importOsmRelationData19:importOsmRelationData19,parseGeoJson19:parseGeoJson19,parseKml19:parseKml19,createCustomWms19:createCustomWms19,getExtras:()=>extras19};
 
 
-// --- alpha.20: registrazione tracciato GPX ---
+// --- alpha.20c: registrazione tracciato GPX ---
 const REC20={state:'idle',watchId:null,segments:[],waypoints:[],lines:[],startedAt:0,activeStartedAt:0,activeMs:0,lastFix:null,lastAccepted:null,distance:0,up:0,down:0,eleRef:null,eleSmooth:null,accepted:0,rejected:0,accSum:0,outlier:null,needSegment:true,follow:true,wakeLock:null,lastSavedId:null,draft:null,lastDraftSave:0,lastDraftIdb:0,status:'Premi Avvia: Android chiederà il permesso posizione. La bozza si salva da sola durante la registrazione.',name:'',activity:'Escursionismo',currentSpeed:null,settings:{profile:'escursione',accuracy:50,follow:true,keepAwake:true,download:false}};
 const recLayer20=L.layerGroup().addTo(map);
 let recMarker20=null,recCircle20=null;
@@ -1358,7 +1401,7 @@ function updateRecordUi20(){
  if($('liveTime20'))$('liveTime20').textContent=fmtDur20(activeMs20());
  if($('liveDistance20'))$('liveDistance20').textContent=fmtDist20(REC20.distance);
  if($('liveSpeed20'))$('liveSpeed20').textContent=fmtSpeed20(REC20.currentSpeed);
- if($('liveEle20'))$('liveEle20').textContent=ele.replace(' m','m')+' +'+Math.round(REC20.up);
+ if($('liveEle20'))$('liveEle20').textContent=ele+' · +'+Math.round(REC20.up);
  if($('recordState20'))$('recordState20').textContent=paused?'Registrazione in pausa':REC20.state==='recording'?(REC20.accepted?'Registrazione in corso':'In attesa del primo punto GPS'):(REC20.draft?'Registrazione da recuperare':'Pronto a registrare');
  if($('recordStatus20'))$('recordStatus20').textContent=REC20.status;
  if($('recTime20'))$('recTime20').textContent=fmtDur20(activeMs20());
@@ -1392,9 +1435,9 @@ function smoothedEle20(fix){
  if(fix.ele===null||fix.ele===undefined||!isFinite(fix.ele))return null;
  if(fix.altAcc!==null&&fix.altAcc!==undefined&&isFinite(fix.altAcc)&&fix.altAcc>50)return null;
  if(REC20.eleSmooth!==null&&Math.abs(fix.ele-REC20.eleSmooth)>80&&(fix.altAcc||0)>20)return Math.round(REC20.eleSmooth*10)/10;
- REC20.eleSmooth=REC20.eleSmooth===null?fix.ele:(REC20.eleSmooth*.5+fix.ele*.5);
+ REC20.eleSmooth=REC20.eleSmooth===null?fix.ele:(REC20.eleSmooth*.65+fix.ele*.35);
  const e=Math.round(REC20.eleSmooth*10)/10;
- if(REC20.eleRef===null)REC20.eleRef=e;else{const d=e-REC20.eleRef;if(d>=2){REC20.up+=d;REC20.eleRef=e}else if(d<=-2){REC20.down+=-d;REC20.eleRef=e}}
+ if(REC20.eleRef===null)REC20.eleRef=e;else{const d=e-REC20.eleRef;if(d>=3){REC20.up+=d;REC20.eleRef=e}else if(d<=-3){REC20.down+=-d;REC20.eleRef=e}}
  return e;
 }
 function acceptPoint20(fix,opts){
@@ -1444,7 +1487,7 @@ function onPosition20(pos){
 }
 function onGeoError20(err){
  const code=err&&err.code;
- if(code===1){REC20.status='Permesso posizione negato. In Android apri impostazioni app/browser, consenti Posizione precisa, poi riprova.';if(!REC20.accepted){stopWatch20();REC20.state='idle';REC20.activeStartedAt=0;releaseWake20();openPanel('registra')}toast('Permesso GPS negato')}
+ if(code===1){REC20.status='Permesso posizione negato. In Android apri impostazioni app/browser, consenti Posizione precisa, poi riprova.';if(!REC20.accepted){stopWatch20();REC20.state='idle';REC20.activeStartedAt=0;releaseWake20()}toast('Permesso GPS negato')}
  else if(code===3)REC20.status='GPS lento a rispondere: resto in ascolto, spostati se puoi in un punto più aperto.';
  else REC20.status='Posizione momentaneamente non disponibile: resto in ascolto.';
  updateRecordUi20();
@@ -1467,14 +1510,14 @@ function startRecording20(){
  REC20.state='recording';REC20.startedAt=Date.now();REC20.activeStartedAt=Date.now();REC20.status='Registrazione avviata: aspetto il primo punto GPS. Consenti la posizione precisa se Android lo chiede.';
  try{setTool('hand')}catch(e){}
  if(!startWatch20()){REC20.state='idle';updateRecordUi20();return}
- requestWake20();saveDraft20(true);if($('panel'))$('panel').classList.remove('open');updateRecordUi20();toast('● Registrazione avviata');
+ requestWake20();saveDraft20(true);updateRecordUi20();toast('● Registrazione avviata');
 }
 function pauseRecording20(){
  if(REC20.state==='recording'){REC20.activeMs=activeMs20();REC20.activeStartedAt=0;REC20.state='paused';REC20.needSegment=true;stopWatch20();releaseWake20();REC20.status='In pausa. Alla ripresa creo un nuovo pezzo, senza collegare il tratto fatto in pausa.';saveDraft20(true);updateRecordUi20();toast('⏸ Registrazione in pausa')}
  else if(REC20.state==='paused')resumeRecording20();
 }
 function resumeRecording20(){
- if(REC20.state!=='paused')return;readRecordSettings20();REC20.state='recording';REC20.activeStartedAt=Date.now();REC20.needSegment=true;REC20.status='Ripresa: aspetto il primo punto del nuovo pezzo.';try{setTool('hand')}catch(e){}startWatch20();requestWake20();saveDraft20(true);if($('panel'))$('panel').classList.remove('open');updateRecordUi20();toast('▶ Registrazione ripresa');
+ if(REC20.state!=='paused')return;readRecordSettings20();REC20.state='recording';REC20.activeStartedAt=Date.now();REC20.needSegment=true;REC20.status='Ripresa: aspetto il primo punto del nuovo pezzo.';try{setTool('hand')}catch(e){}startWatch20();requestWake20();saveDraft20(true);updateRecordUi20();toast('▶ Registrazione ripresa');
 }
 function addRecordWaypoint20(){
  if(!REC20.lastFix){toast('Aspetta prima un punto GPS');return}
@@ -1486,9 +1529,8 @@ function buildRecordedTrack20(){
  const segments=JSON.parse(JSON.stringify(REC20.segments)).filter(s=>s.length>=2);
  const points=segments.reduce((a,s)=>a+s.length,0);if(points<2)return null;
  const name=(REC20.name||($('recordName20')&&$('recordName20').value)||defaultRecordName20()).trim()||defaultRecordName20();
- const t=ensureTrack18(ensureTrack17({id:'t'+Date.now()+Math.random().toString(16).slice(2),name:name,color:'#c62828',visible:true,kind:'trk',segments:segments,waypoints:JSON.parse(JSON.stringify(REC20.waypoints)),source:'Registrazione GPS LolloGpx',activity:REC20.activity,metadata:{time:new Date(REC20.startedAt||Date.now()).toISOString(),keywords:'registrazione GPS, LolloGpx'},scheda:{registrazione:'GPS',profilo:REC20.settings.profile,punti:String(points),precisioneMedia:REC20.accepted?'±'+Math.round(REC20.accSum/REC20.accepted)+' m':''},recordedAt:REC20.startedAt||Date.now(),durationMs:activeMs20(),createdAt:Date.now(),importedAt:Date.now()}));
- const st=stats(t),summary=fmtDist20(st.d)+' · tempo '+fmtDur20(activeMs20())+' · D+ '+Math.round(st.up)+' m · D− '+Math.round(st.down)+' m · '+points+' punti';
- t.desc='Registrazione GPS LolloGpx alpha.20 · '+summary;t.metadata.desc=t.desc;
+ const summary=fmtDist20(REC20.distance)+' · tempo '+fmtDur20(activeMs20())+' · D+ '+Math.round(REC20.up)+' m · D− '+Math.round(REC20.down)+' m · '+points+' punti';
+ const t=ensureTrack18(ensureTrack17({id:'t'+Date.now()+Math.random().toString(16).slice(2),name:name,color:'#c62828',visible:true,kind:'trk',segments:segments,waypoints:JSON.parse(JSON.stringify(REC20.waypoints)),source:'Registrazione GPS LolloGpx',activity:REC20.activity,desc:'Registrazione GPS LolloGpx alpha.20c · '+summary,metadata:{desc:'Registrazione GPS LolloGpx alpha.20c · '+summary,time:new Date(REC20.startedAt||Date.now()).toISOString(),keywords:'registrazione GPS, LolloGpx'},scheda:{registrazione:'GPS',profilo:REC20.settings.profile,punti:String(points),precisioneMedia:REC20.accepted?'±'+Math.round(REC20.accSum/REC20.accepted)+' m':''},recordedAt:REC20.startedAt||Date.now(),durationMs:activeMs20(),createdAt:Date.now(),importedAt:Date.now()}));
  guessMeta(t);t.originalText=_gpxXml17(t,'complete');t.originalFingerprint=trackFingerprint17(t);return t;
 }
 function exportRecorded20(t){
@@ -1522,7 +1564,7 @@ function discardRecording20(){
 function draftData20(){return {version:20,state:REC20.state,name:REC20.name,activity:REC20.activity,settings:REC20.settings,segments:REC20.segments,waypoints:REC20.waypoints,startedAt:REC20.startedAt,activeMs:activeMs20(),distance:REC20.distance,up:REC20.up,down:REC20.down,accepted:REC20.accepted,rejected:REC20.rejected,accSum:REC20.accSum,eleRef:REC20.eleRef,eleSmooth:REC20.eleSmooth,lastFix:REC20.lastFix,updatedAt:Date.now()}}
 function saveDraft20(force){
  if(REC20.state!=='recording'&&REC20.state!=='paused')return;
- const now=Date.now();if(!force&&REC20.accepted>3&&now-REC20.lastDraftSave<2000)return;
+ const now=Date.now();if(!force&&now-REC20.lastDraftSave<2000)return;
  try{localStorage.setItem('lollogpx-recording-draft20',JSON.stringify(draftData20()));REC20.lastDraftSave=now}catch(e){}
  if(force||now-REC20.lastDraftIdb>10000){REC20.lastDraftIdb=now;try{idbSet17('recordingDraft20',draftData20()).catch(()=>{})}catch(e){}}
 }
@@ -1568,10 +1610,318 @@ const oldLocate20=$('locateBtn')?$('locateBtn').onclick:null;
 if($('locateBtn'))$('locateBtn').onclick=()=>{if(REC20.lastFix){map.setView([REC20.lastFix.lat,REC20.lastFix.lon],Math.max(map.getZoom(),16));if(REC20.state==='recording'){REC20.follow=true;REC20.settings.follow=true;if($('recordFollow20'))$('recordFollow20').checked=true;updateRecordUi20()}toast('Posizione GPS ±'+Math.round(REC20.lastFix.acc||0)+' m')}else if(oldLocate20)oldLocate20()};
 document.addEventListener('visibilitychange',()=>{if(document.hidden){saveDraft20(true)}else if(REC20.state==='recording'){requestWake20();REC20.status='LolloGpx è tornato in primo piano: controllo il GPS. Se c’è stato un salto lungo creo un nuovo pezzo.';updateRecordUi20()}});
 window.addEventListener('beforeunload',e=>{if((REC20.state==='recording'||REC20.state==='paused')&&totalRecordPoints20()>0){saveDraft20(true);e.preventDefault();e.returnValue='Registrazione in corso'}});
-setInterval(()=>{if(REC20.state==='recording'||REC20.state==='paused'){updateRecordUi20();if(Date.now()-REC20.lastDraftSave>5000)saveDraft20(true)}},500);
+setInterval(()=>{if(REC20.state==='recording'||REC20.state==='paused')updateRecordUi20()},500);
 updateBattery20();updateRecordUi20();loadDraft20();
 if(new URLSearchParams(location.search).get('tab')==='registra')setTimeout(()=>openPanel('registra'),300);
-window.LolloGpx20={version:'4.0.0-alpha.20',start:startRecording20,pause:pauseRecording20,resume:resumeRecording20,stop:stopRecording20,discard:discardRecording20,onPosition:onPosition20,onError:onGeoError20,getState:()=>REC20,saveDraft:()=>saveDraft20(true),loadDraft:loadDraft20,buildTrack:buildRecordedTrack20};
+window.LolloGpx20={version:'4.0.0-alpha.20c',start:startRecording20,pause:pauseRecording20,resume:resumeRecording20,stop:stopRecording20,discard:discardRecording20,onPosition:onPosition20,onError:onGeoError20,getState:()=>REC20,saveDraft:()=>saveDraft20(true),loadDraft:loadDraft20,buildTrack:buildRecordedTrack20};
+
+
+// --- alpha.20c: prestazioni libreria grande e Gemelle non bloccanti ---
+let statsCache20=new WeakMap();
+const _stats20=stats;
+stats=function(t){
+ if(!t||!t.segments)return _stats20(t);
+ const firstSeg=t.segments.find(seg=>seg.length),lastSeg=[...t.segments].reverse().find(seg=>seg.length);
+ const first=firstSeg?firstSeg[0]:[],last=lastSeg?lastSeg[lastSeg.length-1]:[];
+ const midSeg=t.segments[Math.floor(t.segments.length/2)]||[],mid=midSeg[Math.floor(midSeg.length/2)]||[];
+ const sig=t.segments.map(seg=>seg.length).join(',')+'|'+first[0]+','+first[1]+'|'+mid[0]+','+mid[1]+'|'+last[0]+','+last[1];
+ const hit=statsCache20.get(t);if(hit&&hit.sig===sig)return hit.value;
+ const value=_stats20(t);statsCache20.set(t,{sig:sig,value:value});return value;
+};
+const _render20=render;
+render=function(){statsCache20=new WeakMap();return _render20.apply(this,arguments)};
+let twinsRun20={running:false,cancel:false,results:[],shown:0,selected:new Set(),action:'deleted',min:95};
+function nextFrame20(){return new Promise(resolve=>setTimeout(resolve,0))}
+function twinProfile20(t){
+ const st=stats(t),firstSeg=t.segments.find(seg=>seg.length),lastSeg=[...t.segments].reverse().find(seg=>seg.length);
+ let shape=resample17(t,40);
+ if(shape.length>=2){const cx=shape.reduce((sum,p)=>sum+p[1],0)/shape.length,cy=shape.reduce((sum,p)=>sum+p[0],0)/shape.length;const scale=Math.max(...shape.map(p=>Math.hypot(p[1]-cx,p[0]-cy)),1e-9);shape=shape.map(p=>[(p[1]-cx)/scale,(p[0]-cy)/scale])}
+ return {t:t,d:st.d,n:st.n,first:firstSeg?firstSeg[0]:null,last:lastSeg?lastSeg[lastSeg.length-1]:null,shape:shape,tokens:new Set(String(t.name||'').toLowerCase().split(/\W+/).filter(Boolean))};
+}
+function twinShapeScore20(a,b){
+ if(a.shape.length<2||b.shape.length<2||a.shape.length!==b.shape.length)return 0;
+ const avg=(x,y)=>x.reduce((sum,p,i)=>sum+Math.hypot(p[0]-y[i][0],p[1]-y[i][1]),0)/x.length;
+ const d=Math.min(avg(a.shape,b.shape),avg(a.shape,b.shape.slice().reverse()));
+ return Math.max(0,1-d/0.85);
+}
+function twinScore20(a,b){
+ if(!a.first||!b.first||!a.last||!b.last)return 0;
+ const dScore=Math.max(0,1-Math.abs(a.d-b.d)/Math.max(a.d,b.d,1));
+ const start=Math.max(0,1-distM(a.first,b.first)/2000),end=Math.max(0,1-distM(a.last,b.last)/2000);
+ let inter=0;a.tokens.forEach(w=>{if(b.tokens.has(w))inter++});
+ const name=inter/Math.max(1,Math.min(a.tokens.size,b.tokens.size));
+ const base=dScore*.25+start*.15+end*.15+name*.10;
+ if(base+0.35<0.45)return 0;
+ return Math.round((twinShapeScore20(a,b)*.35+base)*100);
+}
+function twinPairKey20(x){return x[1].id+'|'+x[2].id}
+function twinCard20(x){
+ const key=twinPairKey20(x),checked=twinsRun20.selected&&twinsRun20.selected.has(key);
+ return '<div class="card twinCard20'+(checked?' selected20':'')+'" data-twin-key="'+esc(key)+'"><label class="twinChoose20"><input type="checkbox" class="twinCheck20" data-key="'+esc(key)+'"'+(checked?' checked':'')+'> Scegli</label><b>'+x[0]+'% simili</b> <small class="mut">forma, distanza, partenza, arrivo, nome</small><br>'+esc(x[1].name)+'<br>'+esc(x[2].name)+'<div class="row" style="margin-top:7px"><button class="btn" data-twin-action="show" data-a="'+x[1].id+'" data-b="'+x[2].id+'">Mostra entrambe</button><button class="btn" data-twin-action="variant" data-a="'+x[1].id+'" data-b="'+x[2].id+'">Conserva varianti</button></div><div class="row" style="margin-top:6px"><button class="btn" data-twin-action="merge" data-a="'+x[1].id+'" data-b="'+x[2].id+'">Unisci in copia</button><button class="btn" data-twin-action="deleted" data-a="'+x[1].id+'" data-b="'+x[2].id+'">Seconda in Deleted</button></div></div>';
+}
+function twinsSelectedPairs20(){return twinsRun20.results.filter(x=>twinsRun20.selected.has(twinPairKey20(x)))}
+function updateTwinsSelectionUi20(){
+ const pairs=twinsSelectedPairs20(),ids=new Set();pairs.forEach(x=>{ids.add(x[1].id);ids.add(x[2].id)});
+ const el=$('twinsSelCount20');if(el)el.textContent=pairs.length+' coppie scelte · '+ids.size+' tracce coinvolte';
+ document.querySelectorAll('.twinCheck20').forEach(ch=>{const on=twinsRun20.selected.has(ch.dataset.key);ch.checked=on;const card=ch.closest('.twinCard20');if(card)card.classList.toggle('selected20',on)});
+}
+function twinsBulkToolbar20(total,shown){
+ const action=twinsRun20.action||'deleted',min=String(twinsRun20.min||95);
+ const sel=(v,cur)=>v===cur?' selected':'';
+ return '<div class="card" id="twinsBulk20"><b>Scelta coppie e azione in blocco</b><br><small class="mut" id="twinsSelCount20">0 coppie scelte</small>'
+ +'<div class="bulkGrid20" style="margin:8px 0"><button class="btn" data-twin-select20="visible">Scegli visibili</button><button class="btn" data-twin-select20="100">Scegli 100%</button><button class="btn" data-twin-select20="all">Scegli tutte</button><button class="btn" data-twin-select20="none">Nessuna</button></div>'
+ +'<label>Azione<select id="twinsAction20" class="field"><option value="deleted"'+sel('deleted',action)+'>Seconda in Deleted (1 resta/gruppo)</option><option value="variant"'+sel('variant',action)+'>Conserva come varianti</option><option value="merge"'+sel('merge',action)+'>Unisci in copia, una per gruppo</option><option value="show"'+sel('show',action)+'>Mostra sulla mappa</option></select></label>'
+ +'<label>Per “tutte”, somiglianza minima<select id="twinsMin20" class="field"><option value="100"'+sel('100',min)+'>Solo 100%</option><option value="95"'+sel('95',min)+'>95% o più</option><option value="90"'+sel('90',min)+'>90% o più</option><option value="80"'+sel('80',min)+'>80% o più</option><option value="45"'+sel('45',min)+'>Tutte trovate, 45% o più</option></select></label>'
+ +'<div class="row"><button class="btn" data-twin-bulk20="selected">Applica alle selezionate</button><button class="btn" data-twin-bulk20="all">Applica a tutte</button></div>'
+ +'<small class="mut">Con “Seconda in Deleted” in blocco tengo sempre una traccia per gruppo collegato e salto quelle bloccate.</small></div>';
+}
+function renderTwins20(){
+ const out=$('twinsOut');if(!out)return;const total=twinsRun20.results.length;
+ if(!total){out.innerHTML='<div class="card">Nessuna gemella evidente. Il confronto include anche la forma del percorso.</div>';return}
+ const shown=Math.min(twinsRun20.shown,total);
+ out.innerHTML='<div class="card" id="twinsSummary20"><b>'+total+' coppie simili trovate</b><br><small class="mut">Mostro '+shown+' di '+total+', dalle più simili. Le altre si caricano a blocchi per non bloccare la pagina.</small></div>'+twinsBulkToolbar20(total,shown)+twinsRun20.results.slice(0,shown).map(twinCard20).join('')+(shown<total?'<button class="btn" id="twinsMore20" style="width:100%;margin:8px 0">Mostra altre '+Math.min(50,total-shown)+' coppie</button>':'');updateTwinsSelectionUi20();
+}
+async function analyzeTwins20(){
+ const btn=$('twinsBtn'),out=$('twinsOut');if(!btn||!out)return;
+ if(twinsRun20.running){twinsRun20.cancel=true;btn.textContent='Annullamento…';return}
+ twinsRun20={running:true,cancel:false,results:[],shown:0,selected:new Set(),action:twinsRun20.action||'deleted',min:twinsRun20.min||95};
+ btn.classList.add('running20');btn.textContent='■ Annulla analisi';
+ const list=activeTracks17(),profiles=[],totalPairs=list.length*(list.length-1)/2;
+ out.innerHTML='<div class="card"><b>Analisi Gemelle in corso</b><br><small class="mut" id="twinsProgressText20">Preparo '+list.length+' tracce…</small><div class="twinsProgress20"><div id="twinsProgressBar20"></div></div><small class="mut">La pagina resta utilizzabile. Puoi annullare dal pulsante qui sopra.</small></div>';
+ const setProgress=(pct,text)=>{const bar=$('twinsProgressBar20'),label=$('twinsProgressText20');if(bar)bar.style.width=Math.max(0,Math.min(100,pct))+'%';if(label)label.textContent=text};
+ let chunkStart=performance.now();
+ for(let i=0;i<list.length;i++){
+  profiles.push(twinProfile20(list[i]));
+  if(performance.now()-chunkStart>12){setProgress(list.length?i/list.length*15:15,'Preparo le tracce: '+(i+1)+' / '+list.length);await nextFrame20();chunkStart=performance.now();if(twinsRun20.cancel)break}
+ }
+ const results=[];let done=0;chunkStart=performance.now();
+ if(!twinsRun20.cancel){
+  outer:
+  for(let i=0;i<profiles.length;i++){
+   for(let j=i+1;j<profiles.length;j++){
+    const score=twinScore20(profiles[i],profiles[j]);
+    if(score>=45)results.push([score,profiles[i].t,profiles[j].t]);
+    done++;
+    if(done%1000===0&&performance.now()-chunkStart>12){
+     setProgress(15+(totalPairs?done/totalPairs*85:85),'Confronto coppie: '+done.toLocaleString('it-IT')+' / '+totalPairs.toLocaleString('it-IT')+' · trovate '+results.length);
+     await nextFrame20();chunkStart=performance.now();
+     if(twinsRun20.cancel)break outer;
+    }
+   }
+  }
+ }
+ btn.classList.remove('running20');btn.textContent='Analizza tracce simili';twinsRun20.running=false;
+ if(twinsRun20.cancel){out.innerHTML='<div class="card">Analisi annullata. Nessuna traccia è stata modificata.</div>';toast('Analisi Gemelle annullata');return}
+ results.sort((a,b)=>b[0]-a[0]);twinsRun20.results=results;twinsRun20.shown=Math.min(50,results.length);renderTwins20();
+ toast(results.length?results.length+' coppie simili trovate':'Nessuna gemella evidente');
+}
+if($('twinsBtn'))$('twinsBtn').onclick=analyzeTwins20;
+if($('twinsOut'))$('twinsOut').onclick=e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.id==='twinsMore20'){twinsRun20.shown+=50;renderTwins20();return}
+ if(b.dataset.twinSelect20){
+  const mode=b.dataset.twinSelect20;
+  if(mode==='none')twinsRun20.selected.clear();
+  else if(mode==='visible')twinsRun20.results.slice(0,twinsRun20.shown).forEach(x=>twinsRun20.selected.add(twinPairKey20(x)));
+  else if(mode==='100')twinsRun20.results.filter(x=>x[0]>=100).forEach(x=>twinsRun20.selected.add(twinPairKey20(x)));
+  else if(mode==='all')twinsRun20.results.forEach(x=>twinsRun20.selected.add(twinPairKey20(x)));
+  updateTwinsSelectionUi20();return;
+ }
+ if(b.dataset.twinBulk20){applyTwinsBulk20(b.dataset.twinBulk20);return}
+ const action=b.dataset.twinAction;if(!action)return;
+ const a=tracks.find(x=>x.id===b.dataset.a),c=tracks.find(x=>x.id===b.dataset.b);
+ if(action==='show'){
+  if(!a||!c)return;tracks.forEach(t=>{if(!t.deleted)t.visible=(t.id===a.id||t.id===c.id)});selectedId=a.id;render();fit(sel());$('panel').classList.remove('open');return;
+ }
+ if(action==='variant'){
+  if(!a||!c)return;const group='varianti-'+Date.now();[a,c].forEach(t=>{ensureTrack18(t);t.variantGroup=group});save();b.disabled=true;b.textContent='Varianti conservate';toast('Conservate come varianti collegate');return;
+ }
+ if(action==='deleted'){
+  if(!c||c.locked){toast(c?'Seconda traccia bloccata':'Traccia non trovata');return}
+  pushHistory('Gemella in Deleted');c.deleted=true;c.deletedAt=Date.now();
+  twinsRun20.results=twinsRun20.results.filter(x=>x[1].id!==c.id&&x[2].id!==c.id);twinsRun20.selected=new Set([...twinsRun20.selected].filter(k=>!k.split('|').includes(c.id)));updateTwinsSelectionUi20();
+  const card=b.closest('.card');if(card)card.remove();
+  const summary=$('twinsSummary20');if(summary)summary.innerHTML='<b>'+twinsRun20.results.length+' coppie simili rimaste</b><br><small class="mut">Seconda traccia spostata in Deleted, ripristinabile. Non ho rifatto tutta l’analisi.</small>';
+  render();toast('Seconda in Deleted, ripristinabile');return;
+ }
+ if(action==='merge'){
+  if(!a||!c)return;pushHistory('Unisci gemelle in copia');
+  const merged=ensureTrack17({id:'t'+Date.now(),name:a.name+' + '+c.name,color:colors[tracks.length%colors.length],visible:true,kind:'trk',segments:smartJoinSegments17(clone17(a.segments).concat(clone17(c.segments))),waypoints:clone17((a.waypoints||[]).concat(c.waypoints||[])),createdAt:Date.now()});
+  tracks.push(merged);selectedId=merged.id;b.disabled=true;b.textContent='Copia creata';render();fit(merged);toast('Copia unita creata, gemelle intatte');
+ }
+};
+
+function twinsComponents20(pairs){
+ const nodes=new Map();
+ const node=t=>{if(!nodes.has(t.id))nodes.set(t.id,{t:t,neighbors:new Set(),first:0,second:0});return nodes.get(t.id)};
+ pairs.forEach(x=>{const a=node(x[1]),b=node(x[2]);a.first++;b.second++;a.neighbors.add(b.t.id);b.neighbors.add(a.t.id)});
+ const seen=new Set(),components=[];
+ nodes.forEach((start,id)=>{
+  if(seen.has(id))return;const comp=[],stack=[id];seen.add(id);
+  while(stack.length){const cur=nodes.get(stack.pop());comp.push(cur);cur.neighbors.forEach(nid=>{if(!seen.has(nid)){seen.add(nid);stack.push(nid)}})}
+  components.push(comp);
+ });
+ return components;
+}
+function twinKeeperScore20(t){
+ let score=0;if(t.locked)score+=10000;if(t.favorite)score+=1000;if(t.originalText)score+=500;if(t.id===selectedId)score+=250;
+ const st=stats(t);score+=Math.min(st.n,5000)/10+st.d/1000;return score;
+}
+function twinsDeletedPlan20(pairs){
+ const components=twinsComponents20(pairs),keepers=[],toDelete=[],skippedLocked=[];
+ components.forEach(comp=>{
+  const firstOnly=comp.filter(n=>n.first>0&&n.second===0);
+  const pool=firstOnly.length?firstOnly:comp;
+  const keeper=pool.slice().sort((a,b)=>twinKeeperScore20(b.t)-twinKeeperScore20(a.t))[0].t;
+  keepers.push(keeper);
+  comp.forEach(n=>{if(n.t.id===keeper.id)return;if(n.t.locked)skippedLocked.push(n.t);else toDelete.push(n.t)});
+ });
+ return {components:components,keepers:keepers,toDelete:toDelete,skippedLocked:skippedLocked};
+}
+function applyTwinsBulk20(scope){
+ const actionEl=$('twinsAction20'),minEl=$('twinsMin20');
+ const action=actionEl?actionEl.value:'deleted',min=minEl?+minEl.value:95;
+ twinsRun20.action=action;twinsRun20.min=min;
+ const pairs=scope==='selected'?twinsSelectedPairs20():twinsRun20.results.filter(x=>x[0]>=min);
+ if(!pairs.length){toast(scope==='selected'?'Prima scegli almeno una coppia':'Nessuna coppia con questa somiglianza minima');return}
+ const components=twinsComponents20(pairs),uniqueIds=new Set();pairs.forEach(x=>{uniqueIds.add(x[1].id);uniqueIds.add(x[2].id)});
+ if(action==='show'){
+  tracks.forEach(t=>{if(!t.deleted)t.visible=uniqueIds.has(t.id)});
+  const first=pairs[0][1];if(first&&!first.deleted)selectedId=first.id;
+  render();if(sel())fit(sel());$('panel').classList.remove('open');
+  toast(uniqueIds.size+' tracce mostrate sulla mappa');return;
+ }
+ if(action==='variant'){
+  if(!confirm('Conservare come varianti '+uniqueIds.size+' tracce in '+components.length+' gruppi?\n\nCoppie considerate: '+pairs.length))return;
+  pushHistory('Gemelle varianti in blocco');
+  components.forEach((comp,i)=>{const group='varianti-'+Date.now()+'-'+i;comp.forEach(n=>{ensureTrack18(n.t);n.t.variantGroup=group})});
+  save();render();toast(uniqueIds.size+' tracce conservate come varianti in '+components.length+' gruppi');return;
+ }
+ if(action==='merge'){
+  if(!confirm('Creare '+components.length+' copie unite da '+uniqueIds.size+' tracce?\n\nCoppie considerate: '+pairs.length+'\nLe tracce originali restano intatte.'))return;
+  pushHistory('Unisci gemelle in blocco');
+  const created=[];
+  components.forEach(comp=>{
+   const list=comp.map(n=>n.t),keeper=list.slice().sort((a,b)=>twinKeeperScore20(b)-twinKeeperScore20(a))[0];
+   const merged=ensureTrack17({id:'t'+Date.now()+Math.random().toString(16).slice(2),name:keeper.name+' + varianti',color:colors[tracks.length%colors.length],visible:true,kind:'trk',segments:smartJoinSegments17(clone17(list.flatMap(t=>t.segments))),waypoints:clone17(list.flatMap(t=>t.waypoints||[])),source:'Unisci gemelle in copia',createdAt:Date.now(),importedAt:Date.now()});
+   tracks.push(merged);created.push(merged);
+  });
+  if(created.length)selectedId=created[created.length-1].id;
+  render();if(sel())fit(sel());toast(created.length+' copie unite create, originali intatte');return;
+ }
+ if(action==='deleted'){
+  const plan=twinsDeletedPlan20(pairs);
+  if(!plan.toDelete.length){toast('Nessuna traccia da spostare: restano le conservate o sono bloccate');return}
+  const msg='Spostare in Deleted '+plan.toDelete.length+' tracce?\n\nCoppie considerate: '+pairs.length+'\nGruppi collegati: '+plan.components.length+'\nTracce conservate, una per gruppo: '+plan.keepers.length+'\nBloccate saltate: '+plan.skippedLocked.length+'\n\nDeleted è ripristinabile.';
+  if(!confirm(msg))return;
+  pushHistory('Gemelle in Deleted in blocco');
+  const deletedIds=new Set(plan.toDelete.map(t=>t.id));
+  plan.toDelete.forEach(t=>{t.deleted=true;t.deletedAt=Date.now();checkedTracks.delete(t.id)});
+  if(deletedIds.has(selectedId))selectedId=(plan.keepers.find(t=>!t.deleted)||activeTracks17()[0]||{}).id||null;
+  twinsRun20.results=twinsRun20.results.filter(x=>!deletedIds.has(x[1].id)&&!deletedIds.has(x[2].id));
+  twinsRun20.selected.clear();twinsRun20.shown=Math.min(Math.max(50,twinsRun20.shown),twinsRun20.results.length);
+  renderTwins20();render();
+  toast(plan.toDelete.length+' tracce in Deleted, '+plan.keepers.length+' conservate');return;
+ }
+}
+
+if($('twinsOut'))$('twinsOut').onchange=e=>{
+ if(e.target.classList&&e.target.classList.contains('twinCheck20')){
+  if(e.target.checked)twinsRun20.selected.add(e.target.dataset.key);else twinsRun20.selected.delete(e.target.dataset.key);
+  updateTwinsSelectionUi20();return;
+ }
+ if(e.target.id==='twinsAction20')twinsRun20.action=e.target.value;
+ if(e.target.id==='twinsMin20')twinsRun20.min=+e.target.value;
+};
+window.LolloTwins20={analyze:analyzeTwins20,getState:()=>twinsRun20,applyBulk:applyTwinsBulk20,deletedPlan:twinsDeletedPlan20};
+
+
+// --- alpha.20c: Libreria, scelta tracce e azioni in blocco ---
+const _pushHistory20=pushHistory;
+pushHistory=function(label){
+ _pushHistory20(label);
+ let total=history.reduce((sum,h)=>sum+h.length,0);
+ while(history.length>3&&total>30000000){total-=history[0].length;history.shift();if(historyMeta17.length)historyMeta17.shift()}
+ if(typeof renderHistory17==='function')renderHistory17();
+};
+function bulkFiltered20(){try{return filteredTracks18()}catch(e){return activeTracks17()}}
+function updateBulkCount20(){
+ const el=$('bulkCount20');if(!el)return;
+ const filtered=bulkFiltered20();
+ el.textContent=checkedTracks.size+' tracce spuntate · '+filtered.length+' nei filtri · '+tracks.length+' in libreria ('+activeTracks17().length+' attive, '+tracks.filter(t=>t.deleted).length+' in Deleted)';
+ const libBtn=$('libBtn');if(libBtn)libBtn.innerHTML='Libreria'+(checkedTracks.size?' <span class="badge">'+checkedTracks.size+'</span>':'');
+}
+function syncBulkCheckboxes20(){
+ document.querySelectorAll('#trackList .track').forEach(div=>{const ch=div.querySelector('.chk');if(ch)ch.checked=checkedTracks.has(div.dataset.id)});
+ updateBulkCount20();
+}
+const _renderLibrary20=renderLibrary;
+renderLibrary=function(){_renderLibrary20();updateBulkCount20()};
+function bulkTargets20(){
+ const scope=$('bulkScope20')?$('bulkScope20').value:'checked';
+ if(scope==='filtered')return bulkFiltered20().slice();
+ if(scope==='all')return tracks.slice();
+ return tracks.filter(t=>checkedTracks.has(t.id));
+}
+function applyBulkLibrary20(){
+ const action=$('bulkAction20')?$('bulkAction20').value:'show';
+ const scope=$('bulkScope20')?$('bulkScope20').value:'checked';
+ const scopeLabel=scope==='checked'?'tracce spuntate':scope==='filtered'?'tracce nei filtri':'tutte le tracce in libreria';
+ const targets=bulkTargets20();
+ if(!targets.length){toast(scope==='checked'?'Prima spunta almeno una traccia':'Nessuna traccia in questo ambito');return}
+ let applicable=targets.slice(),skipped=0;
+ if(['show','hide','favorite','unfavorite','lock','unlock','duplicate','exportZip','collectionAdd','collectionRemove'].includes(action))applicable=targets.filter(t=>!t.deleted);
+ if(action==='deleted'){applicable=targets.filter(t=>!t.deleted&&!t.locked);skipped=targets.filter(t=>!t.deleted&&t.locked).length}
+ if(action==='restore')applicable=targets.filter(t=>t.deleted);
+ if(!applicable.length){toast('Nessuna traccia applicabile tra le '+scopeLabel+(skipped?' · '+skipped+' bloccate saltate':''));return}
+ if(action==='exportZip'){
+  if(applicable.length>100&&!confirm('Esportare ZIP con '+applicable.length+' GPX?'))return;
+  exportZip17(applicable,scope==='checked'?'scelti':scope==='filtered'?'filtrati':'tutti');return;
+ }
+ let collectionId='';
+ if(action==='collectionAdd'||action==='collectionRemove'){
+  collectionId=$('collectionTarget18')?$('collectionTarget18').value:'';
+  if(!collectionId){toast('Prima scegli una collezione nella sezione Collezioni qui sopra');return}
+ }
+ const labels={show:'Mostrare sulla mappa',hide:'Nascondere dalla mappa',favorite:'Segnare preferite',unfavorite:'Togliere dalle preferite',lock:'Bloccare',unlock:'Sbloccare',deleted:'Spostare in Deleted',restore:'Ripristinare da Deleted',duplicate:'Duplicare',collectionAdd:'Aggiungere alla collezione',collectionRemove:'Togliere dalla collezione'};
+ if(['deleted','restore','duplicate'].includes(action)||scope==='all'){
+  const msg=labels[action]+' '+applicable.length+' tracce?\n\nAmbito: '+scopeLabel+(skipped?'\nBloccate saltate: '+skipped:'')+(action==='deleted'?'\nDeleted è ripristinabile.':'');
+  if(!confirm(msg))return;
+ }
+ pushHistory('Azione in blocco: '+labels[action]);
+ if(action==='show')applicable.forEach(t=>t.visible=true);
+ if(action==='hide')applicable.forEach(t=>t.visible=false);
+ if(action==='favorite')applicable.forEach(t=>t.favorite=true);
+ if(action==='unfavorite')applicable.forEach(t=>t.favorite=false);
+ if(action==='lock')applicable.forEach(t=>t.locked=true);
+ if(action==='unlock')applicable.forEach(t=>t.locked=false);
+ if(action==='deleted'){
+  const ids=new Set(applicable.map(t=>t.id));
+  applicable.forEach(t=>{t.deleted=true;t.deletedAt=Date.now();checkedTracks.delete(t.id)});
+  if(ids.has(selectedId))selectedId=(activeTracks17()[0]||{}).id||null;
+ }
+ if(action==='restore')applicable.forEach(t=>{t.deleted=false;delete t.deletedAt});
+ if(action==='duplicate'){
+  const copies=applicable.map(t=>{const c=clone17(t);c.id='t'+Date.now()+Math.random().toString(16).slice(2);c.name=t.name+' copia';c.deleted=false;delete c.deletedAt;c.originalText=null;c.originalFingerprint=null;c.createdAt=Date.now();c.importedAt=Date.now();return c});
+  copies.forEach(c=>tracks.push(c));if(copies.length)selectedId=copies[0].id;
+ }
+ if(action==='collectionAdd')applicable.forEach(t=>{ensureTrack18(t);if(!t.collections.includes(collectionId))t.collections.push(collectionId)});
+ if(action==='collectionRemove')applicable.forEach(t=>{ensureTrack18(t);t.collections=t.collections.filter(id=>id!==collectionId)});
+ render();updateBulkCount20();
+ toast(labels[action]+': '+applicable.length+' tracce'+(skipped?' · '+skipped+' bloccate saltate':''));
+}
+document.querySelectorAll('[data-bulk-select20]').forEach(b=>b.onclick=()=>{
+ const mode=b.dataset.bulkSelect20,filtered=bulkFiltered20();
+ if(mode==='none')checkedTracks.clear();
+ if(mode==='filtered')filtered.forEach(t=>checkedTracks.add(t.id));
+ if(mode==='all')tracks.forEach(t=>checkedTracks.add(t.id));
+ if(mode==='invert')filtered.forEach(t=>{if(checkedTracks.has(t.id))checkedTracks.delete(t.id);else checkedTracks.add(t.id)});
+ syncBulkCheckboxes20();
+ toast(checkedTracks.size+' tracce spuntate');
+});
+if($('bulkApply20'))$('bulkApply20').onclick=applyBulkLibrary20;
+updateBulkCount20();
+window.LolloBulk20={applyLibrary:applyBulkLibrary20,targets:bulkTargets20,updateCount:updateBulkCount20};
 
 </script>
 </body>

@@ -1,10 +1,25 @@
 # LolloGpx
 
-Versione: **4.0.0-alpha.20**
+Versione: **4.0.0-alpha.20c**
 
 by Lollo ®2026
 
 PWA pubblicabile costruita dalla alpha.18 e dalle specifiche MD delle prove alpha.
+
+## Novità alpha.20c: scelta tracce e azioni in blocco
+
+- **Libreria:** spunta singole tracce oppure usa **Spunta filtrate**, **Spunta tutte**, **Inverti filtrate**, **Nessuna spunta**. Poi scegli azione e ambito: **tracce spuntate**, **tracce nei filtri** o **tutte le tracce in libreria**.
+- Azioni Libreria: mostra/nascondi, preferite, blocca/sblocca, Deleted, ripristina, duplica, ZIP GPX, aggiungi/togli collezione.
+- **Gemelle:** ogni coppia ha **Scegli**. Puoi scegliere visibili, solo 100%, tutte o nessuna, poi applicare l’azione alle **selezionate** o a **tutte** sopra una somiglianza minima scelta da te.
+- Azioni Gemelle in blocco: Seconda in Deleted, Conserva varianti, Unisci in copia, Mostra sulla mappa. Per Deleted tengo sempre una traccia per gruppo collegato e salto le bloccate.
+- Conferma con conteggi prima delle azioni importanti e cronologia Annulla alleggerita per librerie grandi.
+
+## Correzione alpha.20b: Gemelle con librerie grandi
+
+- Corregge il blocco pagina in **Gemelle** con centinaia di tracce: prima ogni coppia ricalcolava statistiche e forma di entrambe le tracce.
+- Ora statistiche e forma vengono preparate una sola volta per traccia, le coppie impossibili vengono scartate prima del confronto forma e l’analisi procede a blocchi con avanzamento e annullamento.
+- Risultati mostrati 50 alla volta. **Seconda in Deleted** non rifà più tutta l’analisi.
+- Cache statistiche durante ogni render e rendering differito delle card fuori schermo in Libreria/Gemelle.
 
 ## Novità alpha.20: registrazione GPX
 
