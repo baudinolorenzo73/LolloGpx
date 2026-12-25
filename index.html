@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#10231c">
-<meta name="lollogpx-version" content="4.0.17">
+<meta name="lollogpx-version" content="4.0.19">
 <script src="versione.js"></script>
 <title>LolloGpx alpha</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -61,7 +61,7 @@ small.mut{opacity:.82}.badge{background:#e86a17;border-radius:999px;padding:1px 
 .track .meta{display:block;opacity:.85;margin-top:2px}.track input[type=checkbox]{transform:scale(1.15)}
 @media(max-width:640px){#panel{left:10px;right:10px;top:auto;bottom:64px;width:auto;height:64vh}#layers{display:none}#layers.show{display:flex;top:66px}#top .name{max-width:34vw}#bottom .btn{padding:6px 7px;font-size:12px}}
 
-/* alpha.17: interfaccia come screenshot prova alpha.12 */
+/* alpha.19: interfaccia come screenshot prova alpha.12 */
 #top,#bottom{display:none!important}
 #layers{display:none!important}#layers.show{display:flex!important;right:184px;top:92px;z-index:1160}
 #tools{left:8px;top:92px;width:66px;background:rgba(18,22,20,.95);border:1px solid rgba(255,255,255,.14);border-radius:19px;padding:6px;gap:4px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
@@ -95,10 +95,10 @@ small.mut{opacity:.82}.badge{background:#e86a17;border-radius:999px;padding:1px 
 #panel{top:66px;bottom:76px}
 @media(max-width:640px){#rightStack{width:154px;top:86px}.stackCard{padding:9px 10px}.stackCard b{font-size:18px}.stackCard.download b{font-size:19px}#tools{top:86px}#hudTitle{max-width:54vw;font-size:12px}#hudCoords{left:80px;bottom:74px;font-size:11px;padding:8px}#hudStatus{bottom:74px;font-size:13px;padding:10px 14px;transform:translateX(-8%)}#hudStats{left:80px;font-size:15px;padding:12px 14px}#hudActions button{font-size:15px;padding:13px 14px}#mapControls{top:57vh}}
 
-/* alpha.17: icone SVG, menu principale senza PWA e Scarica ZIP */
+/* alpha.19: icone SVG, menu principale senza PWA e Scarica ZIP */
 .ico{display:flex;align-items:center;justify-content:center;line-height:0}.ico svg{width:25px;height:25px}#undoBtn .ico svg,#redoBtn .ico svg{width:24px;height:24px}.stackIco{display:flex;align-items:center;justify-content:center;width:30px;height:30px;flex:0 0 30px}.stackIco svg{width:27px;height:27px}#hudActions button{display:inline-flex;align-items:center;gap:8px}.hudIco{display:flex;line-height:0}.hudIco svg{width:22px;height:22px}#mapControls button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0}#mapControls svg{width:25px;height:25px}#compassBtn small{font-size:10px;line-height:1;font-weight:800}#modeBar button{display:inline-flex;align-items:center;gap:6px}#modeBar svg{width:17px;height:17px}.btnIco{display:inline-flex;vertical-align:-4px;margin-right:6px;line-height:0}.btnIco svg{width:18px;height:18px}
 
-/* alpha.17: livelli, Pro, lazo, dati */
+/* alpha.19: livelli, Pro, lazo, dati */
 .levelCard{background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:10px;margin:8px 0}
 .levelHead{display:flex;align-items:center;gap:8px}.levelHead b{flex:1}.eyeBtn{width:42px;height:38px;border-radius:10px;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.25)}
 .eyeBtn.on{background:#2e7d32}.levelCard label{display:block;margin-top:8px;font-size:13px}.levelCard input[type=range]{width:100%}
@@ -109,12 +109,16 @@ small.mut{opacity:.82}.badge{background:#e86a17;border-radius:999px;padding:1px 
 .kmIcon{background:#10231c;color:#fff;border:2px solid #fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;box-shadow:0 2px 8px rgba(0,0,0,.35)}
 #panel{background:rgba(16,35,28,.92)}#panel .tabs{flex:0 0 auto}#panel .tabpage{min-height:0;flex:1}.track .row .btn{min-width:0}.diagIssue{line-height:1.35}
 @media(max-width:640px){#gapBar17{bottom:126px;left:8px;right:8px;transform:none}}
+
+/* alpha.19 */
+#gestureBadge18{position:fixed;left:50%;top:112px;transform:translateX(-50%);z-index:1300;display:none;background:rgba(16,35,28,.92);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:8px 13px;font-weight:800;box-shadow:0 8px 24px rgba(0,0,0,.35);pointer-events:none}
+details.card summary{cursor:pointer;font-weight:800}details.card{margin-top:8px}.filterGrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}.filterGrid .field{margin:0}.track .row{flex-wrap:wrap}.track .row .btn{flex:1 1 68px}.btn.on{background:#2e7d32!important}
 </style>
 </head>
 <body>
 <div id="map"></div>
 <div id="top" class="glass">
-  <div class="title">LolloGpx <small>alpha.17</small></div>
+  <div class="title">LolloGpx <small>alpha.19</small></div>
   <div class="name" id="trackName">Nessuna traccia</div>
   <div class="stats" id="stats"></div>
   <button class="btn" id="libBtn">Libreria</button>
@@ -137,14 +141,14 @@ small.mut{opacity:.82}.badge{background:#e86a17;border-radius:999px;padding:1px 
   <select id="baseLayer">
     <option value="topo">Topografica</option>
     <option value="osm">Strade</option>
-    <option value="sat">Satellite</option><option value="ciclo">Ciclo</option><option value="lucido">Carta da lucido</option><option value="bianco">Foglio bianco</option>
+    <option value="sat">Satellite</option><option value="vdaorto">VdA Ortofoto 2024</option><option value="customwms">WMS salvato</option><option value="ciclo">Ciclo</option><option value="lucido">Carta da lucido</option><option value="bianco">Foglio bianco</option>
   </select>
   <label><input type="checkbox" id="trails"> Sentieri</label>
   <label><input type="checkbox" id="cycling"> Ciclabili</label><label><input type="checkbox" id="shade"> Ombreggiatura</label><label>Opacità livelli <input type="range" id="overlayOpacity" min="20" max="100" value="75"></label>
 </div>
 
 
-<div id="hudTitle">LolloGpx alpha.17</div>
+<div id="hudTitle">LolloGpx alpha.19</div>
 <div id="rightStack">
  <button class="stackCard" id="stackMap"><span class="stackIco"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><span><b>Mappa</b><small id="stackMapSub">Topografica</small></span></button>
  <button class="stackCard pro" id="stackPro"><span class="stackIco"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4l1.7 4.8L17.5 10.5l-4.8 1.7L11 17l-1.7-4.8L4.5 10.5l4.8-1.7z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg></span><span><b>Pro</b><small>Cosa manca</small></span></button>
@@ -152,7 +156,7 @@ small.mut{opacity:.82}.badge{background:#e86a17;border-radius:999px;padding:1px 
 </div>
 <div id="mapControls"><button id="compassBtn" title="Nord"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg><small>N</small></button><button id="locateBtn" class="square" title="Posizione"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/></svg></button><button id="zoomInBtn" class="square" title="Zoom avanti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button id="zoomOutBtn" class="square" title="Zoom indietro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></button></div>
 <div id="hudCoords">◎ --</div><div id="hudStatus">Mano</div><div id="hudStats">-- km · D+ -- m</div>
-<div id="hudActions"><button id="hudLibrary"><span class="hudIco"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>Libreria<span id="hudCount">0</span></button><button id="hudTools"><span class="hudIco"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></span>Strumenti</button></div>
+<div id="gestureBadge18">✌ Due dita: sposta e zoom mappa</div><div id="hudActions"><button id="hudLibrary"><span class="hudIco"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>Libreria<span id="hudCount">0</span></button><button id="hudTools"><span class="hudIco"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></span>Strumenti</button></div>
 <aside id="panel" class="glass">
  <div class="tabs">
   <button data-tab="libreria" class="on">Libreria</button><button data-tab="modifica">Modifica</button><button data-tab="mappe">Mappe</button><button data-tab="online">Online</button><button data-tab="pro">Pro</button><button data-tab="gemelle">Gemelle</button><button data-tab="pwa">PWA</button><button id="panelClose">×</button>
@@ -163,6 +167,40 @@ small.mut{opacity:.82}.badge{background:#e86a17;border-radius:999px;padding:1px 
   <select id="filterValley" class="field"><option value="">Tutte le vallate / zone</option></select>
   <div class="row"><select id="libraryView17" class="field" style="flex:1"><option value="active">Tracce attive</option><option value="deleted">Deleted</option><option value="all">Tutte, Deleted incluso</option></select><select id="librarySort17" class="field" style="flex:1"><option value="recent">Ordina: recenti</option><option value="name">Ordina: nome</option><option value="distance">Ordina: km</option><option value="up">Ordina: D+</option><option value="points">Ordina: punti</option></select></div>
   <label style="display:block;margin:4px 0 8px"><input type="checkbox" id="favOnly17"> Solo preferite ★</label>
+   <details class="card" open><summary>Filtri, collezioni e raccolte</summary>
+    <div class="filterGrid" style="margin-top:8px">
+     <select id="filterCollection18" class="field"><option value="">Tutte le collezioni</option></select>
+     <select id="filterActivity18" class="field"><option value="">Tutte le attività</option></select>
+     <select id="filterYear18" class="field"><option value="">Tutti gli anni</option></select>
+     <input id="filterMinKm18" class="field" type="number" min="0" step="1" placeholder="Km min">
+     <input id="filterMaxKm18" class="field" type="number" min="0" step="1" placeholder="Km max">
+     <input id="filterMinUp18" class="field" type="number" min="0" step="50" placeholder="D+ min m">
+     <input id="filterMaxUp18" class="field" type="number" min="0" step="50" placeholder="D+ max m">
+    </div>
+    <small id="filterCount18" class="mut"></small>
+    <div class="row" style="margin-top:6px"><button class="btn" id="mapFollow18">Mappa segue filtri: no</button><button class="btn" id="clearFilters18">Azzera filtri</button></div>
+    <h3>Collezioni</h3>
+    <div class="row"><input id="collectionName18" class="field" style="flex:2;margin:0" placeholder="Nome collezione, es. Laghi 2026"><button class="btn" id="createCollection18">Crea</button></div>
+    <select id="collectionTarget18" class="field"><option value="">Scegli collezione</option></select>
+    <div class="row"><button class="btn" id="addCollection18">Assegna spuntate/selezionata</button><button class="btn" id="removeCollection18">Togli da collezione</button></div>
+    <div id="collectionList18"></div>
+    <h3>Raccolte da filtri</h3>
+    <select id="savedFilter18" class="field"><option value="">Raccolte salvate da filtri</option></select>
+    <div class="row"><button class="btn" id="saveFilter18">Salva filtri come raccolta</button><button class="btn" id="applyFilter18">Applica</button><button class="btn" id="deleteFilter18">Elimina</button></div>
+    <small class="mut">La raccolta non è una copia: si aggiorna da sola quando le tracce entrano o escono dai filtri.</small>
+   </details>
+   <details class="card"><summary>Export cartelle, multitrack, CSV e privacy</summary>
+    <label style="display:block;margin-top:8px">Ambito export <select id="exportScope18" class="field"><option value="filtered">Tracce nei filtri</option><option value="checked">Tracce spuntate</option><option value="all">Tutte attive</option></select></label>
+    <label style="display:block">Cartelle ZIP per <select id="folderBy18" class="field"><option value="vallata">Vallata / zona</option><option value="collezione">Collezione</option><option value="anno">Anno</option><option value="attivita">Attività</option><option value="none">Nessuna cartella</option></select></label>
+    <div class="row"><button class="btn" id="exportFolders18">ZIP in cartelle</button><button class="btn" id="exportMulti18">GPX multitrack</button><button class="btn" id="exportCsv18">CSV libreria</button></div>
+    <h3>Privacy export</h3>
+    <select id="privacyMode18" class="field"><option value="none">Privacy spenta</option><option value="radius">Taglia raggio partenza/arrivo</option><option value="zones">Taglia zone privacy</option><option value="both">Raggio + zone privacy</option></select>
+    <div class="filterGrid"><label><small class="mut">Raggio partenza m</small><input id="privacyStart18" class="field" type="number" min="0" step="50" value="300"></label><label><small class="mut">Raggio arrivo m</small><input id="privacyEnd18" class="field" type="number" min="0" step="50" value="300"></label></div>
+    <div class="row" style="margin-top:6px"><input id="privacyZoneRadius18" class="field" style="flex:1;margin:0" type="number" min="10" step="50" value="500" title="Raggio zona privacy in metri"><button class="btn" id="addPrivacyZone18">Aggiungi zona al centro mappa</button></div>
+    <div id="privacyZoneList18"></div>
+    <small class="mut">La privacy taglia solo la copia esportata. La traccia in libreria e l’originale restano intatti. Con privacy attiva, l’export Originale diventa Completo ricostruito tagliato.</small>
+   </details>
+
   <div class="row"><button class="btn" id="importBtn2">Importa GPX o ZIP</button><button class="btn" id="autoCatalogBtn">Rinomina intelligente</button></div>
   <div class="row" style="margin-top:6px"><button class="btn" id="exportSelZipBtn">ZIP scelti</button><button class="btn" id="exportAllZipBtn">ZIP tutti</button></div>
   <label style="display:block;margin:9px 0">Export GPX <select id="exportMode" class="field"><option value="clean">Pulito: niente data, ora, autore, waypoint</option><option value="complete">Completo ricostruito: waypoint, tempi, estensioni</option><option value="original">Originale se non modificata</option></select></label>
@@ -173,7 +211,7 @@ small.mut{opacity:.82}.badge{background:#e86a17;border-radius:999px;padding:1px 
  </section>
  <section id="tab-modifica" class="tabpage">
   <h2>Modifica traccia</h2>
-  <div class="card"><b>Foglio, gomma e matita</b><br><small class="mut">Cancella con la gomma, il vuoto resta aperto. Ridisegna libero oppure assistita seguendo strade e sentieri.</small>
+  <div class="card"><b>Foglio, gomma e matita</b><br><small class="mut">Cancella con la gomma, il vuoto resta aperto. Ridisegna libero oppure assistita seguendo strade e sentieri.<br><b>Un dito usa lo strumento, due dita spostano e zoomano la mappa.</b> Il secondo dito annulla il tratto in corso senza cancellare o disegnare.</small>
   <div class="row" style="margin-top:8px"><button class="btn" id="toolFreeBtn">✏️ Libera</button><button class="btn" id="toolAssistBtn">🧭 Assistita</button><button class="btn" id="toolEraserBtn">⌫ Gomma</button></div>
   <label style="display:block;margin-top:8px">Assistita: <select id="routingPref"><option value="draw">Segui il mio disegno e i sentieri</option><option value="short">Percorso breve</option></select></label><small class="mut">Segui disegno: trascina il percorso desiderato. Breve: tocca partenza e destinazione. Con A e B scelti, ridisegna quel tratto.</small><label style="display:block;margin-top:8px">Dimensione gomma: <b id="eraserSizeVal17">26 px</b><input id="eraserSize17" type="range" min="10" max="70" value="26" style="width:100%"></label></div>
   <div class="card"><b>Tratto A-B</b><div id="abInfo"><small class="mut">Scegli A e B con ◎ sulla traccia.</small></div>
@@ -196,9 +234,9 @@ small.mut{opacity:.82}.badge{background:#e86a17;border-radius:999px;padding:1px 
   <h3>Composizione livelli</h3>
   <div class="row"><button class="btn" data-composition17="solo">Solo base</button><button class="btn" data-composition17="relief">Base + rilievo</button></div>
   <div class="row" style="margin-top:6px"><button class="btn" data-composition17="trails">Base + sentieri</button><button class="btn" data-composition17="all">Tutto</button></div>
-  <div class="levelCard"><div class="levelHead"><b>1 · Base</b><button class="eyeBtn" id="eyeBase17">👁</button></div><select id="baseSource17" class="field"><option value="topo">Topografica OpenTopoMap</option><option value="osm">Strade OpenStreetMap</option><option value="sat">Satellite Esri</option><option value="ciclo">CyclOSM</option><option value="lucido">Carta da lucido</option><option value="bianco">Foglio bianco</option></select><label>Opacità base <b id="baseOpacityVal">100%</b><input id="baseOpacity17" type="range" min="10" max="100" value="100"></label></div>
+  <div class="levelCard"><div class="levelHead"><b>1 · Base</b><button class="eyeBtn" id="eyeBase17">👁</button></div><select id="baseSource17" class="field"><option value="topo">Topografica OpenTopoMap</option><option value="osm">Strade OpenStreetMap</option><option value="sat">Satellite Esri</option><option value="vdaorto">Valle d’Aosta Ortofoto 2024 WMS</option><option value="customwms">WMS personalizzato salvato</option><option value="ciclo">CyclOSM</option><option value="lucido">Carta da lucido</option><option value="bianco">Foglio bianco</option></select><label>Opacità base <b id="baseOpacityVal">100%</b><input id="baseOpacity17" type="range" min="10" max="100" value="100"></label></div>
   <div class="levelCard"><div class="levelHead"><b>2 · Rilievo / ombreggiatura</b><button class="eyeBtn" id="eyeRelief17">🚫</button></div><small class="mut">Esri World Hillshade</small><label>Opacità rilievo <b id="reliefOpacityVal">35%</b><input id="reliefOpacity17" type="range" min="0" max="100" value="35"></label><label>Intensità rilievo <b id="reliefIntensityVal">70%</b><input id="reliefIntensity17" type="range" min="0" max="100" value="70"></label><div class="row"><button class="btn" id="blendMultiply17">Moltiplica</button><button class="btn" id="blendNormal17">Normale</button></div><div id="reliefWarn17" class="card" style="display:none;background:rgba(249,168,37,.22)">⚠️ Doppia ombreggiatura: OpenTopoMap include già rilievo e curve. Riduci opacità o intensità se la mappa diventa pesante.</div></div>
-  <div class="levelCard"><div class="levelHead"><b>3 · Sopra</b><button class="eyeBtn" id="eyeOverlay17">👁</button></div><select id="overlaySource17" class="field"><option value="trails">Sentieri Waymarked Trails</option><option value="cycling">Ciclabili Waymarked Trails</option><option value="both">Sentieri + ciclabili</option><option value="none">Nessuno</option></select><label>Opacità sopra <b id="overlayOpacityVal">75%</b><input id="overlayOpacity17" type="range" min="0" max="100" value="75"></label></div>
+  <div class="levelCard"><div class="levelHead"><b>3 · Sopra</b><button class="eyeBtn" id="eyeOverlay17">👁</button></div><select id="overlaySource17" class="field"><option value="trails">Sentieri Waymarked Trails</option><option value="cycling">Ciclabili Waymarked Trails</option><option value="both">Sentieri + ciclabili</option><option value="vdaorto">Valle d’Aosta Ortofoto 2024 sopra</option><option value="trails-vdaorto">Sentieri + VdA Ortofoto</option><option value="customwms">WMS personalizzato sopra</option><option value="trails-customwms">Sentieri + WMS personalizzato</option><option value="none">Nessuno</option></select><label>Opacità sopra <b id="overlayOpacityVal">75%</b><input id="overlayOpacity17" type="range" min="0" max="100" value="75"></label></div>
   <div class="levelCard"><div class="levelHead"><b>4 · Traccia sempre sopra</b><button class="eyeBtn" id="eyeTrack17">👁</button></div><label>Opacità traccia <b id="trackOpacityVal">92%</b><input id="trackOpacity17" type="range" min="20" max="100" value="92"></label></div>
   <button class="btn" id="swapLevels17" style="width:100%">Scambia rilievo e livello Sopra</button>
   <div class="row" style="margin-top:6px"><button class="btn" id="gotoTrack17">Vai a traccia</button><button class="btn" id="gotoPiemonte17">Vai a Piemonte</button><button class="btn" id="gotoVda17">Vai a Valle d’Aosta</button></div>
@@ -207,9 +245,29 @@ small.mut{opacity:.82}.badge{background:#e86a17;border-radius:999px;padding:1px 
   <div class="row" style="margin-top:6px"><button class="btn" data-preset="road">Strade e sentieri</button><button class="btn" data-preset="lucido">Lucido</button><button class="btn" data-preset="bianco">Bianco</button></div>
   <button class="btn" id="toggleLayersBtn" style="width:100%;margin-top:8px">Apri livelli mappa</button>
   <h3>Catalogo mappe</h3><input id="mapSearch" class="field" type="search" placeholder="Cerca mappa..."><div id="mapCatalog"></div>
+
+   <h3>Sorgenti regionali verificate</h3>
+   <small class="mut">Stato reale di ogni sorgente: attiva in app, ufficiale esterna, importabile oppure catalogo da collegare. Niente sorgenti finte.</small>
+   <div id="regionalSources19"></div>
+   <h3>Sentieri importabili</h3>
+   <div class="card"><b>RPE Piemonte da OpenStreetMap</b><br><small class="mut">Cerca relazioni escursionistiche OSM con <b>rwn:name = Rete Patrimonio Escursionistico Piemonte (RPE)</b> intorno al centro mappa, poi importale in libreria come tracce modificabili. Fonte dati © OpenStreetMap contributors, ODbL.</small>
+    <div class="filterGrid" style="margin-top:8px"><label><small class="mut">Codice RPE facoltativo</small><input id="rpeRef19" class="field" placeholder="Es. 325, 522, U03"></label><label><small class="mut">Raggio ricerca</small><select id="rpeRadius19" class="field"><option value="5">5 km</option><option value="10" selected>10 km</option><option value="20">20 km</option><option value="40">40 km</option></select></label></div>
+    <div class="row"><button class="btn" id="searchRpe19">Cerca RPE vicino</button><button class="btn" id="searchTrails19">Cerca sentieri OSM</button></div>
+    <div class="row" style="margin-top:6px"><input id="osmRelation19" class="field" style="flex:1;margin:0" placeholder="ID o link relazione OSM"><button class="btn" id="importRelation19">Importa relazione</button></div>
+    <div id="trailResults19" style="margin-top:8px"><small class="mut">Centra la mappa sulla zona, poi cerca. L’import crea una copia in libreria e non tocca le tracce esistenti.</small></div>
+   </div>
+   <div class="card"><b>File sentieri regionali</b><br><small class="mut">Importa anche <b>GeoJSON</b> e <b>KML</b>, oltre a GPX e ZIP: utile per export da geoSentieri Valle d’Aosta e download regionali.</small><div class="row" style="margin-top:7px"><button class="btn" id="importTrailFile19">Importa GPX / GeoJSON / KML</button><button class="btn" id="openVdaSentieri19">Apri geoSentieri VdA</button></div></div>
+   <div class="card" id="customWmsCard19"><b>WMS personalizzato salvato</b><br><small class="mut">Per BDTRE Piemonte e altre sorgenti regionali: copia dal catalogo ufficiale URL servizio e nome layer, poi salvali qui come base o livello Sopra. Resta salvato sul dispositivo.</small>
+    <input id="customWmsName19" class="field" placeholder="Nome, es. Piemonte BDTRE sfondo" style="margin-top:8px">
+    <input id="customWmsUrl19" class="field" placeholder="URL WMS, es. https://.../wms">
+    <input id="customWmsLayer19" class="field" placeholder="Layer, es. regp_background_bdtre_epsg3857">
+    <div class="row"><button class="btn" id="fillVdaWms19">Compila esempio VdA</button><button class="btn" id="testWms19">Prova capabilities</button></div>
+    <div class="row" style="margin-top:6px"><button class="btn" id="customWmsBase19">Salva e usa come base</button><button class="btn" id="customWmsOverlayBtn19">Salva e usa sopra</button></div>
+    <div id="customWmsStatus19" style="margin-top:7px"><small class="mut">Nessun WMS personalizzato salvato.</small></div>
+   </div>
   <h3>Offline</h3>
-  <div class="card"><b>Piemonte</b><br><small class="mut">Pacchetto vettoriale PMTiles da preparare. App, libreria ed editor funzionano offline dopo la prima apertura.</small><div class="row" style="margin-top:7px"><button class="btn offlineBtn">Stato pacchetto</button></div></div>
-  <div class="card"><b>Valle d’Aosta</b><br><small class="mut">Pacchetto vettoriale PMTiles e sentieri regionali da collegare.</small><div class="row" style="margin-top:7px"><button class="btn offlineBtn">Stato pacchetto</button></div></div>
+  <div class="card"><b>Piemonte</b><br><small class="mut">BDTRE e ortofoto AGEA sono nel catalogo regionale qui sopra. Pacchetto vettoriale PMTiles offline da preparare in alpha.20.</small><div class="row" style="margin-top:7px"><button class="btn offlineBtn">Stato pacchetto</button></div></div>
+  <div class="card"><b>Valle d’Aosta</b><br><small class="mut">Ortofoto 2024 WMS attiva online e geoSentieri ufficiale collegato. Pacchetto PMTiles offline da preparare in alpha.20.</small><div class="row" style="margin-top:7px"><button class="btn offlineBtn">Stato pacchetto</button></div></div>
   <h3>Prossime possibilità</h3>
   <div class="card"><b>Foto aeree storiche ICCD</b><br><small class="mut">Aerofototeca Nazionale: ricerca fotogrammi intorno alla traccia.</small>
   <div class="row" style="margin-top:7px"><button class="btn" id="iccdBtn">Apri WebGIS ICCD</button><button class="btn" id="copyCoordsBtn">Copia coordinate</button></div></div>
@@ -259,7 +317,7 @@ small.mut{opacity:.82}.badge{background:#e86a17;border-radius:999px;padding:1px 
   <h2>PWA e pubblicazione</h2>
   <div id="pwaStatus" class="card"></div>
   <div class="row"><button class="btn" id="installBtn2">Installa app</button><button class="btn" id="clearCacheBtn">Pulisci cache app</button></div><div class="row" style="margin-top:6px"><button class="btn" id="downloadPwaZipBtn"><span class="btnIco"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4"/><path d="M5 20h14"/></svg></span>Scarica ZIP PWA</button></div>
-  <div class="card"><b>Versione</b><br>4.0.0-alpha.17 · by Lollo ®2026<br><small class="mut">Pubblicabile con Pubblica su baudinolorenzo73/LolloGpx. Dopo la prima apertura online, app e libreria restano usabili offline.</small></div>
+  <div class="card"><b>Versione</b><br>4.0.0-alpha.19 · by Lollo ®2026<br><small class="mut">Pubblicabile con Pubblica su baudinolorenzo73/LolloGpx. Dopo la prima apertura online, app e libreria restano usabili offline.</small></div>
  </section>
 </aside>
 
@@ -271,7 +329,7 @@ small.mut{opacity:.82}.badge{background:#e86a17;border-radius:999px;padding:1px 
 </div>
 <div id="gapBar17" class="glass"><button id="gapFree17">Disegna libero</button><button id="gapAssist17">Assistita</button><button id="gapDirect17">Diretto</button><button id="gapOpen17">Lascia aperto</button></div>
 <div id="toast" class="glass"></div>
-<input id="fileInput" type="file" accept=".gpx,.zip,application/gpx+xml,application/zip" multiple hidden>
+<input id="fileInput" type="file" accept=".gpx,.zip,.geojson,.json,.kml,application/gpx+xml,application/zip,application/geo+json,application/vnd.google-earth.kml+xml" multiple hidden>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
@@ -331,7 +389,7 @@ function setTool(next){tool=next;assistedLast=null;
  document.querySelectorAll('#tools [data-tool]').forEach(b=>b.classList.toggle('on',b.dataset.tool===tool));
  const drawing=(tool==='pencil'||tool==='eraser');
  if(drawing){map.dragging.disable();map.getContainer().style.touchAction='none'}else{map.dragging.enable();map.getContainer().style.touchAction=''}
- $('hint').textContent={hand:'Mano: sposta la mappa.',ab:'Tocca due punti della traccia: A e B, poi premi le forbici.',pencil:'Matita: disegna col dito, penna o mouse. Crea un nuovo pezzo.',assisted:'Assistita: tocca i punti, il percorso segue strade e sentieri.',eraser:'Gomma: passa sopra i punti da cancellare. Il vuoto resta aperto.'}[tool];
+ $('hint').textContent={hand:'Mano: sposta la mappa.',ab:'Tocca due punti della traccia: A e B, poi premi le forbici.',pencil:'Matita: disegna col dito, penna o mouse. Crea un nuovo pezzo.',assisted:'Assistita: tocca i punti, il percorso segue strade e sentieri.',eraser:'Gomma: un dito cancella, due dita spostano/zoomano la mappa. Il vuoto resta aperto.'}[tool];
 }
 document.querySelectorAll('#tools [data-tool]').forEach(b=>b.onclick=()=>setTool(b.dataset.tool));
 async function mapClick(e){
@@ -412,7 +470,7 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;
 $('installBtn').onclick=async()=>{if(!deferredInstall)return;deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;$('installBtn').style.display='none'};
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js');
 
-// --- alpha.17: pannelli della prova ---
+// --- alpha.19: pannelli della prova ---
 const checkedTracks=new Set();let future=[],lassoSel=[],lassoRect=null,lassoStart=null;
 function openPanel(tab){$('panel').classList.add('open');if(tab)showTab(tab);drawProfile();updatePwaStatus()}
 function showTab(tab){document.querySelectorAll('.tabs [data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));document.querySelectorAll('.tabpage').forEach(p=>p.classList.toggle('on',p.id==='tab-'+tab));if(tab==='modifica')drawProfile();if(tab==='pwa')updatePwaStatus()}
@@ -436,7 +494,7 @@ document.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>{const p=b.d
 const mapCatalogData=[
  ['Topografica','Base','topo'],['Strade OpenStreetMap','Base','osm'],['Satellite Esri','Base','sat'],['CyclOSM','Base','ciclo'],['Carta da lucido','Base','lucido'],['Foglio bianco','Base','bianco'],
  ['Sentieri Waymarked Trails','Overlay','trails'],['Ciclabili Waymarked Trails','Overlay','cycling'],['Ombreggiatura Esri','Rilievo','shade'],
- ['Piemonte BDTRE','Italia','soon'],['Ortofoto Piemonte','Italia','soon'],['Valle d’Aosta Ortofoto','Italia','soon'],['Sentieri Valle d’Aosta','Italia','soon'],['RPE Piemonte','Italia','soon'],['Foto storiche ICCD','Storiche','iccd']];
+ ['Piemonte BDTRE','Italia · catalogo verificato','piemonte-bdtre'],['Ortofoto Piemonte AGEA','Italia · da collegare','piemonte-geo'],['Valle d’Aosta Ortofoto 2024','Italia · WMS attiva','vdaorto'],['Sentieri Valle d’Aosta','Italia · geoSentieri ufficiale','vda-sentieri'],['RPE Piemonte','Italia · ufficiale + import OSM','rpe-search'],['Foto storiche ICCD','Storiche','iccd']];
 function renderMapCatalog(){const q=($('mapSearch').value||'').toLowerCase();$('mapCatalog').innerHTML=mapCatalogData.filter(m=>m.join(' ').toLowerCase().includes(q)).map(m=>'<div class="card"><b>'+esc(m[0])+'</b> <small class="mut">'+esc(m[1])+'</small><div class="row" style="margin-top:7px"><button class="btn mapUse" data-map="'+m[2]+'">Usa</button></div></div>').join('');
  document.querySelectorAll('.mapUse').forEach(b=>b.onclick=()=>{const v=b.dataset.map;
   if(bases[v])setBase(v);else if(v==='trails'){$('trails').checked=true;trails.addTo(map)}else if(v==='cycling'){$('cycling').checked=true;cycling.addTo(map)}
@@ -465,7 +523,7 @@ function renderLibrary(){const q=$('search').value.toLowerCase(),fv=$('filterVal
  $('libBtn').innerHTML='Libreria'+(checkedTracks.size?' <span class="badge">'+checkedTracks.size+'</span>':'');}
 $('search').oninput=renderLibrary;$('filterValley').onchange=renderLibrary;
 function gpxXml(t){const segXml=t.segments.map(seg=>'<trkseg>'+seg.map(p=>'<trkpt lat="'+p[0]+'" lon="'+p[1]+'">'+(p[2]?'<ele>'+p[2]+'</ele>':'')+'</trkpt>').join('')+'</trkseg>').join('');
- return '<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="LolloGpx alpha.17" xmlns="http://www.topografix.com/GPX/1/1"><metadata><name>'+esc(t.name)+'</name></metadata><trk><name>'+esc(t.name)+'</name>'+segXml+'</trk></gpx>'}
+ return '<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="LolloGpx alpha.19" xmlns="http://www.topografix.com/GPX/1/1"><metadata><name>'+esc(t.name)+'</name></metadata><trk><name>'+esc(t.name)+'</name>'+segXml+'</trk></gpx>'}
 function fileName(t){return t.name.replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'-')+'.gpx'}
 async function exportZip(list,label){if(!list.length){toast('Nessuna traccia da esportare');return}const zip=new JSZip();list.forEach(t=>zip.file(fileName(t),gpxXml(t)));
  const blob=await zip.generateAsync({type:'blob'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='LolloGpx-'+label+'.zip';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast(list.length+' GPX esportati in ZIP, senza data e ora')}
@@ -524,7 +582,7 @@ addEventListener('online',updatePwaStatus);addEventListener('offline',updatePwaS
 
 load();tracks.forEach(guessMeta);render();fit(sel());refreshToolUi();
 
-// --- alpha.17: pelle come prova alpha.12 ---
+// --- alpha.19: pelle come prova alpha.12 ---
 (function(){
  const labels={hand:['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 12V6.5a1.5 1.5 0 0 1 3 0V11m0-6.5v-1a1.5 1.5 0 0 1 3 0V11m0-6a1.5 1.5 0 0 1 3 0v7m0-4a1.5 1.5 0 0 1 3 0v6c0 4-2.5 7-6.5 7S7 18.5 5.6 15L4 11.5c-.4-1 .8-2 1.7-1.3L8 12"/></svg>','Mano'],ab:['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5 19 11l-6.2 1.8L10 19z" fill="currentColor" stroke="none"/><path d="M12.8 12.8 17.2 17.2"/></svg>','Selez.'],eraser:['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 21-4.2-4.2a2 2 0 0 1 0-2.8L12.4 4.4a2 2 0 0 1 2.8 0l4.4 4.4a2 2 0 0 1 0 2.8L13 18.2"/><path d="M7 21h14"/><path d="m8.5 12.5 6 6"/></svg>','Gomma'],pencil:['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.2-4.2L16.6 4.4a2.1 2.1 0 0 1 3 3L8.2 18.8z"/><path d="m14.8 6.2 3 3"/></svg>','Matita'],lasso:['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke-dasharray="3.2 3" d="M12 3.5c4.8 0 8.5 3.2 8.5 7.3S16.8 18 12 18 3.5 14.9 3.5 10.8 7.2 3.5 12 3.5z"/><path d="M7.5 16.8c-.8 1.8-2 3-3.7 3.7"/><circle cx="12" cy="10.8" r="1.1" fill="currentColor" stroke="none"/></svg>','Lazo']};
  const order={hand:1,ab:2,eraser:3,pencil:4,lasso:5};
@@ -547,7 +605,7 @@ load();tracks.forEach(guessMeta);render();fit(sel());refreshToolUi();
   const blob=await zip.generateAsync({type:'blob'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='LolloGpx-PWA-alpha.zip';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('ZIP PWA scaricato')}
   catch(e){toast('Download ZIP non riuscito da qui')}};
  function updateHud(){const t=sel(),st=stats(t),c=map.getCenter();
-  $('hudTitle').textContent='LolloGpx alpha.17'+(t?' · '+t.name:'');
+  $('hudTitle').textContent='LolloGpx alpha.19'+(t?' · '+t.name:'');
   $('hudStats').textContent=t?((st.d/1000).toFixed(2).replace('.',',')+' km · D+ '+Math.round(st.up)+' m'):'Nessuna traccia';
   $('hudCoords').textContent='◎ '+c.lat.toFixed(5)+', '+c.lng.toFixed(5)+' · z'+map.getZoom();
   $('hudCount').textContent=tracks.length;
@@ -559,7 +617,103 @@ load();tracks.forEach(guessMeta);render();fit(sel());refreshToolUi();
 
 </script>
 <script>
-// --- alpha.17: dati sicuri, libreria, export, livelli mappa ---
+// --- alpha.19: due dita con gomma, matita, lazo, assistita ---
+// Un dito usa lo strumento. Il secondo dito annulla il tratto in corso e passa alla mappa.
+// Sollevando un dito lo strumento non riparte: bisogna sollevare anche l'altro.
+const gesture18={pointers:new Map(),active:false,anchor:null,anchorMid:null,anchorDist:0,anchorZoom:0,snapshot:null,historyLen:0,historyMetaLen:0,lassoSelSnapshot:null,suppressClickUntil:0,penActive:false,mouseActive:false};
+function gestureTool18(){return ['pencil','eraser','lasso','assisted','ab'].includes(tool)}
+function isMapPointer18(ev){return ev.target&&ev.target.closest&&ev.target.closest('#map')&&!ev.target.closest('.leaflet-control')}
+function gesturePoint18(ev){const r=map.getContainer().getBoundingClientRect();return{x:ev.clientX-r.left,y:ev.clientY-r.top}}
+function gestureMidDist18(){const pts=[...gesture18.pointers.values()];if(!pts.length)return{mid:{x:0,y:0},dist:0};const mid={x:pts.reduce((a,p)=>a+p.x,0)/pts.length,y:pts.reduce((a,p)=>a+p.y,0)/pts.length};const dist=pts.length>1?Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y):0;return{mid,dist}}
+function resetGestureAnchor18(){const{mid,dist}=gestureMidDist18();gesture18.anchorMid=mid;gesture18.anchorDist=Math.max(dist,1);gesture18.anchorZoom=map.getZoom();gesture18.anchor=map.containerPointToLatLng([mid.x,mid.y])}
+function showGestureBadge18(on){const b=document.getElementById('gestureBadge18');if(b)b.style.display=on?'block':'none';document.body.classList.toggle('two-finger18',!!on)}
+function cancelStrokeForGesture18(){
+ let restored=false;
+ if(gesture18.snapshot){try{tracks=JSON.parse(gesture18.snapshot);restored=true}catch(e){}}
+ if(typeof drawing!=='undefined')drawing=false;
+ if(typeof lassoDrawing17!=='undefined')lassoDrawing17=false;
+ if(typeof lassoPoints17!=='undefined')lassoPoints17=[];
+ if(typeof lassoPolygon17!=='undefined'&&lassoPolygon17){map.removeLayer(lassoPolygon17);lassoPolygon17=null}
+ if(typeof lassoMoveStart17!=='undefined')lassoMoveStart17=null;
+ if(typeof lassoMoveOriginal17!=='undefined')lassoMoveOriginal17=null;
+ if(typeof assistedSketch17!=='undefined')assistedSketch17=null;
+ if(typeof assistedStartClick17!=='undefined')assistedStartClick17=null;
+ if(gesture18.lassoSelSnapshot)lassoSel=JSON.parse(gesture18.lassoSelSnapshot);
+ while(history.length>gesture18.historyLen)history.pop();
+ if(typeof historyMeta17!=='undefined')while(historyMeta17.length>gesture18.historyMetaLen)historyMeta17.pop();
+ if(typeof hideGapBar17==='function')hideGapBar17();
+ if(restored&&typeof render==='function')render();
+ if(typeof renderHistory17==='function')renderHistory17();
+}
+function applyGesture18(){
+ if(!gesture18.active||!gesture18.anchor||!gesture18.pointers.size)return;
+ const{mid,dist}=gestureMidDist18();let zoom=gesture18.anchorZoom;
+ if(gesture18.pointers.size>1&&dist>0)zoom=gesture18.anchorZoom+Math.log2(dist/gesture18.anchorDist);
+ const minZ=typeof map.getMinZoom==='function'?map.getMinZoom():0;
+ const maxZ=typeof map.getMaxZoom==='function'?map.getMaxZoom():19;
+ zoom=Math.max(minZ,Math.min(maxZ,zoom));
+ try{
+  const size=map.getSize();
+  const anchorPoint=map.project(gesture18.anchor,zoom);
+  const centerPoint={x:anchorPoint.x-(mid.x-size.x/2),y:anchorPoint.y-(mid.y-size.y/2)};
+  const center=map.unproject([centerPoint.x,centerPoint.y],zoom);
+  map.setView(center,zoom,{animate:false});
+ }catch(e){
+  if(map.setZoomAround)map.setZoomAround(gesture18.anchor,zoom,{animate:false});
+ }
+}
+addEventListener('pointerdown',ev=>{
+ if(!isMapPointer18(ev))return;
+ if(ev.pointerType==='pen'){gesture18.penActive=true;return}
+ if(ev.pointerType==='mouse'){if(gestureTool18())gesture18.mouseActive=true;return}
+ if(ev.pointerType!=='touch')return;
+ if(gesture18.penActive||gesture18.mouseActive){ev.preventDefault();ev.stopImmediatePropagation();return} // palmo ignorato mentre disegni con penna
+ if(!gestureTool18())return;
+ const first=gesture18.pointers.size===0;
+ gesture18.pointers.set(ev.pointerId,gesturePoint18(ev));
+ if(first&&!gesture18.active){
+  gesture18.snapshot=JSON.stringify(tracks);
+  gesture18.historyLen=history.length;
+  gesture18.historyMetaLen=(typeof historyMeta17!=='undefined')?historyMeta17.length:0;
+  gesture18.lassoSelSnapshot=JSON.stringify(lassoSel||[]);
+  return; // il primo dito deve arrivare allo strumento
+ }
+ if(gesture18.pointers.size>=2&&!gesture18.active){
+  gesture18.active=true;
+  cancelStrokeForGesture18();
+  resetGestureAnchor18();
+  showGestureBadge18(true);
+ }
+ if(gesture18.active){ev.preventDefault();ev.stopImmediatePropagation()}
+},true);
+addEventListener('pointermove',ev=>{
+ if(ev.pointerType!=='touch'||!gesture18.pointers.has(ev.pointerId))return;
+ gesture18.pointers.set(ev.pointerId,gesturePoint18(ev));
+ if(gesture18.active){ev.preventDefault();ev.stopImmediatePropagation();applyGesture18()}
+},true);
+function endGesturePointer18(ev){
+ if(ev.pointerType==='pen'){gesture18.penActive=false;return}
+ if(ev.pointerType==='mouse'){gesture18.mouseActive=false;return}
+ if(ev.pointerType!=='touch'||!gesture18.pointers.has(ev.pointerId))return;
+ const wasActive=gesture18.active;
+ gesture18.pointers.delete(ev.pointerId);
+ if(wasActive){ev.preventDefault();ev.stopImmediatePropagation()}
+ if(gesture18.active&&gesture18.pointers.size===1)resetGestureAnchor18(); // resta mappa, non riparte lo strumento
+ if(gesture18.pointers.size===0){
+  if(gesture18.active)gesture18.suppressClickUntil=Date.now()+600;
+  gesture18.active=false;gesture18.anchor=null;gesture18.snapshot=null;gesture18.lassoSelSnapshot=null;
+  showGestureBadge18(false);
+ }
+}
+addEventListener('pointerup',endGesturePointer18,true);
+addEventListener('pointercancel',endGesturePointer18,true);
+addEventListener('click',ev=>{
+ if(isMapPointer18(ev)&&Date.now()<gesture18.suppressClickUntil){ev.preventDefault();ev.stopImmediatePropagation()}
+},true);
+addEventListener('gesturestart',ev=>{if(gestureTool18())ev.preventDefault()},{passive:false});
+window.LolloGesture18={state:gesture18,isActive:()=>gesture18.active};
+
+// --- alpha.19: dati sicuri, libreria, export, livelli mappa ---
 let savedSegments17=[];try{savedSegments17=JSON.parse(localStorage.getItem('lollogpx-segmenti')||'[]')}catch(e){savedSegments17=[]}
 let mapSettings17={base:'topo',baseVisible:true,baseOpacity:100,reliefVisible:false,reliefOpacity:35,reliefIntensity:70,reliefBlend:'multiply',overlayVisible:true,overlaySource:'trails',overlayOpacity:75,trackVisible:true,trackOpacity:92,swap:false};
 try{Object.assign(mapSettings17,JSON.parse(localStorage.getItem('lollogpx-map-settings')||'{}'))}catch(e){}
@@ -628,13 +782,13 @@ gpxXml=function(t,mode){mode=mode||($('exportMode')?$('exportMode').value:'clean
  const meta=t.metadata||{};let metadata='<metadata><name>'+esc(t.name)+'</name>';if(mode==='complete'){if(meta.desc)metadata+='<desc>'+esc(meta.desc)+'</desc>';if(meta.author)metadata+='<author><name>'+esc(meta.author)+'</name></author>';if(meta.time)metadata+='<time>'+esc(meta.time)+'</time>';if(meta.keywords)metadata+='<keywords>'+esc(meta.keywords)+'</keywords>';if(meta.link)metadata+='<link href="'+esc(meta.link)+'"></link>'}metadata+='</metadata>';
  let wpts='';if(mode==='complete')wpts=(t.waypoints||[]).map(w=>{let inner='';if(w.ele!==null&&w.ele!==undefined)inner+='<ele>'+w.ele+'</ele>';if(w.time)inner+='<time>'+esc(w.time)+'</time>';inner+='<name>'+esc(w.name||'Waypoint')+'</name>';if(w.desc)inner+='<desc>'+esc(w.desc)+'</desc>';if(w.sym)inner+='<sym>'+esc(w.sym)+'</sym>';if(w.type)inner+='<type>'+esc(w.type)+'</type>';return '<wpt lat="'+w.lat+'" lon="'+w.lon+'">'+inner+'</wpt>'}).join('');
  let body='';if(t.kind==='rte'){body='<rte><name>'+esc(t.name)+'</name>'+(mode==='complete'&&t.desc?'<desc>'+esc(t.desc)+'</desc>':'')+(mode==='complete'&&t.type?'<type>'+esc(t.type)+'</type>':'')+t.segments.flat().map(p=>pointXml17(p,mode,'rtept')).join('')+'</rte>'}else{body='<trk><name>'+esc(t.name)+'</name>'+(mode==='complete'&&t.desc?'<desc>'+esc(t.desc)+'</desc>':'')+(mode==='complete'&&t.type?'<type>'+esc(t.type)+'</type>':'')+t.segments.map(seg=>'<trkseg>'+seg.map(p=>pointXml17(p,mode,'trkpt')).join('')+'</trkseg>').join('')+'</trk>'}
- return '<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="LolloGpx alpha.17" xmlns="http://www.topografix.com/GPX/1/1">'+metadata+wpts+body+'</gpx>'};
+ return '<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="LolloGpx alpha.19" xmlns="http://www.topografix.com/GPX/1/1">'+metadata+wpts+body+'</gpx>'};
 function downloadBlob17(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
 exportTrack=function(t){if(!t)return;const mode=$('exportMode')?$('exportMode').value:'clean';const originalUsed=mode==='original'&&t.originalText&&!isModified17(t);downloadBlob17(new Blob([gpxXml(t,mode)],{type:'application/gpx+xml'}),fileName(t));toast(originalUsed?'GPX originale esportato':mode==='complete'||mode==='original'?'GPX completo ricostruito esportato':'GPX pulito esportato: niente data, ora, autore e waypoint')};
 async function exportZip17(list,label){list=list.filter(t=>!t.deleted);if(!list.length){toast('Nessuna traccia da esportare');return}const zip=new JSZip();const used=new Set();list.forEach(t=>{let name=fileName(t),base=name.replace(/\.gpx$/i,''),k=2;while(used.has(name.toLowerCase())){name=base+'-'+k+'.gpx';k++}used.add(name.toLowerCase());zip.file(name,gpxXml(t))});const blob=await zip.generateAsync({type:'blob'});downloadBlob17(blob,'LolloGpx-'+label+'.zip');toast(list.length+' GPX esportati in ZIP')}
 $('exportSelZipBtn').onclick=()=>exportZip17(tracks.filter(t=>checkedTracks.has(t.id)),'scelti');
 $('exportAllZipBtn').onclick=()=>exportZip17(activeTracks17(),'tutti');
-function backupJson17(){const data={app:'LolloGpx',version:'4.0.0-alpha.17',exportedAt:new Date().toISOString(),tracks:tracks,savedSegments:savedSegments17,mapSettings:mapSettings17};downloadBlob17(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),'LolloGpx-backup-alpha17.json');toast('Backup completo scaricato, Deleted incluso')}
+function backupJson17(){const data={app:'LolloGpx',version:'4.0.0-alpha.19',exportedAt:new Date().toISOString(),tracks:tracks,savedSegments:savedSegments17,mapSettings:mapSettings17};downloadBlob17(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),'LolloGpx-backup-alpha19.json');toast('Backup completo scaricato, Deleted incluso')}
 async function restoreJson17(file){try{const data=JSON.parse(await file.text());if(!data||!Array.isArray(data.tracks))throw new Error('backup non riconosciuto');const replace=confirm('Backup con '+data.tracks.length+' tracce.\nOK: sostituisci la libreria attuale.\nAnnulla: unisci alla libreria attuale.');pushHistory('Restore backup');if(replace){tracks=data.tracks.map(ensureTrack17);savedSegments17=data.savedSegments||[]}else{const ids=new Set(tracks.map(t=>t.id));data.tracks.map(ensureTrack17).forEach(t=>{if(ids.has(t.id))t.id='t'+Date.now()+Math.random().toString(16).slice(2);tracks.push(t)});savedSegments17=savedSegments17.concat(data.savedSegments||[])}if(data.mapSettings)Object.assign(mapSettings17,data.mapSettings);selectedId=(activeTracks17()[0]||tracks[0]||{}).id||null;applyMapSettings17();render();fit(sel());toast('Backup ripristinato')}catch(e){toast('Restore non riuscito: '+e.message)}}
 // Livelli mappa a quattro piani
 function ensurePanes17(){[['basePane',200],['reliefPane',210],['overlayPane',220],['trackPane',450],['lassoPane',460]].forEach(([name,z])=>{if(!map.getPane(name))map.createPane(name);map.getPane(name).style.zIndex=z});map.getPane('reliefPane').style.mixBlendMode=mapSettings17.reliefBlend;map.getPane('reliefPane').style.filter='contrast('+(0.65+mapSettings17.reliefIntensity/100)+')'}
@@ -643,7 +797,7 @@ function applyMapSettings17(){ensurePanes17();const s=mapSettings17;
  Object.values(bases).forEach(l=>{if(l&&l.options)l.options.pane='basePane';if(map.hasLayer(l))map.removeLayer(l)});trails.options.pane='overlayPane';cycling.options.pane='overlayPane';shade.options.pane='reliefPane';
  const baseLayer=bases[s.base]||bases.topo;if(s.baseVisible){baseLayer.addTo(map);if(baseLayer.setOpacity)baseLayer.setOpacity(s.baseOpacity/100)}
  if(map.hasLayer(shade))map.removeLayer(shade);if(s.reliefVisible){shade.addTo(map);shade.setOpacity(s.reliefOpacity/100)}
- [trails,cycling].forEach(l=>{if(map.hasLayer(l))map.removeLayer(l)});if(s.overlayVisible){if(s.overlaySource==='trails'||s.overlaySource==='both'){trails.addTo(map);trails.setOpacity(s.overlayOpacity/100)}if(s.overlaySource==='cycling'||s.overlaySource==='both'){cycling.addTo(map);cycling.setOpacity(s.overlayOpacity/100)}}
+ [trails,cycling].forEach(l=>{if(map.hasLayer(l))map.removeLayer(l)});if(window.vdaOrtoOverlay19&&map.hasLayer(window.vdaOrtoOverlay19))map.removeLayer(window.vdaOrtoOverlay19);if(window.customWmsOverlay19&&map.hasLayer(window.customWmsOverlay19))map.removeLayer(window.customWmsOverlay19);if(s.overlayVisible){if(['trails','both','trails-vdaorto','trails-customwms'].includes(s.overlaySource)){trails.addTo(map);trails.setOpacity(s.overlayOpacity/100)}if(s.overlaySource==='cycling'||s.overlaySource==='both'){cycling.addTo(map);cycling.setOpacity(s.overlayOpacity/100)}if(['vdaorto','trails-vdaorto'].includes(s.overlaySource)&&window.vdaOrtoOverlay19){window.vdaOrtoOverlay19.options.pane='overlayPane';window.vdaOrtoOverlay19.addTo(map);window.vdaOrtoOverlay19.setOpacity(s.overlayOpacity/100)}if(['customwms','trails-customwms'].includes(s.overlaySource)&&window.customWmsOverlay19){window.customWmsOverlay19.options.pane='overlayPane';window.customWmsOverlay19.addTo(map);window.customWmsOverlay19.setOpacity(s.overlayOpacity/100)}}
  if(s.trackVisible){if(!map.hasLayer(layerGroup))layerGroup.addTo(map)}else if(map.hasLayer(layerGroup))map.removeLayer(layerGroup);
  map.getPane('reliefPane').style.zIndex=s.swap?220:210;map.getPane('overlayPane').style.zIndex=s.swap?210:220;
  document.body.style.background=s.base==='bianco'?'#f7f3e8':'#10231c';
@@ -657,13 +811,13 @@ function applyMapSettings17(){ensurePanes17();const s=mapSettings17;
 setBase=function(name){mapSettings17.base=name;mapSettings17.baseVisible=true;if(name==='lucido'&&mapSettings17.baseOpacity>60)mapSettings17.baseOpacity=35;applyMapSettings17();render()};
 function composition17(kind){const s=mapSettings17;if(kind==='solo'){s.baseVisible=true;s.reliefVisible=false;s.overlayVisible=false}if(kind==='relief'){s.baseVisible=true;s.reliefVisible=true;s.overlayVisible=false}if(kind==='trails'){s.baseVisible=true;s.reliefVisible=false;s.overlayVisible=true;if(s.overlaySource==='none')s.overlaySource='trails'}if(kind==='all'){s.baseVisible=true;s.reliefVisible=true;s.overlayVisible=true;if(s.overlaySource==='none')s.overlaySource='trails'}s.trackVisible=true;applyMapSettings17();render()}
 
-// --- alpha.17: lazo libero, gomma, matita, assistita ---
+// --- alpha.19: lazo libero, gomma, matita, assistita ---
 let lassoPolygon17=null,lassoPoints17=[],lassoDrawing17=false,lassoMoveArmed17=false,lassoMoveStart17=null,lassoMoveOriginal17=null,eraserRadius17=26,lastGap17=null,assistedSketch17=null,assistedStartClick17=null;
 const _setTool16=setTool;
 setTool=function(next){const t=sel();if(t&&t.locked&&['pencil','assisted','eraser','lasso'].includes(next)){toast('Traccia bloccata: sbloccala in Libreria per modificarla');next='hand'}_setTool16(next);
- const drawing=['pencil','assisted','eraser','lasso'].includes(tool);if(drawing){map.dragging.disable();map.getContainer().style.touchAction='none'}else{map.dragging.enable();map.getContainer().style.touchAction=''}
+ const drawing=['pencil','assisted','eraser','lasso'].includes(tool);if(drawing){map.dragging.disable();if(map.touchZoom)map.touchZoom.disable();map.getContainer().style.touchAction='none'}else{map.dragging.enable();if(map.touchZoom)map.touchZoom.enable();map.getContainer().style.touchAction=''}
  if(tool!=='lasso'&&lassoPolygon17){map.removeLayer(lassoPolygon17);lassoPolygon17=null;lassoPoints17=[]}
- const hints={hand:'Mano: sposta la mappa.',ab:'Tocca due punti della traccia: A e B.',pencil:'Matita libera: disegna col dito, penna o mouse.',assisted:$('routingPref')&&$('routingPref').value==='short'?'Assistita breve: tocca partenza e destinazione.':'Assistita segui disegno: trascina il percorso desiderato, lo aggancio a strade e sentieri.',eraser:'Gomma: passa sopra i punti da cancellare. Il vuoto resta aperto.',lasso:'Lazo: disegna un anello libero intorno ai punti.'};$('hint').textContent=hints[tool]||hints.hand;refreshToolUi()};
+ const hints={hand:'Mano: sposta la mappa.',ab:'Tocca due punti della traccia: A e B.',pencil:'Matita libera: un dito disegna, due dita spostano/zoomano la mappa.',assisted:$('routingPref')&&$('routingPref').value==='short'?'Assistita breve: tocca partenza e destinazione.':'Assistita segui disegno: trascina il percorso desiderato, lo aggancio a strade e sentieri.',eraser:'Gomma: un dito cancella, due dita spostano/zoomano la mappa. Il vuoto resta aperto.',lasso:'Lazo: un dito disegna l’anello, due dita spostano/zoomano la mappa.'};$('hint').textContent=hints[tool]||hints.hand;refreshToolUi()};
 function isMapEvent17(ev){return ev.target&&ev.target.closest&&ev.target.closest('#map')&&!ev.target.closest('.leaflet-control')}
 function pointInPolygon17(pt,poly){let inside=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const xi=poly[i].x,yi=poly[i].y,xj=poly[j].x,yj=poly[j].y;const intersect=((yi>pt.y)!==(yj>pt.y))&&(pt.x<(xj-xi)*(pt.y-yi)/(yj-yi)+xi);if(intersect)inside=!inside}return inside}
 function orient17(a,b,c){return (b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x)}
@@ -722,7 +876,7 @@ function douglasPeucker17(seg,toleranceM){if(seg.length<3)return seg;const lat0=
  while(stack.length){const [a,b]=stack.pop();let max=0,index=-1;const A=xy[a],B=xy[b],dx=B.x-A.x,dy=B.y-A.y,len=Math.hypot(dx,dy)||1;for(let i=a+1;i<b;i++){const dist=Math.abs(dy*xy[i].x-dx*xy[i].y+B.x*A.y-B.y*A.x)/len;if(dist>max){max=dist;index=i}}if(max>toleranceM&&index>0){keep.add(index);stack.push([a,index],[index,b])}}
  return seg.filter((p,i)=>keep.has(i))}
 
-// --- alpha.17: Pro, diagnostica, gemelle, PWA, avvio ---
+// --- alpha.19: Pro, diagnostica, gemelle, PWA, avvio ---
 let diagIssues17=[],diagMarker17=null,pendingRepair17=null,idbLoaded17=false;
 const _scheduleSave17=scheduleSave17;scheduleSave17=function(){if(!idbLoaded17)return;_scheduleSave17()};
 const _render17=render;render=function(){_render17();renderWaypoints17();renderStats17(false)};
@@ -788,7 +942,7 @@ similarity=function(a,b){const pa=a.segments.flat(),pb=b.segments.flat();if(!pa.
 updatePwaStatus=async function(){const el=$('pwaStatus');if(!el)return;let storage='non disponibile';try{if(navigator.storage&&navigator.storage.estimate){const e=await navigator.storage.estimate();storage=Math.round((e.usage||0)/1048576*10)/10+' MB usati su circa '+Math.round((e.quota||0)/1048576)+' MB'}}catch(e){}
  el.innerHTML='<b>Stato</b><br>'+(navigator.onLine?'Online':'Offline')+' · '+(matchMedia('(display-mode: standalone)').matches?'App installata':'Browser')+'<br><small class="mut">HTTPS: '+(location.protocol==='https:'?'sì':'no')+' · Service worker: '+('serviceWorker' in navigator?'supportato':'non supportato')+'<br>Libreria: IndexedDB '+(idbLoaded17?'attivo':'in caricamento')+' · Storage: '+storage+'</small>'};
 
-// --- alpha.17: collegamenti interfaccia e avvio ---
+// --- alpha.19: collegamenti interfaccia e avvio ---
 document.querySelectorAll('#tools [data-tool]').forEach(b=>b.onclick=()=>setTool(b.dataset.tool));
 $('modeFree').onclick=$('toolFreeBtn').onclick=()=>setTool('pencil');
 $('modeAssist').onclick=$('toolAssistBtn').onclick=()=>{setTool('assisted');applyMapSettings17();if(mapSettings17.base!=='topo'||!mapSettings17.overlayVisible){mapSettings17.base='topo';mapSettings17.baseVisible=true;mapSettings17.overlayVisible=true;if(mapSettings17.overlaySource==='none')mapSettings17.overlaySource='trails';applyMapSettings17();render()}};
@@ -824,7 +978,7 @@ if($('gotoPiemonte17'))$('gotoPiemonte17').onclick=()=>map.setView([45.12,7.72],
 if($('gotoVda17'))$('gotoVda17').onclick=()=>map.setView([45.75,7.35],9);
 $('toggleLayersBtn').onclick=()=>openPanel('mappe');
 document.querySelectorAll('[data-preset]').forEach(b=>b.addEventListener('click',()=>{const p=b.dataset.preset;if(p==='hike'){mapSettings17.base='topo';mapSettings17.overlayVisible=true;mapSettings17.overlaySource='trails'}if(p==='sat'){mapSettings17.base='sat';mapSettings17.overlayVisible=true;mapSettings17.overlaySource='trails'}if(p==='road'){mapSettings17.base='osm';mapSettings17.overlayVisible=true;mapSettings17.overlaySource='trails'}if(p==='lucido'){mapSettings17.base='lucido';mapSettings17.baseOpacity=35}if(p==='bianco')mapSettings17.base='bianco';mapSettings17.baseVisible=true;applyMapSettings17();render()}));
-$('mapCatalog').addEventListener('click',e=>{const b=e.target.closest('.mapUse');if(!b)return;const v=b.dataset.map;if(bases[v])setBase(v);else if(v==='trails'||v==='cycling'){mapSettings17.overlayVisible=true;mapSettings17.overlaySource=v;applyMapSettings17();render()}else if(v==='shade'){mapSettings17.reliefVisible=true;applyMapSettings17();render()}});
+$('mapCatalog').addEventListener('click',e=>{const b=e.target.closest('.mapUse');if(!b)return;const v=b.dataset.map;if(bases[v])setBase(v);else if(v==='trails'||v==='cycling'){mapSettings17.overlayVisible=true;mapSettings17.overlaySource=v;applyMapSettings17();render()}else if(v==='shade'){mapSettings17.reliefVisible=true;applyMapSettings17();render()}else if(window.regionalAction19)regionalAction19(v)});
 $('trails').addEventListener('change',e=>{mapSettings17.overlayVisible=e.target.checked||$('cycling').checked;mapSettings17.overlaySource=e.target.checked&&$('cycling').checked?'both':e.target.checked?'trails':$('cycling').checked?'cycling':'none';applyMapSettings17();render()});
 $('cycling').addEventListener('change',e=>{mapSettings17.overlayVisible=e.target.checked||$('trails').checked;mapSettings17.overlaySource=e.target.checked&&$('trails').checked?'both':e.target.checked?'cycling':$('trails').checked?'trails':'none';applyMapSettings17();render()});
 $('shade').addEventListener('change',e=>{mapSettings17.reliefVisible=e.target.checked;applyMapSettings17();render()});
@@ -868,13 +1022,252 @@ $('twinsBtn').onclick=()=>{const list=activeTracks17(),out=[];for(let i=0;i<list
  document.querySelectorAll('.twinDeleted').forEach(b=>b.onclick=()=>{const t=tracks.find(x=>x.id===b.dataset.b);if(!t||t.locked){toast(t?'Seconda traccia bloccata':'Traccia non trovata');return}pushHistory('Gemella in Deleted');t.deleted=true;t.deletedAt=Date.now();render();$('twinsBtn').click();toast('Seconda in Deleted, ripristinabile')});
  document.querySelectorAll('.twinMerge').forEach(b=>b.onclick=()=>{const a=tracks.find(x=>x.id===b.dataset.a),c=tracks.find(x=>x.id===b.dataset.b);if(!a||!c)return;pushHistory('Unisci gemelle in copia');const merged=ensureTrack17({id:'t'+Date.now(),name:a.name+' + '+c.name,color:colors[tracks.length%colors.length],visible:true,kind:'trk',segments:smartJoinSegments17(clone17(a.segments).concat(clone17(c.segments))),waypoints:clone17((a.waypoints||[]).concat(c.waypoints||[])),createdAt:Date.now()});tracks.push(merged);selectedId=merged.id;render();fit(merged);toast('Copia unita creata, gemelle intatte')})};
 // PWA ZIP
-$('downloadPwaZipBtn').onclick=async()=>{try{const zip=new JSZip();zip.file('.nojekyll','');const files=['index.html','manifest.webmanifest','sw.js','versione.js','versione.json','README.md','icon-192.png','icon-512.png','maskable-512.png'];for(const f of files){const r=await fetch(f);if(r.ok)zip.file(f,await r.blob())}downloadBlob17(await zip.generateAsync({type:'blob'}),'LolloGpx-PWA-alpha17.zip');toast('ZIP PWA alpha.17 scaricato, .nojekyll incluso')}catch(e){toast('Download ZIP non riuscito da qui')}};
-// Avvio alpha.17
+$('downloadPwaZipBtn').onclick=async()=>{try{const zip=new JSZip();zip.file('.nojekyll','');const files=['index.html','manifest.webmanifest','sw.js','versione.js','versione.json','README.md','icon-192.png','icon-512.png','maskable-512.png'];for(const f of files){const r=await fetch(f);if(r.ok)zip.file(f,await r.blob())}downloadBlob17(await zip.generateAsync({type:'blob'}),'LolloGpx-PWA-alpha19.zip');toast('ZIP PWA alpha.19 scaricato, .nojekyll incluso')}catch(e){toast('Download ZIP non riuscito da qui')}};
+// Avvio alpha.19
 tracks.forEach(ensureTrack17);applyMapSettings17();render();renderHistory17();renderSegments17();renderWaypoints17();renderTimes17();renderMeasure17();renderStats17(true);
-setInterval(()=>{const t=sel();$('hudTitle').textContent='LolloGpx alpha.17'+(t?' · '+t.name:'');$('hudCount').textContent=activeTracks17().length;const names={hand:'Mano',ab:selAB.length===1?'Seleziona B':'Seleziona A',eraser:'Gomma',pencil:'Matita libera',assisted:'Matita assistita',lasso:'Lazo'};$('hudStatus').textContent=names[tool]||'Mano'},700);
+setInterval(()=>{const t=sel();$('hudTitle').textContent='LolloGpx alpha.19'+(t?' · '+t.name:'');$('hudCount').textContent=activeTracks17().length;const names={hand:'Mano',ab:selAB.length===1?'Seleziona B':'Seleziona A',eraser:'Gomma',pencil:'Matita libera',assisted:'Matita assistita',lasso:'Lazo'};$('hudStatus').textContent=names[tool]||'Mano'},700);
 (async()=>{try{const state=await idbGet17('state');if(state&&Array.isArray(state.tracks)){tracks=state.tracks.map(ensureTrack17);selectedId=state.selectedId&&tracks.some(t=>t.id===state.selectedId&&!t.deleted)?state.selectedId:((activeTracks17()[0]||tracks[0]||{}).id||null);savedSegments17=state.savedSegments||savedSegments17;if(state.mapSettings)Object.assign(mapSettings17,state.mapSettings);toast('Libreria caricata da IndexedDB')}else{toast('Libreria migrata in IndexedDB')}}catch(e){toast('IndexedDB non disponibile: uso salvataggio locale di riserva')}idbLoaded17=true;tracks.forEach(guessMeta);applyMapSettings17();render();renderSegments17();fit(sel());save();updatePwaStatus();
  const tab=new URLSearchParams(location.search).get('tab');if(['libreria','modifica','mappe','online','pro','gemelle','pwa'].includes(tab))openPanel(tab)})();
-window.LolloGpx17={version:'4.0.0-alpha.17',parseGPXAll17:parseGPXAll17,gpxXml:gpxXml,analyzeTrack17:analyzeTrack17,pointInPolygon17:pointInPolygon17,getTracks:()=>tracks};
+window.LolloGpx17={version:'4.0.0-alpha.19',parseGPXAll17:parseGPXAll17,gpxXml:gpxXml,analyzeTrack17:analyzeTrack17,pointInPolygon17:pointInPolygon17,getTracks:()=>tracks};
+
+
+// --- alpha.19: collezioni, raccolte, filtri, export, privacy ---
+let extras18={collections:[],savedFilters:[],privacyZones:[],mapFollow:false,privacy:{mode:'none',start:300,end:300,zoneRadius:500},updatedAt:0};
+try{Object.assign(extras18,JSON.parse(localStorage.getItem('lollogpx-alpha18')||'{}'))}catch(e){}
+extras18.collections=extras18.collections||[];extras18.savedFilters=extras18.savedFilters||[];extras18.privacyZones=extras18.privacyZones||[];extras18.privacy=Object.assign({mode:'none',start:300,end:300,zoneRadius:500},extras18.privacy||{});
+function saveExtras18(){extras18.updatedAt=Date.now();try{localStorage.setItem('lollogpx-alpha18',JSON.stringify(extras18))}catch(e){}}
+function deriveActivity18(t){if(t.activity)return t.activity;const s=((t.type||'')+' '+(t.name||'')+' '+(t.desc||'')).toLowerCase();if(/mtb|mountain bike|bici|cycling|gravel/.test(s))return'MTB';if(/racchette|snowshoe/.test(s))return'Racchette da neve';if(/sci|ski|skialp/.test(s))return'Sci';if(/corsa|running|trail run/.test(s))return'Corsa';if(/alpin|arrampic|ferrata/.test(s))return'Alpinismo';return'Escursionismo'}
+function deriveYear18(t){if(t.year)return+t.year;const times=[t.metadata&&t.metadata.time];(t.segments||[]).forEach(seg=>seg.forEach(p=>{if(p[3]&&p[3].time)times.push(p[3].time)}));for(const x of times){const m=String(x||'').match(/(19|20)\d{2}/);if(m)return+m[0]}const d=new Date(t.importedAt||t.createdAt||Date.now());return d.getFullYear()}
+function ensureTrack18(t){ensureTrack17(t);t.collections=Array.isArray(t.collections)?t.collections:[];t.activity=deriveActivity18(t);t.year=deriveYear18(t);return t}
+function collectionName18(id){const c=extras18.collections.find(x=>x.id===id);return c?c.name:''}
+function currentFilters18(){return{
+ q:($('search')?$('search').value:'').toLowerCase(),valley:$('filterValley')?$('filterValley').value:'',view:libraryView17,sort:librarySort17,fav:!!favOnly17,
+ collection:$('filterCollection18')?$('filterCollection18').value:'',activity:$('filterActivity18')?$('filterActivity18').value:'',year:$('filterYear18')?$('filterYear18').value:'',
+ minKm:parseFloat($('filterMinKm18')&&$('filterMinKm18').value)||0,maxKm:parseFloat($('filterMaxKm18')&&$('filterMaxKm18').value)||0,
+ minUp:parseFloat($('filterMinUp18')&&$('filterMinUp18').value)||0,maxUp:parseFloat($('filterMaxUp18')&&$('filterMaxUp18').value)||0}}
+function filteredTracks18(){const f=currentFilters18();let list=tracks.map(ensureTrack18).filter(t=>{guessMeta(t);const st=stats(t);
+ const viewOk=f.view==='all'||(f.view==='deleted'?t.deleted:!t.deleted);
+ const text=(t.name+' '+(t.vallata||'')+' '+(t.partenza||'')+' '+(t.source||'')+' '+t.activity+' '+t.year+' '+t.collections.map(collectionName18).join(' ')).toLowerCase();
+ return viewOk&&(!f.fav||t.favorite)&&(!f.valley||t.vallata===f.valley)&&(!f.collection||t.collections.includes(f.collection))&&(!f.activity||t.activity===f.activity)&&(!f.year||String(t.year)===String(f.year))&&(!f.minKm||st.d/1000>=f.minKm)&&(!f.maxKm||st.d/1000<=f.maxKm)&&(!f.minUp||st.up>=f.minUp)&&(!f.maxUp||st.up<=f.maxUp)&&text.includes(f.q)});
+ const by={name:(a,b)=>a.name.localeCompare(b.name,'it'),distance:(a,b)=>stats(b).d-stats(a).d,up:(a,b)=>stats(b).up-stats(a).up,points:(a,b)=>stats(b).n-stats(a).n,recent:(a,b)=>(b.importedAt||b.createdAt||0)-(a.importedAt||a.createdAt||0)};
+ list.sort(by[f.sort]||by.recent);return list}
+function fillSelect18(id,values,allLabel){const el=$(id);if(!el)return;const cur=el.value;el.innerHTML='<option value="">'+esc(allLabel)+'</option>'+values.map(v=>{const value=typeof v==='object'?v.id:v,label=typeof v==='object'?v.name:v;return'<option value="'+esc(value)+'"'+(String(value)===String(cur)?' selected':'')+'>'+esc(label)+'</option>'}).join('');if([...el.options].some(o=>o.value===cur))el.value=cur}
+function populateFilterOptions18(){tracks.forEach(t=>{ensureTrack18(t);guessMeta(t)});
+ fillSelect18('filterValley',[...new Set(tracks.map(t=>t.vallata))].sort(),'Tutte le vallate / zone');
+ fillSelect18('filterCollection18',extras18.collections,'Tutte le collezioni');
+ fillSelect18('collectionTarget18',extras18.collections,'Scegli collezione');
+ fillSelect18('filterActivity18',[...new Set(tracks.map(t=>t.activity))].sort(),'Tutte le attività');
+ fillSelect18('filterYear18',[...new Set(tracks.map(t=>t.year))].sort((a,b)=>b-a),'Tutti gli anni')}
+function renderCollections18(){const box=$('collectionList18');if(!box)return;populateFilterOptions18();
+ box.innerHTML=extras18.collections.length?extras18.collections.map(c=>{const n=tracks.filter(t=>!t.deleted&&(t.collections||[]).includes(c.id)).length;return'<div class="card"><b>'+esc(c.name)+'</b> <small class="mut">'+n+' tracce</small><div class="row" style="margin-top:6px"><button class="btn collFilter18" data-id="'+c.id+'">Filtra</button><button class="btn collRename18" data-id="'+c.id+'">Rinomina</button><button class="btn collDelete18" data-id="'+c.id+'">Elimina collezione</button></div></div>'}).join(''):'<small class="mut">Nessuna collezione. Creala qui sopra, poi assegna tracce spuntate o selezionata.</small>';
+ box.querySelectorAll('.collFilter18').forEach(b=>b.onclick=()=>{$('filterCollection18').value=b.dataset.id;render()});
+ box.querySelectorAll('.collRename18').forEach(b=>b.onclick=()=>{const c=extras18.collections.find(x=>x.id===b.dataset.id);const n=prompt('Nuovo nome collezione',c.name);if(n&&n.trim()){c.name=n.trim();saveExtras18();render()}});
+ box.querySelectorAll('.collDelete18').forEach(b=>b.onclick=()=>{const c=extras18.collections.find(x=>x.id===b.dataset.id);if(!confirm('Eliminare la collezione “'+c.name+'”? Le tracce restano.'))return;extras18.collections=extras18.collections.filter(x=>x.id!==c.id);tracks.forEach(t=>t.collections=(t.collections||[]).filter(id=>id!==c.id));saveExtras18();render()})}
+function renderSavedFilters18(){const el=$('savedFilter18');if(!el)return;const cur=el.value;el.innerHTML='<option value="">Raccolte salvate da filtri</option>'+extras18.savedFilters.map(f=>'<option value="'+f.id+'"'+(f.id===cur?' selected':'')+'>'+esc(f.name)+'</option>').join('')}
+function renderPrivacyZones18(){const box=$('privacyZoneList18');if(!box)return;
+ box.innerHTML=extras18.privacyZones.length?extras18.privacyZones.map(z=>'<div class="card"><b>'+esc(z.name)+'</b><br><small class="mut">'+z.lat.toFixed(5)+', '+z.lon.toFixed(5)+' · raggio '+z.radius+' m</small><div class="row" style="margin-top:6px"><button class="btn zoneGo18" data-id="'+z.id+'">Vai</button><button class="btn zoneDelete18" data-id="'+z.id+'">Elimina zona</button></div></div>').join(''):'<small class="mut">Nessuna zona privacy. Centra la mappa su casa, parcheggio o punto sensibile e aggiungila.</small>';
+ box.querySelectorAll('.zoneGo18').forEach(b=>b.onclick=()=>{const z=extras18.privacyZones.find(x=>x.id===b.dataset.id);if(z){map.setView([z.lat,z.lon],15);$('panel').classList.remove('open')}});
+ box.querySelectorAll('.zoneDelete18').forEach(b=>b.onclick=()=>{extras18.privacyZones=extras18.privacyZones.filter(x=>x.id!==b.dataset.id);saveExtras18();renderPrivacyZones18()})}
+const _render18base=render;
+render=function(){layerGroup.clearLayers();const filteredIds=extras18.mapFollow?new Set(filteredTracks18().map(t=>t.id)):null;
+ tracks.forEach(t=>{ensureTrack18(t);if(t.deleted||t.visible===false)return;if(filteredIds&&!filteredIds.has(t.id)&&t.id!==selectedId)return;
+  t.segments.forEach(seg=>{if(seg.length<2)return;const line=L.polyline(seg.map(p=>[p[0],p[1]]),{pane:'trackPane',color:t.color,weight:t.id===selectedId?5:3,opacity:mapSettings17.trackOpacity/100,dashArray:t.kind==='rte'?'7 7':null}).addTo(layerGroup);line.on('click',e=>{selectedId=t.id;render();mapClick(e)})});
+  (t.waypoints||[]).forEach(w=>{L.circleMarker([w.lat,w.lon],{pane:'trackPane',radius:t.id===selectedId?7:5,color:'#fff',weight:2,fillColor:'#2e7d32',fillOpacity:.95}).addTo(layerGroup).bindTooltip(esc(w.name||'Waypoint'),{direction:'top'})})});
+ const t=sel();selAB.forEach((s,i)=>{if(t&&t.segments[s.seg]&&t.segments[s.seg][s.idx]){const p=t.segments[s.seg][s.idx];L.marker([p[0],p[1]]).addTo(layerGroup).bindTooltip(i?'B':'A',{permanent:true,direction:'top'})}});
+ if(t&&lassoSel.length)lassoSel.forEach(s=>{const p=t.segments[s.seg]&&t.segments[s.seg][s.idx];if(p)L.circleMarker([p[0],p[1]],{pane:'lassoPane',radius:5,color:'#fff',weight:2,fillColor:'#7c3aed',fillOpacity:1}).addTo(layerGroup)});
+ if(t&&kmMarkers17)kmMarkerPoints17(t).forEach(m=>{L.marker([m.lat,m.lon],{icon:L.divIcon({className:'kmIcon',html:m.km,iconSize:[24,24],iconAnchor:[12,12]})}).addTo(layerGroup).bindTooltip(m.km+' km')});
+ const st=stats(t);$('trackName').textContent=t?t.name:'Nessuna traccia';$('stats').textContent=t?((st.d/1000).toFixed(2)+' km · D+ '+Math.round(st.up)+' m · '+st.n+' punti'):'';
+ renderLibrary();fillScheda17();save();if(typeof renderWaypoints17==='function')renderWaypoints17();if(typeof renderStats17==='function')renderStats17(false)};
+renderLibrary=function(){const box=$('trackList');if(!box)return;populateFilterOptions18();const list=filteredTracks18();box.innerHTML='';
+ const count=$('filterCount18');if(count)count.textContent=list.length+' tracce nei filtri'+(extras18.mapFollow?' · mappa segue i filtri, selezionata sempre visibile':'');
+ if(!list.length)box.innerHTML='<div class="card">Nessuna traccia con questi filtri.</div>';
+ list.forEach(t=>{const st=stats(t);const div=document.createElement('div');div.className='track'+(t.id===selectedId?' sel':'');div.dataset.id=t.id;
+  const badges=[t.kind==='rte'?'<span class="badge">RTE</span>':'',t.deleted?'<span class="badge" style="background:#c62828">Deleted</span>':'',t.favorite?'<span class="badge" style="background:#f9a825">★</span>':'',t.locked?'<span class="badge" style="background:#455a64">Lucchetto</span>':'',t.originalText?'<span class="badge" style="background:#2e7d32">Originale</span>':''].concat(t.collections.map(id=>'<span class="badge" style="background:#6a1b9a">'+esc(collectionName18(id))+'</span>')).join(' ');
+  div.innerHTML='<label><input type="checkbox" class="chk" '+(checkedTracks.has(t.id)?'checked':'')+(t.deleted?' disabled':'')+'> <b style="display:inline">'+esc(t.name)+'</b></label> '+badges+'<span class="meta">'+esc(t.vallata||'')+' · partenza '+esc(t.partenza||'')+' · '+esc(t.activity)+' · '+t.year+(t.source?' · '+esc(t.source):'')+'</span><small>'+(st.d/1000).toFixed(2)+' km · D+ '+Math.round(st.up)+' m · D- '+Math.round(st.down)+' m · '+st.n+' punti · '+t.segments.length+' pezzi · '+(t.waypoints||[]).length+' waypoint</small><div class="row"><button class="btn eye">'+(t.visible===false?'Mostra':'Nascondi')+'</button><button class="btn exp">GPX</button><button class="btn dup">Duplica</button><button class="btn fav">'+(t.favorite?'★':'☆')+'</button></div><div class="row" style="margin-top:6px"><button class="btn rename18">Rinomina</button><button class="btn data18">Dati</button><button class="btn lock">'+(t.locked?'Sblocca':'Blocca')+'</button><label class="btn" style="text-align:center">Colore <input type="color" class="col" value="'+esc(t.color||'#e86a17')+'" style="width:34px;height:24px;vertical-align:middle"></label>'+(t.deleted?'<button class="btn restore">Ripristina</button><button class="btn perm">Elimina vero</button>':'<button class="btn del">Deleted</button>')+'</div>';
+  div.onclick=()=>{if(t.deleted){toast('Traccia in Deleted: ripristinala per modificarla');return}selectedId=t.id;selAB=[];lassoSel=[];render();fit(t)};
+  div.querySelector('.chk').onclick=e=>{e.stopPropagation();e.target.checked?checkedTracks.add(t.id):checkedTracks.delete(t.id);renderLibrary()};
+  div.querySelector('.eye').onclick=e=>{e.stopPropagation();t.visible=t.visible===false;render()};
+  div.querySelector('.exp').onclick=e=>{e.stopPropagation();exportTrack(t)};
+  div.querySelector('.dup').onclick=e=>{e.stopPropagation();pushHistory('Duplica traccia');const c=clone17(t);c.id='t'+Date.now()+Math.random().toString(16).slice(2);c.name=t.name+' copia';c.deleted=false;c.originalText=null;c.originalFingerprint=null;c.createdAt=Date.now();tracks.push(c);selectedId=c.id;render();toast('Copia creata, originale intatta')};
+  div.querySelector('.fav').onclick=e=>{e.stopPropagation();t.favorite=!t.favorite;render()};
+  div.querySelector('.lock').onclick=e=>{e.stopPropagation();t.locked=!t.locked;render();toast(t.locked?'Traccia bloccata contro modifiche':'Traccia sbloccata')};
+  div.querySelector('.rename18').onclick=e=>{e.stopPropagation();if(t.locked){toast('Traccia bloccata');return}const n=prompt('Nuovo nome traccia',t.name);if(n&&n.trim()&&n.trim()!==t.name){pushHistory('Rinomina traccia');t.nameHistory=t.nameHistory||[];t.nameHistory.push(t.name);t.name=n.trim();render()}};
+  div.querySelector('.data18').onclick=e=>{e.stopPropagation();if(t.locked){toast('Traccia bloccata');return}const activity=prompt('Attività',t.activity);if(activity===null)return;const year=prompt('Anno',t.year);if(year===null)return;const valley=prompt('Vallata / zona',t.vallata||'');if(valley===null)return;const start=prompt('Partenza',t.partenza||'');if(start===null)return;pushHistory('Modifica dati libreria');t.activity=activity.trim()||t.activity;t.year=parseInt(year,10)||t.year;t.vallata=valley.trim();t.partenza=start.trim();render();toast('Dati libreria aggiornati')};
+  div.querySelector('.col').onclick=e=>e.stopPropagation();div.querySelector('.col').oninput=e=>{t.color=e.target.value;render()};
+  const del=div.querySelector('.del');if(del)del.onclick=e=>{e.stopPropagation();if(t.locked){toast('Traccia bloccata');return}pushHistory('Manda in Deleted');t.deleted=true;t.deletedAt=Date.now();checkedTracks.delete(t.id);if(selectedId===t.id)selectedId=(activeTracks17()[0]||{}).id||null;render();toast('In Deleted, ripristinabile dalla Libreria')};
+  const restore=div.querySelector('.restore');if(restore)restore.onclick=e=>{e.stopPropagation();pushHistory('Ripristina da Deleted');t.deleted=false;delete t.deletedAt;selectedId=t.id;render();fit(t);toast('Traccia ripristinata')};
+  const perm=div.querySelector('.perm');if(perm)perm.onclick=e=>{e.stopPropagation();if(confirm('Eliminare definitivamente '+t.name+'? Questa non si ripristina.')){pushHistory('Elimina definitivo');tracks=tracks.filter(x=>x.id!==t.id);render()}};
+  box.appendChild(div)});
+ const libBtn=$('libBtn');if(libBtn)libBtn.innerHTML='Libreria'+(checkedTracks.size?' <span class="badge">'+checkedTracks.size+'</span>':'');
+ renderCollections18();renderSavedFilters18();renderPrivacyZones18();
+ const mf=$('mapFollow18');if(mf){mf.textContent=extras18.mapFollow?'Mappa segue filtri: sì':'Mappa segue filtri: no';mf.classList.toggle('on',!!extras18.mapFollow)}};
+// Salvataggio extras anche in IndexedDB e backup
+const _save17=save;save=function(){saveExtras18();_save17()};
+scheduleSave17=function(){clearTimeout(saveTimer17);saveTimer17=setTimeout(async()=>{try{await idbSet17('state',{tracks:tracks,selectedId:selectedId,savedSegments:savedSegments17,mapSettings:mapSettings17,alpha18:extras18,updatedAt:Date.now()})}catch(e){}},250)};
+backupJson17=function(){const data={app:'LolloGpx',version:'4.0.0-alpha.19',exportedAt:new Date().toISOString(),tracks:tracks,savedSegments:savedSegments17,mapSettings:mapSettings17,alpha18:extras18};downloadBlob17(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),'LolloGpx-backup-alpha19.json');toast('Backup completo alpha.19 scaricato, Deleted e collezioni inclusi')};
+restoreJson17=async function(file){try{const data=JSON.parse(await file.text());if(!data||!Array.isArray(data.tracks))throw new Error('backup non riconosciuto');const replace=confirm('Backup con '+data.tracks.length+' tracce.\nOK: sostituisci la libreria attuale.\nAnnulla: unisci alla libreria attuale.');pushHistory('Restore backup');if(replace){tracks=data.tracks.map(t=>ensureTrack18(ensureTrack17(t)));savedSegments17=data.savedSegments||[];if(data.alpha18)extras18=Object.assign(extras18,data.alpha18)}else{const ids=new Set(tracks.map(t=>t.id));data.tracks.map(t=>ensureTrack18(ensureTrack17(t))).forEach(t=>{if(ids.has(t.id))t.id='t'+Date.now()+Math.random().toString(16).slice(2);tracks.push(t)});savedSegments17=savedSegments17.concat(data.savedSegments||[]);if(data.alpha18){const cids=new Set(extras18.collections.map(c=>c.id));(data.alpha18.collections||[]).forEach(c=>{if(!cids.has(c.id))extras18.collections.push(c)});const zids=new Set(extras18.privacyZones.map(z=>z.id));(data.alpha18.privacyZones||[]).forEach(z=>{if(!zids.has(z.id))extras18.privacyZones.push(z)})}}if(data.mapSettings)Object.assign(mapSettings17,data.mapSettings);selectedId=(activeTracks17()[0]||tracks[0]||{}).id||null;saveExtras18();applyMapSettings17();render();fit(sel());toast('Backup ripristinato')}catch(e){toast('Restore non riuscito: '+e.message)}};
+// Privacy applicata solo alla copia esportata
+function privacySettings18(){const p=extras18.privacy;if($('privacyMode18'))p.mode=$('privacyMode18').value;if($('privacyStart18'))p.start=Math.max(0,+ $('privacyStart18').value||0);if($('privacyEnd18'))p.end=Math.max(0,+ $('privacyEnd18').value||0);if($('privacyZoneRadius18'))p.zoneRadius=Math.max(10,+ $('privacyZoneRadius18').value||500);return p}
+function privacyActive18(){const p=privacySettings18();return p.mode!=='none'&&((p.mode!=='zones'&&(p.start>0||p.end>0))||(p.mode!=='radius'&&extras18.privacyZones.length))}
+function applyPrivacy18(t){const p=privacySettings18();if(p.mode==='none')return t;const pts=t.segments.flat();const first=pts[0],last=pts[pts.length-1];
+ const hidden=pt=>{if(p.mode!=='zones'){if(first&&p.start>0&&distM(first,pt)<p.start)return true;if(last&&p.end>0&&distM(last,pt)<p.end)return true}
+  if(p.mode!=='radius')return extras18.privacyZones.some(z=>map.distance([z.lat,z.lon],[pt[0],pt[1]])<z.radius);return false};
+ t.segments=t.segments.flatMap(seg=>{const parts=[];let cur=[];seg.forEach(pt=>{if(hidden(pt)){if(cur.length)parts.push(cur);cur=[]}else cur.push(pt)});if(cur.length)parts.push(cur);return parts.filter(s=>s.length)});
+ t.waypoints=(t.waypoints||[]).filter(w=>!hidden([w.lat,w.lon]));return t}
+const _gpxXml17=gpxXml;
+gpxXml=function(t,mode){mode=mode||($('exportMode')?$('exportMode').value:'clean');let out;
+ if(privacyActive18()){const copy=applyPrivacy18(clone17(t));out=_gpxXml17(copy,mode==='original'?'complete':mode)}
+ else out=_gpxXml17(t,mode);
+ return out.replace('LolloGpx alpha.19','LolloGpx alpha.19')};
+function exportScope18(){const scope=$('exportScope18')?$('exportScope18').value:'filtered';let list=scope==='checked'?tracks.filter(t=>checkedTracks.has(t.id)):scope==='all'?activeTracks17():filteredTracks18();return list.filter(t=>!t.deleted)}
+function safeFolder18(s){return String(s||'Senza nome').replace(/[\\/:*?"<>|]+/g,'-').trim()||'Senza nome'}
+async function exportFolders18(){const list=exportScope18();if(!list.length){toast('Nessuna traccia da esportare');return}const by=$('folderBy18')?$('folderBy18').value:'vallata';const zip=new JSZip();const used=new Set();let files=0;
+ list.forEach(t=>{ensureTrack18(t);guessMeta(t);let folders=['GPX'];if(by==='vallata')folders=[t.vallata||'Da catalogare'];if(by==='anno')folders=[String(t.year)];if(by==='attivita')folders=[t.activity];if(by==='collezione')folders=t.collections.length?t.collections.map(collectionName18):['Senza collezione'];
+  folders.forEach(folder=>{let path=safeFolder18(folder)+'/'+fileName(t),base=path.replace(/\.gpx$/i,''),k=2;while(used.has(path.toLowerCase())){path=base+'-'+k+'.gpx';k++}used.add(path.toLowerCase());zip.file(path,gpxXml(t));files++})});
+ downloadBlob17(await zip.generateAsync({type:'blob'}),'LolloGpx-cartelle-'+by+'.zip');toast(files+' GPX esportati in cartelle '+by+(privacyActive18()?'. Privacy applicata alla copia':''))}
+function multitrackGpx18(list){let mode=$('exportMode')?$('exportMode').value:'clean';if(mode==='original')mode='complete';const wpts=[];const bodies=[];
+ list.forEach(t0=>{const t=privacyActive18()?applyPrivacy18(clone17(t0)):t0;ensureTrack18(t);
+  if(mode==='complete')(t.waypoints||[]).forEach(w=>{let inner='';if(w.ele!==null&&w.ele!==undefined)inner+='<ele>'+w.ele+'</ele>';if(w.time)inner+='<time>'+esc(w.time)+'</time>';inner+='<name>'+esc(w.name||'Waypoint')+'</name>';if(w.desc)inner+='<desc>'+esc(w.desc)+'</desc>';if(w.sym)inner+='<sym>'+esc(w.sym)+'</sym>';if(w.type)inner+='<type>'+esc(w.type)+'</type>';wpts.push('<wpt lat="'+w.lat+'" lon="'+w.lon+'">'+inner+'</wpt>')});
+  if(t.kind==='rte')bodies.push('<rte><name>'+esc(t.name)+'</name>'+t.segments.flat().map(p=>pointXml17(p,mode,'rtept')).join('')+'</rte>');
+  else bodies.push('<trk><name>'+esc(t.name)+'</name>'+t.segments.map(seg=>'<trkseg>'+seg.map(p=>pointXml17(p,mode,'trkpt')).join('')+'</trkseg>').join('')+'</trk>')});
+ return'<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="LolloGpx alpha.19" xmlns="http://www.topografix.com/GPX/1/1"><metadata><name>LolloGpx multitrack</name></metadata>'+wpts.join('')+bodies.join('')+'</gpx>'}
+function exportMulti18(){const list=exportScope18();if(!list.length){toast('Nessuna traccia da esportare');return}downloadBlob17(new Blob([multitrackGpx18(list)],{type:'application/gpx+xml'}),'LolloGpx-multitrack.gpx');toast(list.length+' tracce in un GPX multitrack'+(privacyActive18()?'. Privacy applicata alla copia':''))}
+function csvText18(list){const q=v=>'"'+String(v===null||v===undefined?'':v).replace(/"/g,'""')+'"';const rows=[['Nome','Vallata','Partenza','Attività','Anno','Collezioni','Km','D+ m','D- m','Punti','Pezzi','Waypoint','Preferita','Deleted','Tipo']];
+ list.forEach(t=>{ensureTrack18(t);guessMeta(t);const st=stats(t);rows.push([t.name,t.vallata||'',t.partenza||'',t.activity,t.year,t.collections.map(collectionName18).join(', '),(st.d/1000).toFixed(2).replace('.',','),Math.round(st.up),Math.round(st.down),st.n,t.segments.length,(t.waypoints||[]).length,t.favorite?'sì':'no',t.deleted?'sì':'no',t.kind])});
+ return'\ufeff'+rows.map(r=>r.map(q).join(';')).join('\r\n')}
+function exportCsv18(){const list=exportScope18();if(!list.length){toast('Nessuna traccia da esportare');return}downloadBlob17(new Blob([csvText18(list)],{type:'text/csv;charset=utf-8'}),'LolloGpx-libreria.csv');toast(list.length+' righe CSV esportate')}
+// Collegamenti alpha.19
+['search','filterValley','filterCollection18','filterActivity18','filterYear18','filterMinKm18','filterMaxKm18','filterMinUp18','filterMaxUp18'].forEach(id=>{const el=$(id);if(el){el.oninput=()=>render();el.onchange=()=>render()}});
+if($('libraryView17'))$('libraryView17').onchange=e=>{libraryView17=e.target.value;render()};
+if($('librarySort17'))$('librarySort17').onchange=e=>{librarySort17=e.target.value;render()};
+if($('favOnly17'))$('favOnly17').onchange=e=>{favOnly17=e.target.checked;render()};
+if($('clearFilters18'))$('clearFilters18').onclick=()=>{$('search').value='';['filterValley','filterCollection18','filterActivity18','filterYear18','filterMinKm18','filterMaxKm18','filterMinUp18','filterMaxUp18'].forEach(id=>{if($(id))$(id).value=''});libraryView17='active';if($('libraryView17'))$('libraryView17').value='active';favOnly17=false;if($('favOnly17'))$('favOnly17').checked=false;render();toast('Filtri azzerati')};
+if($('mapFollow18'))$('mapFollow18').onclick=()=>{extras18.mapFollow=!extras18.mapFollow;saveExtras18();render();toast(extras18.mapFollow?'Mappa segue i filtri. La traccia selezionata resta visibile':'Mappa mostra tutte le tracce visibili')};
+if($('createCollection18'))$('createCollection18').onclick=()=>{const input=$('collectionName18');const name=input.value.trim();if(!name){toast('Scrivi il nome della collezione');return}if(extras18.collections.some(c=>c.name.toLowerCase()===name.toLowerCase())){toast('Collezione già esistente');return}const c={id:'c'+Date.now(),name};extras18.collections.push(c);input.value='';saveExtras18();render();if($('collectionTarget18'))$('collectionTarget18').value=c.id;toast('Collezione creata: '+name)};
+function collectionTargets18(){let list=tracks.filter(t=>checkedTracks.has(t.id)&&!t.deleted);if(!list.length&&sel()&&!sel().deleted)list=[sel()];return list}
+if($('addCollection18'))$('addCollection18').onclick=()=>{const id=$('collectionTarget18').value;if(!id){toast('Prima crea o scegli una collezione');return}const list=collectionTargets18();if(!list.length){toast('Spunta tracce o selezionane una');return}pushHistory('Assegna collezione');list.forEach(t=>{ensureTrack18(t);if(!t.collections.includes(id))t.collections.push(id)});render();toast(list.length+' tracce in '+collectionName18(id))};
+if($('removeCollection18'))$('removeCollection18').onclick=()=>{const id=$('collectionTarget18').value;if(!id){toast('Scegli una collezione');return}const list=collectionTargets18();pushHistory('Togli da collezione');list.forEach(t=>t.collections=(t.collections||[]).filter(x=>x!==id));render();toast(list.length+' tracce tolte da '+collectionName18(id))};
+if($('saveFilter18'))$('saveFilter18').onclick=()=>{const name=prompt('Nome raccolta da filtri','Raccolta '+(extras18.savedFilters.length+1));if(!name||!name.trim())return;const f={id:'f'+Date.now(),name:name.trim(),filters:currentFilters18()};extras18.savedFilters.push(f);saveExtras18();renderSavedFilters18();$('savedFilter18').value=f.id;toast('Raccolta salvata: si aggiorna da sola con i filtri')};
+if($('applyFilter18'))$('applyFilter18').onclick=()=>{const f=extras18.savedFilters.find(x=>x.id===$('savedFilter18').value);if(!f){toast('Scegli una raccolta');return}const v=f.filters;$('search').value=v.q||'';$('filterValley').value=v.valley||'';libraryView17=v.view||'active';$('libraryView17').value=libraryView17;librarySort17=v.sort||'recent';$('librarySort17').value=librarySort17;favOnly17=!!v.fav;$('favOnly17').checked=favOnly17;$('filterCollection18').value=v.collection||'';$('filterActivity18').value=v.activity||'';$('filterYear18').value=v.year||'';$('filterMinKm18').value=v.minKm||'';$('filterMaxKm18').value=v.maxKm||'';$('filterMinUp18').value=v.minUp||'';$('filterMaxUp18').value=v.maxUp||'';render();toast('Raccolta applicata: '+f.name)};
+if($('deleteFilter18'))$('deleteFilter18').onclick=()=>{const id=$('savedFilter18').value;if(!id)return;extras18.savedFilters=extras18.savedFilters.filter(f=>f.id!==id);saveExtras18();renderSavedFilters18();toast('Raccolta eliminata, tracce intatte')};
+if($('exportFolders18'))$('exportFolders18').onclick=exportFolders18;
+if($('exportMulti18'))$('exportMulti18').onclick=exportMulti18;
+if($('exportCsv18'))$('exportCsv18').onclick=exportCsv18;
+['privacyMode18','privacyStart18','privacyEnd18','privacyZoneRadius18'].forEach(id=>{const el=$(id);if(el)el.onchange=()=>{privacySettings18();saveExtras18();toast(privacyActive18()?'Privacy export attiva solo sulla copia esportata':'Privacy export spenta')}});
+if($('addPrivacyZone18'))$('addPrivacyZone18').onclick=()=>{const c=map.getCenter();const radius=Math.max(10,+$('privacyZoneRadius18').value||500);const name=prompt('Nome zona privacy','Zona privacy '+(extras18.privacyZones.length+1));if(!name)return;extras18.privacyZones.push({id:'z'+Date.now(),name:name.trim()||'Zona privacy',lat:c.lat,lon:c.lng,radius});if(extras18.privacy.mode==='none'){extras18.privacy.mode='zones';$('privacyMode18').value='zones'}saveExtras18();renderPrivacyZones18();toast('Zona privacy aggiunta al centro mappa')};
+if($('backupBtn17'))$('backupBtn17').onclick=backupJson17;
+if($('restoreInput17'))$('restoreInput17').onchange=e=>{if(e.target.files[0])restoreJson17(e.target.files[0]);e.target.value=''};
+if($('downloadPwaZipBtn'))$('downloadPwaZipBtn').onclick=async()=>{try{const zip=new JSZip();zip.file('.nojekyll','');const files=['index.html','manifest.webmanifest','sw.js','versione.js','versione.json','README.md','icon-192.png','icon-512.png','maskable-512.png'];for(const f of files){const r=await fetch(f);if(r.ok)zip.file(f,await r.blob())}downloadBlob17(await zip.generateAsync({type:'blob'}),'LolloGpx-PWA-alpha19.zip');toast('ZIP PWA alpha.19 scaricato, .nojekyll incluso')}catch(e){toast('Download ZIP non riuscito da qui')}};
+// Inizializza UI alpha.19
+if($('privacyMode18'))$('privacyMode18').value=extras18.privacy.mode;
+if($('privacyStart18'))$('privacyStart18').value=extras18.privacy.start;
+if($('privacyEnd18'))$('privacyEnd18').value=extras18.privacy.end;
+if($('privacyZoneRadius18'))$('privacyZoneRadius18').value=extras18.privacy.zoneRadius;
+tracks.forEach(ensureTrack18);populateFilterOptions18();renderLibrary();
+setTimeout(async()=>{try{const state=await idbGet17('state');if(state&&state.alpha18&&(state.alpha18.updatedAt||0)>(extras18.updatedAt||0)){extras18=Object.assign(extras18,state.alpha18);saveExtras18();render()}}catch(e){}},900);
+window.LolloGpx18={version:'4.0.0-alpha.19',filteredTracks18,applyPrivacy18,multitrackGpx18,csvText18,getExtras:()=>extras18,gesture:window.LolloGesture18};
+
+
+// --- alpha.19: sorgenti regionali verificate e sentieri importabili ---
+let extras19={customWms:null,lastTrailSearch:null};
+try{Object.assign(extras19,JSON.parse(localStorage.getItem('lollogpx-alpha19')||'{}'))}catch(e){}
+function saveExtras19(){try{localStorage.setItem('lollogpx-alpha19',JSON.stringify(extras19))}catch(e){}}
+const VDA_ORTO_WMS19='https://servizisct.regione.vda.it/ows/public/WMS_Ortofoto2024';
+bases.vdaorto=L.tileLayer.wms(VDA_ORTO_WMS19,{layers:'Ortofoto_2024',format:'image/jpeg',transparent:false,version:'1.3.0',maxZoom:19,bounds:[[45.2868,6.1567],[46.1538,8.5483]],attribution:'Regione Autonoma Valle d’Aosta, Ortofoto 2024, CC BY 4.0'});
+window.vdaOrtoOverlay19=L.tileLayer.wms(VDA_ORTO_WMS19,{layers:'Ortofoto_2024',format:'image/png',transparent:true,version:'1.3.0',maxZoom:19,bounds:[[45.2868,6.1567],[46.1538,8.5483]],attribution:'Regione Autonoma Valle d’Aosta, Ortofoto 2024, CC BY 4.0'});
+const regionalSources19=[
+ {id:'vda-orto',name:'Valle d’Aosta Ortofoto 2024',status:'Attiva in app',desc:'WMS ufficiale SCT, layer Ortofoto_2024, EPSG:3857, CC BY 4.0. Usabile come base o sopra.',actions:[['vda-base','Usa come base'],['vda-overlay','Usa sopra'],['vda-cap','Capabilities'],['vda-geo','Geoportale']]},
+ {id:'vda-sentieri',name:'Valle d’Aosta Sentieri geoSentieri',status:'Ufficiale esterno',desc:'Geonavigazione regionale: 5.072 km di sentieri, ricerca itinerari ed export GPX/KML da importare qui.',actions:[['vda-sentieri','Apri geoSentieri'],['lovevda','Pagina trekking']]},
+ {id:'rpe-ufficiale',name:'Piemonte RPE ufficiale',status:'Ufficiale esterno',desc:'Rete Patrimonio Escursionistico: percorsi validati e non validati per provincia, LR 12/2010. I validati sono rilevati GPS e normalizzati.',actions:[['rpe-page','Apri pagina RPE'],['piemonte-geo','Geoportale Piemonte']]},
+ {id:'rpe-osm',name:'RPE Piemonte importabile da OSM',status:'Importabile in app',desc:'Relazioni route=hiking con rwn:name Rete Patrimonio Escursionistico Piemonte (RPE), cercate via Overpass e importate in libreria.',actions:[['rpe-search','Cerca e importa']]},
+ {id:'piemonte-bdtre',name:'Piemonte BDTRE sfondo cartografico',status:'Catalogo verificato, endpoint da confermare',desc:'Catalogo: WMS/WMTS multiscala, versione colore EPSG:3857, CC BY 4.0, risorsa regp_background_bdtre_epsg3857. Endpoint completo da copiare dal Geoportale nel WMS personalizzato.',actions:[['piemonte-geo','Geoportale Piemonte'],['bdtre-focus','Incolla WMS qui']]},
+ {id:'piemonte-orto',name:'Piemonte Ortofoto AGEA',status:'Catalogo da collegare',desc:'Nel catalogo risulta Ortofoto AGEA 2020 RGB 20 cm. Non la attivo finché URL servizio e layer non sono verificati dal Geoportale.',actions:[['piemonte-geo','Geoportale Piemonte'],['bdtre-focus','Incolla WMS qui']]}
+];
+function renderRegional19(){const box=$('regionalSources19');if(!box)return;box.innerHTML=regionalSources19.map(x=>'<div class="card"><b>'+esc(x.name)+'</b> <span class="badge">'+esc(x.status)+'</span><br><small class="mut">'+esc(x.desc)+'</small><div class="row" style="margin-top:7px;flex-wrap:wrap">'+x.actions.map(a=>'<button class="btn regionalBtn19" data-action="'+a[0]+'">'+esc(a[1])+'</button>').join('')+'</div></div>').join('');
+ box.querySelectorAll('.regionalBtn19').forEach(b=>b.onclick=()=>regionalAction19(b.dataset.action))}
+function regionalAction19(action){
+ if(action==='vda-base'){setBase('vdaorto');map.setView([45.74,7.35],9);toast('Base Valle d’Aosta Ortofoto 2024 WMS attiva');return true}
+ if(action==='vda-overlay'){mapSettings17.overlayVisible=true;mapSettings17.overlaySource='trails-vdaorto';applyMapSettings17();render();toast('VdA Ortofoto sopra con sentieri');return true}
+ if(action==='vda-cap'){window.open(VDA_ORTO_WMS19+'?SERVICE=WMS&REQUEST=GetCapabilities','_blank');return true}
+ if(action==='vda-geo'){window.open('https://geoportale.regione.vda.it/download/ortofoto/','_blank');return true}
+ if(action==='vda-sentieri'){window.open('https://mappe.regione.vda.it/pub/geoSentieri/','_blank');return true}
+ if(action==='lovevda'){window.open('https://www.lovevda.it/it/sport/trekking','_blank');return true}
+ if(action==='rpe-page'){window.open('https://www.regione.piemonte.it/web/temi/ambiente-territorio/montagna/patrimonio-outdoor/visualizzare-dati-della-rete-patrimonio-escursionistico','_blank');return true}
+ if(action==='piemonte-geo'){window.open('https://www.geoportale.piemonte.it/','_blank');return true}
+ if(action==='piemonte-bdtre'||action==='bdtre-focus'){const el=$('customWmsCard19');if(el)el.scrollIntoView({behavior:'smooth',block:'center'});if($('customWmsName19')&&!$('customWmsName19').value)$('customWmsName19').value='Piemonte BDTRE sfondo';if($('customWmsLayer19')&&!$('customWmsLayer19').value)$('customWmsLayer19').value='regp_background_bdtre_epsg3857';setTimeout(()=>$('customWmsUrl19')&&$('customWmsUrl19').focus(),350);toast('Incolla URL WMS BDTRE dal Geoportale Piemonte');return true}
+ if(action==='rpe-search'){const el=$('rpeRef19');if(el){el.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>el.focus(),350)}toast('Centra la mappa, poi Cerca RPE vicino');return true}
+ if(action==='iccd'){window.open('https://afn.cultura.gov.it/webgis','_blank');return true}
+ return false}
+window.regionalAction19=regionalAction19;
+function bboxAround19(radiusKm){const c=map.getCenter(),dLat=radiusKm/111.32,dLon=radiusKm/(111.32*Math.max(.2,Math.cos(c.lat*Math.PI/180)));return[south19(c.lat-dLat),west19(c.lng-dLon),north19(c.lat+dLat),east19(c.lng+dLon)];function south19(x){return x.toFixed(6)}function west19(x){return x.toFixed(6)}function north19(x){return x.toFixed(6)}function east19(x){return x.toFixed(6)}}
+function escOverpass19(x){return String(x||'').replace(/\\/g,'\\\\').replace(/"/g,'\\"')}
+function buildTrailQuery19(mode,ref,radiusKm){const b=bboxAround19(radiusKm||10).join(',');let filter='relation["route"~"hiking|foot"]';
+ if(mode==='rpe'){filter='relation["route"="hiking"]["rwn:name"="Rete Patrimonio Escursionistico Piemonte (RPE)"]';if(ref)filter+='["ref"="'+escOverpass19(ref)+'"]'}
+ else if(ref)filter+='["ref"="'+escOverpass19(ref)+'"]';
+ return '[out:json][timeout:60];'+filter+'('+b+');out tags center 80;'}
+async function overpass19(query){const r=await fetch('https://overpass-api.de/api/interpreter',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},body:'data='+encodeURIComponent(query)});if(!r.ok)throw new Error('Overpass HTTP '+r.status);return r.json()}
+function trailTitle19(tags){const ref=tags.ref||'',name=tags.name||'',from=tags.from||'',to=tags.to||'';let main=name||(from&&to?from+' → '+to:from||to||'Sentiero OSM');return (ref?ref+' · ':'')+main}
+function renderTrailResults19(list,mode){const box=$('trailResults19');if(!box)return;if(!list.length){box.innerHTML='<div class="card">Nessun sentiero trovato in questo raggio. Allarga il raggio o sposta il centro mappa.</div>';return}
+ const c=map.getCenter();list.sort((a,b)=>{const da=a.center?map.distance([c.lat,c.lng],[a.center.lat,a.center.lon]):1e12,db=b.center?map.distance([c.lat,c.lng],[b.center.lat,b.center.lon]):1e12;return da-db});
+ box.innerHTML='<small class="mut">'+list.length+' relazioni trovate'+(mode==='rpe'?' RPE':'')+', più vicine al centro mappa prima.</small>'+list.slice(0,40).map(el=>{const t=el.tags||{},d=el.center?(map.distance([c.lat,c.lng],[el.center.lat,el.center.lon])/1000).toFixed(1)+' km dal centro':'';return '<div class="card"><b>'+esc(trailTitle19(t))+'</b><br><small class="mut">'+esc([t['rwn:name']||t.network||'',t.from&&t.to?t.from+' → '+t.to:'',t.distance?t.distance+' km':'',d,'OSM relation '+el.id].filter(Boolean).join(' · '))+'</small><div class="row" style="margin-top:7px"><button class="btn importTrail19" data-id="'+el.id+'">Importa in libreria</button><button class="btn osmTrail19" data-id="'+el.id+'">OSM</button><button class="btn waymarked19" data-id="'+el.id+'">Waymarked</button></div></div>'}).join('');
+ box.querySelectorAll('.importTrail19').forEach(b=>b.onclick=()=>importOsmRelation19(+b.dataset.id));
+ box.querySelectorAll('.osmTrail19').forEach(b=>b.onclick=()=>window.open('https://www.openstreetmap.org/relation/'+b.dataset.id,'_blank'));
+ box.querySelectorAll('.waymarked19').forEach(b=>b.onclick=()=>window.open('https://hiking.waymarkedtrails.org/#route?id='+b.dataset.id,'_blank'))}
+async function searchTrails19(mode){const ref=($('rpeRef19').value||'').trim(),radius=+$('rpeRadius19').value||10,box=$('trailResults19');box.innerHTML='<div class="card">Ricerca '+(mode==='rpe'?'RPE':'sentieri OSM')+' in corso…</div>';
+ try{const data=await overpass19(buildTrailQuery19(mode,ref,radius));const list=(data.elements||[]).filter(e=>e.type==='relation');extras19.lastTrailSearch={mode,ref,radius,at:Date.now(),count:list.length};saveExtras19();renderTrailResults19(list,mode);toast(list.length+' relazioni trovate')}catch(e){box.innerHTML='<div class="card">Ricerca non riuscita: '+esc(e.message)+'. Controlla connessione e riprova, Overpass può essere lento.</div>'}}
+function addImportedTrack19(name,segments,opts){opts=opts||{};segments=(segments||[]).map(seg=>seg.filter(p=>isFinite(p[0])&&isFinite(p[1]))).filter(seg=>seg.length>1);if(!segments.length)throw new Error('geometria vuota');
+ if(opts.sourceKey){const old=tracks.find(t=>t.sourceKey===opts.sourceKey&&!t.deleted);if(old){selectedId=old.id;render();fit(old);toast('Già in libreria: '+old.name);return old}}
+ pushHistory('Importa sentiero '+(opts.source||''));const t=ensureTrack18(ensureTrack17({id:'t'+Date.now()+Math.random().toString(16).slice(2),name:name,color:colors[tracks.length%colors.length],visible:true,kind:'trk',segments:segments,waypoints:opts.waypoints||[],source:opts.source||'',sourceKey:opts.sourceKey||'',vallata:opts.vallata||'',partenza:opts.partenza||'',activity:'Escursionismo',desc:opts.desc||'',metadata:opts.metadata||{},scheda:opts.scheda||{},importedAt:Date.now(),createdAt:Date.now()}));
+ guessMeta(t);tracks.push(t);selectedId=t.id;selAB=[];lassoSel=[];render();fit(t);return t}
+function parseOsmRelation19(data){const nodes={},ways={},rels=[];(data.elements||[]).forEach(e=>{if(e.type==='node')nodes[e.id]=[e.lat,e.lon,null];else if(e.type==='way')ways[e.id]=e;else if(e.type==='relation')rels.push(e)});
+ const rel=rels[0];if(!rel)throw new Error('relazione non trovata');let segments=[];
+ (rel.members||[]).filter(m=>m.type==='way'&&ways[m.ref]).forEach(m=>{const seg=(ways[m.ref].nodes||[]).map(id=>nodes[id]).filter(Boolean).map(p=>[p[0],p[1],null]);if(seg.length>1)segments.push(seg)});
+ if(typeof smartJoinSegments17==='function'){try{segments=smartJoinSegments17(segments)}catch(e){}}
+ return{relation:rel,tags:rel.tags||{},segments:segments}}
+function importOsmRelationData19(data,id){const parsed=parseOsmRelation19(data),t=parsed.tags,name=trailTitle19(t);
+ return addImportedTrack19(name,parsed.segments,{source:'OpenStreetMap relation '+id,sourceKey:'osm-relation-'+id,vallata:t['rwn:name']?'Piemonte':'',partenza:t.from||'',desc:[t.from&&t.to?t.from+' → '+t.to:'',t['rwn:name']||'',t.network||''].filter(Boolean).join(' · '),metadata:{desc:'Importato da OpenStreetMap relation '+id+'. Dati © OpenStreetMap contributors, ODbL.',link:'https://www.openstreetmap.org/relation/'+id},scheda:{sentieri:t.ref||''}})}
+async function importOsmRelation19(id){if(!id){toast('ID relazione OSM non valido');return}toast('Importo relazione OSM '+id+'…');
+ try{const data=await overpass19('[out:json][timeout:60];relation('+id+');out body;>;out skel qt;');const t=importOsmRelationData19(data,id);toast('Importato in libreria: '+t.name)}catch(e){toast('Import relazione non riuscito: '+e.message)}}
+function parseGeoJson19(text,fallback){const data=JSON.parse(text),out=[];const features=data.type==='FeatureCollection'?data.features:data.type==='Feature'?[data]:[{type:'Feature',properties:{name:fallback},geometry:data}];
+ features.forEach((f,i)=>{const g=f.geometry||{},p=f.properties||{};let segments=[];
+  if(g.type==='LineString')segments=[g.coordinates.map(c=>[c[1],c[0],c.length>2?c[2]:null])];
+  else if(g.type==='MultiLineString')segments=g.coordinates.map(line=>line.map(c=>[c[1],c[0],c.length>2?c[2]:null]));
+  else if(g.type==='GeometryCollection'){(g.geometries||[]).forEach(x=>{if(x.type==='LineString')segments.push(x.coordinates.map(c=>[c[1],c[0],c.length>2?c[2]:null]));if(x.type==='MultiLineString')x.coordinates.forEach(line=>segments.push(line.map(c=>[c[1],c[0],c.length>2?c[2]:null])))})}
+  segments=segments.filter(seg=>seg.length>1);if(segments.length)out.push({name:p.name||p.ref||fallback.replace(/\.(geojson|json)$/i,'')+(features.length>1?' '+(i+1):''),segments:segments,properties:p})});
+ if(!out.length)throw new Error('GeoJSON senza linee');return out}
+function parseKml19(text,fallback){const doc=new DOMParser().parseFromString(text,'application/xml');if(doc.querySelector('parsererror'))throw new Error('KML non valido');const out=[];
+ [...doc.getElementsByTagName('Placemark')].forEach((pm,i)=>{const nameEl=pm.getElementsByTagName('name')[0],name=nameEl?nameEl.textContent.trim():fallback.replace(/\.kml$/i,'');let segments=[];
+  [...pm.getElementsByTagName('LineString')].forEach(ls=>{const c=ls.getElementsByTagName('coordinates')[0];if(!c)return;const seg=c.textContent.trim().split(/\s+/).map(x=>{const a=x.split(',');return[+a[1],+a[0],a.length>2?+a[2]:null]}).filter(p=>isFinite(p[0])&&isFinite(p[1]));if(seg.length>1)segments.push(seg)});
+  if(segments.length)out.push({name:name+(out.length?' '+(i+1):''),segments:segments})});
+ if(!out.length){let segments=[];[...doc.getElementsByTagName('coordinates')].forEach(c=>{const seg=c.textContent.trim().split(/\s+/).map(x=>{const a=x.split(',');return[+a[1],+a[0],a.length>2?+a[2]:null]}).filter(p=>isFinite(p[0])&&isFinite(p[1]));if(seg.length>1)segments.push(seg)});if(segments.length)out.push({name:fallback.replace(/\.kml$/i,''),segments:segments})}
+ if(!out.length)throw new Error('KML senza linee');return out}
+const _importFiles19=importFiles;
+importFiles=async function(files){const normal=[],extra=[];[...files].forEach(f=>{if(/\.(geojson|json|kml)$/i.test(f.name)&&!/backup/i.test(f.name))extra.push(f);else normal.push(f)});
+ if(normal.length)await _importFiles19(normal);let ok=0;
+ for(const f of extra){try{const text=await f.text();const list=/\.kml$/i.test(f.name)?parseKml19(text,f.name):parseGeoJson19(text,f.name);list.forEach(x=>{addImportedTrack19(x.name,x.segments,{source:f.name});ok++})}catch(e){toast('Non riesco a leggere '+f.name+': '+e.message)}}
+ if(ok)toast(ok+' sentieri GeoJSON/KML importati in libreria')};
+function createCustomWms19(url,layer,name){url=(url||'').trim();layer=(layer||'').trim();name=(name||'WMS personalizzato').trim();if(!/^https?:\/\//i.test(url))throw new Error('URL WMS non valido');if(!layer)throw new Error('layer mancante');
+ bases.customwms=L.tileLayer.wms(url,{layers:layer,format:'image/png',transparent:false,version:'1.3.0',maxZoom:19,attribution:name});
+ window.customWmsOverlay19=L.tileLayer.wms(url,{layers:layer,format:'image/png',transparent:true,version:'1.3.0',maxZoom:19,attribution:name});
+ extras19.customWms={url:url,layer:layer,name:name,savedAt:Date.now()};saveExtras19();renderCustomWms19();return extras19.customWms}
+function renderCustomWms19(){const c=extras19.customWms;if($('customWmsName19')&&c)$('customWmsName19').value=c.name||'';if($('customWmsUrl19')&&c)$('customWmsUrl19').value=c.url||'';if($('customWmsLayer19')&&c)$('customWmsLayer19').value=c.layer||'';
+ if($('customWmsStatus19'))$('customWmsStatus19').innerHTML=c?'<small class="mut">Salvato: <b>'+esc(c.name)+'</b> · layer '+esc(c.layer)+'</small>':'<small class="mut">Nessun WMS personalizzato salvato.</small>'}
+function customWmsFromFields19(){return createCustomWms19($('customWmsUrl19').value,$('customWmsLayer19').value,$('customWmsName19').value)}
+if($('searchRpe19'))$('searchRpe19').onclick=()=>searchTrails19('rpe');
+if($('searchTrails19'))$('searchTrails19').onclick=()=>searchTrails19('osm');
+if($('importRelation19'))$('importRelation19').onclick=()=>{const v=$('osmRelation19').value||'',m=v.match(/relation\/(\d+)/)||v.match(/^\s*(\d+)\s*$/);importOsmRelation19(m?+m[1]:0)};
+if($('importTrailFile19'))$('importTrailFile19').onclick=()=>$('fileInput').click();
+if($('openVdaSentieri19'))$('openVdaSentieri19').onclick=()=>regionalAction19('vda-sentieri');
+if($('fillVdaWms19'))$('fillVdaWms19').onclick=()=>{$('customWmsName19').value='Valle d’Aosta Ortofoto 2024';$('customWmsUrl19').value=VDA_ORTO_WMS19;$('customWmsLayer19').value='Ortofoto_2024';toast('Esempio VdA compilato')};
+if($('testWms19'))$('testWms19').onclick=async()=>{const url=($('customWmsUrl19').value||'').trim();if(!url){toast('Incolla prima URL WMS');return}const sep=url.includes('?')?'&':'?';const cap=url+sep+'SERVICE=WMS&REQUEST=GetCapabilities';$('customWmsStatus19').innerHTML='<small class="mut">Provo capabilities…</small>';
+ try{const r=await fetch(cap);const txt=await r.text();const ok=r.ok&&/WMS_Capabilities|Capability|Layer/i.test(txt);$('customWmsStatus19').innerHTML='<small class="mut">'+(ok?'Capabilities lette: servizio WMS risponde. Controlla che il layer esista.':'Risposta ricevuta ma capabilities non riconosciute. Aprile in una scheda per controllare.')+' <a href="'+esc(cap)+'" target="_blank" rel="noopener">Apri capabilities</a></small>'}catch(e){$('customWmsStatus19').innerHTML='<small class="mut">Lettura diretta bloccata o rete assente: le tile WMS possono funzionare lo stesso. <a href="'+esc(cap)+'" target="_blank" rel="noopener">Apri capabilities</a></small>'}};
+if($('customWmsBase19'))$('customWmsBase19').onclick=()=>{try{customWmsFromFields19();setBase('customwms');toast('WMS personalizzato salvato e usato come base')}catch(e){toast(e.message)}};
+if($('customWmsOverlayBtn19'))$('customWmsOverlayBtn19').onclick=()=>{try{customWmsFromFields19();mapSettings17.overlayVisible=true;mapSettings17.overlaySource='trails-customwms';applyMapSettings17();render();toast('WMS personalizzato salvato e usato sopra')}catch(e){toast(e.message)}};
+renderRegional19();
+if(extras19.customWms){try{createCustomWms19(extras19.customWms.url,extras19.customWms.layer,extras19.customWms.name)}catch(e){}}
+renderCustomWms19();
+applyMapSettings17();render();
+window.LolloGpx19={version:'4.0.0-alpha.19',regionalSources19:regionalSources19,buildTrailQuery19:buildTrailQuery19,parseOsmRelation19:parseOsmRelation19,importOsmRelationData19:importOsmRelationData19,parseGeoJson19:parseGeoJson19,parseKml19:parseKml19,createCustomWms19:createCustomWms19,getExtras:()=>extras19};
 
 </script>
 </body>

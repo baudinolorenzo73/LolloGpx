@@ -1,12 +1,25 @@
 # LolloGpx
 
-Versione: **4.0.0-alpha.17**
+Versione: **4.0.0-alpha.19**
 
 by Lollo ®2026
 
-PWA pubblicabile costruita dalla alpha.16 e dalle specifiche MD delle prove alpha.
+PWA pubblicabile costruita dalla alpha.18 e dalle specifiche MD delle prove alpha.
 
-## Novità alpha.17
+## Novità alpha.19
+
+- Sorgenti regionali verificate con stato reale: attiva, ufficiale esterna, importabile, catalogo da collegare.
+- Valle d’Aosta Ortofoto 2024 WMS attiva come base o livello Sopra, layer Ortofoto_2024.
+- Sentieri Valle d’Aosta: collegamento geoSentieri ufficiale ed import GPX/GeoJSON/KML.
+- RPE Piemonte: pagina ufficiale validati/non validati, ricerca e import relazioni RPE da OpenStreetMap via Overpass, import per ID/link relazione.
+- Piemonte BDTRE e Ortofoto AGEA catalogati onestamente; WMS personalizzato salvato per usare endpoint e layer copiati dal Geoportale.
+- Import file sentieri GeoJSON e KML oltre a GPX/ZIP.
+
+## Novità alpha.18
+
+- Due dita con gomma, matita, lazo e assistita: secondo dito annulla il tratto in corso e passa a spostamento/pinch zoom mappa; sollevando un dito lo strumento non riparte.
+- Collezioni manuali, raccolte dinamiche da filtri salvati, filtri completi attività/anno/km/D+ e mappa che segue i filtri.
+- Export ZIP in cartelle per vallata/collezione/anno/attività, GPX multitrack, CSV libreria e privacy export con raggio partenza/arrivo e zone privacy.
 
 - Dati sicuri: libreria in IndexedDB, migrazione dal salvataggio locale, backup e restore JSON completo con Deleted.
 - Import GPX conservativo: file originale, TRK e RTE separati, waypoint, tempi, estensioni e metadata.
@@ -34,3 +47,7 @@ Pubblicare questo ZIP con Pubblica sul repository `baudinolorenzo73/LolloGpx`, c
 - Disegnare lazo libero su un groviglio e semplificare solo il lazo.
 - Mandare una traccia in Deleted e ripristinarla.
 - Fare backup JSON, chiudere e riaprire PWA installata.
+- Con gomma, matita e lazo: iniziare con un dito, aggiungere il secondo e verificare annullamento tratto + pinch zoom.
+- Creare una collezione, salvare una raccolta da filtri ed esportare ZIP in cartelle.
+
+- In Mappe: usare VdA Ortofoto 2024 come base/sopra, cercare RPE vicino al centro mappa e importare una relazione, aprire geoSentieri VdA.
