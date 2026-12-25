@@ -61,7 +61,7 @@ small.mut{opacity:.82}.badge{background:#e86a17;border-radius:999px;padding:1px 
 .track .meta{display:block;opacity:.85;margin-top:2px}.track input[type=checkbox]{transform:scale(1.15)}
 @media(max-width:640px){#panel{left:10px;right:10px;top:auto;bottom:64px;width:auto;height:64vh}#layers{display:none}#layers.show{display:flex;top:66px}#top .name{max-width:34vw}#bottom .btn{padding:6px 7px;font-size:12px}}
 
-/* alpha.19: interfaccia come screenshot prova alpha.12 */
+/* alpha.19b: interfaccia come screenshot prova alpha.12 */
 #top,#bottom{display:none!important}
 #layers{display:none!important}#layers.show{display:flex!important;right:184px;top:92px;z-index:1160}
 #tools{left:8px;top:92px;width:66px;background:rgba(18,22,20,.95);border:1px solid rgba(255,255,255,.14);border-radius:19px;padding:6px;gap:4px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
@@ -95,10 +95,10 @@ small.mut{opacity:.82}.badge{background:#e86a17;border-radius:999px;padding:1px 
 #panel{top:66px;bottom:76px}
 @media(max-width:640px){#rightStack{width:154px;top:86px}.stackCard{padding:9px 10px}.stackCard b{font-size:18px}.stackCard.download b{font-size:19px}#tools{top:86px}#hudTitle{max-width:54vw;font-size:12px}#hudCoords{left:80px;bottom:74px;font-size:11px;padding:8px}#hudStatus{bottom:74px;font-size:13px;padding:10px 14px;transform:translateX(-8%)}#hudStats{left:80px;font-size:15px;padding:12px 14px}#hudActions button{font-size:15px;padding:13px 14px}#mapControls{top:57vh}}
 
-/* alpha.19: icone SVG, menu principale senza PWA e Scarica ZIP */
+/* alpha.19b: icone SVG, menu principale senza PWA e Scarica ZIP */
 .ico{display:flex;align-items:center;justify-content:center;line-height:0}.ico svg{width:25px;height:25px}#undoBtn .ico svg,#redoBtn .ico svg{width:24px;height:24px}.stackIco{display:flex;align-items:center;justify-content:center;width:30px;height:30px;flex:0 0 30px}.stackIco svg{width:27px;height:27px}#hudActions button{display:inline-flex;align-items:center;gap:8px}.hudIco{display:flex;line-height:0}.hudIco svg{width:22px;height:22px}#mapControls button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0}#mapControls svg{width:25px;height:25px}#compassBtn small{font-size:10px;line-height:1;font-weight:800}#modeBar button{display:inline-flex;align-items:center;gap:6px}#modeBar svg{width:17px;height:17px}.btnIco{display:inline-flex;vertical-align:-4px;margin-right:6px;line-height:0}.btnIco svg{width:18px;height:18px}
 
-/* alpha.19: livelli, Pro, lazo, dati */
+/* alpha.19b: livelli, Pro, lazo, dati */
 .levelCard{background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:10px;margin:8px 0}
 .levelHead{display:flex;align-items:center;gap:8px}.levelHead b{flex:1}.eyeBtn{width:42px;height:38px;border-radius:10px;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.25)}
 .eyeBtn.on{background:#2e7d32}.levelCard label{display:block;margin-top:8px;font-size:13px}.levelCard input[type=range]{width:100%}
@@ -110,7 +110,7 @@ small.mut{opacity:.82}.badge{background:#e86a17;border-radius:999px;padding:1px 
 #panel{background:rgba(16,35,28,.92)}#panel .tabs{flex:0 0 auto}#panel .tabpage{min-height:0;flex:1}.track .row .btn{min-width:0}.diagIssue{line-height:1.35}
 @media(max-width:640px){#gapBar17{bottom:126px;left:8px;right:8px;transform:none}}
 
-/* alpha.19 */
+/* alpha.19b */
 #gestureBadge18{position:fixed;left:50%;top:112px;transform:translateX(-50%);z-index:1300;display:none;background:rgba(16,35,28,.92);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:8px 13px;font-weight:800;box-shadow:0 8px 24px rgba(0,0,0,.35);pointer-events:none}
 details.card summary{cursor:pointer;font-weight:800}details.card{margin-top:8px}.filterGrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}.filterGrid .field{margin:0}.track .row{flex-wrap:wrap}.track .row .btn{flex:1 1 68px}.btn.on{background:#2e7d32!important}
 </style>
@@ -118,7 +118,7 @@ details.card summary{cursor:pointer;font-weight:800}details.card{margin-top:8px}
 <body>
 <div id="map"></div>
 <div id="top" class="glass">
-  <div class="title">LolloGpx <small>alpha.19</small></div>
+  <div class="title">LolloGpx <small>alpha.19b</small></div>
   <div class="name" id="trackName">Nessuna traccia</div>
   <div class="stats" id="stats"></div>
   <button class="btn" id="libBtn">Libreria</button>
@@ -148,7 +148,7 @@ details.card summary{cursor:pointer;font-weight:800}details.card{margin-top:8px}
 </div>
 
 
-<div id="hudTitle">LolloGpx alpha.19</div>
+<div id="hudTitle">LolloGpx alpha.19b</div>
 <div id="rightStack">
  <button class="stackCard" id="stackMap"><span class="stackIco"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><span><b>Mappa</b><small id="stackMapSub">Topografica</small></span></button>
  <button class="stackCard pro" id="stackPro"><span class="stackIco"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4l1.7 4.8L17.5 10.5l-4.8 1.7L11 17l-1.7-4.8L4.5 10.5l4.8-1.7z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg></span><span><b>Pro</b><small>Cosa manca</small></span></button>
@@ -317,7 +317,7 @@ details.card summary{cursor:pointer;font-weight:800}details.card{margin-top:8px}
   <h2>PWA e pubblicazione</h2>
   <div id="pwaStatus" class="card"></div>
   <div class="row"><button class="btn" id="installBtn2">Installa app</button><button class="btn" id="clearCacheBtn">Pulisci cache app</button></div><div class="row" style="margin-top:6px"><button class="btn" id="downloadPwaZipBtn"><span class="btnIco"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4"/><path d="M5 20h14"/></svg></span>Scarica ZIP PWA</button></div>
-  <div class="card"><b>Versione</b><br>4.0.0-alpha.19 · by Lollo ®2026<br><small class="mut">Pubblicabile con Pubblica su baudinolorenzo73/LolloGpx. Dopo la prima apertura online, app e libreria restano usabili offline.</small></div>
+  <div class="card"><b>Versione</b><br>4.0.0-alpha.19b · by Lollo ®2026<br><small class="mut">Pubblicabile con Pubblica su baudinolorenzo73/LolloGpx. Dopo la prima apertura online, app e libreria restano usabili offline.</small></div>
  </section>
 </aside>
 
@@ -470,7 +470,7 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;
 $('installBtn').onclick=async()=>{if(!deferredInstall)return;deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;$('installBtn').style.display='none'};
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js');
 
-// --- alpha.19: pannelli della prova ---
+// --- alpha.19b: pannelli della prova ---
 const checkedTracks=new Set();let future=[],lassoSel=[],lassoRect=null,lassoStart=null;
 function openPanel(tab){$('panel').classList.add('open');if(tab)showTab(tab);drawProfile();updatePwaStatus()}
 function showTab(tab){document.querySelectorAll('.tabs [data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));document.querySelectorAll('.tabpage').forEach(p=>p.classList.toggle('on',p.id==='tab-'+tab));if(tab==='modifica')drawProfile();if(tab==='pwa')updatePwaStatus()}
@@ -523,7 +523,7 @@ function renderLibrary(){const q=$('search').value.toLowerCase(),fv=$('filterVal
  $('libBtn').innerHTML='Libreria'+(checkedTracks.size?' <span class="badge">'+checkedTracks.size+'</span>':'');}
 $('search').oninput=renderLibrary;$('filterValley').onchange=renderLibrary;
 function gpxXml(t){const segXml=t.segments.map(seg=>'<trkseg>'+seg.map(p=>'<trkpt lat="'+p[0]+'" lon="'+p[1]+'">'+(p[2]?'<ele>'+p[2]+'</ele>':'')+'</trkpt>').join('')+'</trkseg>').join('');
- return '<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="LolloGpx alpha.19" xmlns="http://www.topografix.com/GPX/1/1"><metadata><name>'+esc(t.name)+'</name></metadata><trk><name>'+esc(t.name)+'</name>'+segXml+'</trk></gpx>'}
+ return '<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="LolloGpx alpha.19b" xmlns="http://www.topografix.com/GPX/1/1"><metadata><name>'+esc(t.name)+'</name></metadata><trk><name>'+esc(t.name)+'</name>'+segXml+'</trk></gpx>'}
 function fileName(t){return t.name.replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'-')+'.gpx'}
 async function exportZip(list,label){if(!list.length){toast('Nessuna traccia da esportare');return}const zip=new JSZip();list.forEach(t=>zip.file(fileName(t),gpxXml(t)));
  const blob=await zip.generateAsync({type:'blob'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='LolloGpx-'+label+'.zip';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast(list.length+' GPX esportati in ZIP, senza data e ora')}
@@ -582,7 +582,7 @@ addEventListener('online',updatePwaStatus);addEventListener('offline',updatePwaS
 
 load();tracks.forEach(guessMeta);render();fit(sel());refreshToolUi();
 
-// --- alpha.19: pelle come prova alpha.12 ---
+// --- alpha.19b: pelle come prova alpha.12 ---
 (function(){
  const labels={hand:['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 12V6.5a1.5 1.5 0 0 1 3 0V11m0-6.5v-1a1.5 1.5 0 0 1 3 0V11m0-6a1.5 1.5 0 0 1 3 0v7m0-4a1.5 1.5 0 0 1 3 0v6c0 4-2.5 7-6.5 7S7 18.5 5.6 15L4 11.5c-.4-1 .8-2 1.7-1.3L8 12"/></svg>','Mano'],ab:['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5 19 11l-6.2 1.8L10 19z" fill="currentColor" stroke="none"/><path d="M12.8 12.8 17.2 17.2"/></svg>','Selez.'],eraser:['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 21-4.2-4.2a2 2 0 0 1 0-2.8L12.4 4.4a2 2 0 0 1 2.8 0l4.4 4.4a2 2 0 0 1 0 2.8L13 18.2"/><path d="M7 21h14"/><path d="m8.5 12.5 6 6"/></svg>','Gomma'],pencil:['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.2-4.2L16.6 4.4a2.1 2.1 0 0 1 3 3L8.2 18.8z"/><path d="m14.8 6.2 3 3"/></svg>','Matita'],lasso:['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke-dasharray="3.2 3" d="M12 3.5c4.8 0 8.5 3.2 8.5 7.3S16.8 18 12 18 3.5 14.9 3.5 10.8 7.2 3.5 12 3.5z"/><path d="M7.5 16.8c-.8 1.8-2 3-3.7 3.7"/><circle cx="12" cy="10.8" r="1.1" fill="currentColor" stroke="none"/></svg>','Lazo']};
  const order={hand:1,ab:2,eraser:3,pencil:4,lasso:5};
@@ -605,7 +605,7 @@ load();tracks.forEach(guessMeta);render();fit(sel());refreshToolUi();
   const blob=await zip.generateAsync({type:'blob'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='LolloGpx-PWA-alpha.zip';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('ZIP PWA scaricato')}
   catch(e){toast('Download ZIP non riuscito da qui')}};
  function updateHud(){const t=sel(),st=stats(t),c=map.getCenter();
-  $('hudTitle').textContent='LolloGpx alpha.19'+(t?' · '+t.name:'');
+  $('hudTitle').textContent='LolloGpx alpha.19b'+(t?' · '+t.name:'');
   $('hudStats').textContent=t?((st.d/1000).toFixed(2).replace('.',',')+' km · D+ '+Math.round(st.up)+' m'):'Nessuna traccia';
   $('hudCoords').textContent='◎ '+c.lat.toFixed(5)+', '+c.lng.toFixed(5)+' · z'+map.getZoom();
   $('hudCount').textContent=tracks.length;
@@ -617,7 +617,7 @@ load();tracks.forEach(guessMeta);render();fit(sel());refreshToolUi();
 
 </script>
 <script>
-// --- alpha.19: due dita con gomma, matita, lazo, assistita ---
+// --- alpha.19b: due dita con gomma, matita, lazo, assistita ---
 // Un dito usa lo strumento. Il secondo dito annulla il tratto in corso e passa alla mappa.
 // Sollevando un dito lo strumento non riparte: bisogna sollevare anche l'altro.
 const gesture18={pointers:new Map(),active:false,anchor:null,anchorMid:null,anchorDist:0,anchorZoom:0,snapshot:null,historyLen:0,historyMetaLen:0,lassoSelSnapshot:null,suppressClickUntil:0,penActive:false,mouseActive:false};
@@ -713,7 +713,7 @@ addEventListener('click',ev=>{
 addEventListener('gesturestart',ev=>{if(gestureTool18())ev.preventDefault()},{passive:false});
 window.LolloGesture18={state:gesture18,isActive:()=>gesture18.active};
 
-// --- alpha.19: dati sicuri, libreria, export, livelli mappa ---
+// --- alpha.19b: dati sicuri, libreria, export, livelli mappa ---
 let savedSegments17=[];try{savedSegments17=JSON.parse(localStorage.getItem('lollogpx-segmenti')||'[]')}catch(e){savedSegments17=[]}
 let mapSettings17={base:'topo',baseVisible:true,baseOpacity:100,reliefVisible:false,reliefOpacity:35,reliefIntensity:70,reliefBlend:'multiply',overlayVisible:true,overlaySource:'trails',overlayOpacity:75,trackVisible:true,trackOpacity:92,swap:false};
 try{Object.assign(mapSettings17,JSON.parse(localStorage.getItem('lollogpx-map-settings')||'{}'))}catch(e){}
@@ -782,13 +782,13 @@ gpxXml=function(t,mode){mode=mode||($('exportMode')?$('exportMode').value:'clean
  const meta=t.metadata||{};let metadata='<metadata><name>'+esc(t.name)+'</name>';if(mode==='complete'){if(meta.desc)metadata+='<desc>'+esc(meta.desc)+'</desc>';if(meta.author)metadata+='<author><name>'+esc(meta.author)+'</name></author>';if(meta.time)metadata+='<time>'+esc(meta.time)+'</time>';if(meta.keywords)metadata+='<keywords>'+esc(meta.keywords)+'</keywords>';if(meta.link)metadata+='<link href="'+esc(meta.link)+'"></link>'}metadata+='</metadata>';
  let wpts='';if(mode==='complete')wpts=(t.waypoints||[]).map(w=>{let inner='';if(w.ele!==null&&w.ele!==undefined)inner+='<ele>'+w.ele+'</ele>';if(w.time)inner+='<time>'+esc(w.time)+'</time>';inner+='<name>'+esc(w.name||'Waypoint')+'</name>';if(w.desc)inner+='<desc>'+esc(w.desc)+'</desc>';if(w.sym)inner+='<sym>'+esc(w.sym)+'</sym>';if(w.type)inner+='<type>'+esc(w.type)+'</type>';return '<wpt lat="'+w.lat+'" lon="'+w.lon+'">'+inner+'</wpt>'}).join('');
  let body='';if(t.kind==='rte'){body='<rte><name>'+esc(t.name)+'</name>'+(mode==='complete'&&t.desc?'<desc>'+esc(t.desc)+'</desc>':'')+(mode==='complete'&&t.type?'<type>'+esc(t.type)+'</type>':'')+t.segments.flat().map(p=>pointXml17(p,mode,'rtept')).join('')+'</rte>'}else{body='<trk><name>'+esc(t.name)+'</name>'+(mode==='complete'&&t.desc?'<desc>'+esc(t.desc)+'</desc>':'')+(mode==='complete'&&t.type?'<type>'+esc(t.type)+'</type>':'')+t.segments.map(seg=>'<trkseg>'+seg.map(p=>pointXml17(p,mode,'trkpt')).join('')+'</trkseg>').join('')+'</trk>'}
- return '<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="LolloGpx alpha.19" xmlns="http://www.topografix.com/GPX/1/1">'+metadata+wpts+body+'</gpx>'};
+ return '<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="LolloGpx alpha.19b" xmlns="http://www.topografix.com/GPX/1/1">'+metadata+wpts+body+'</gpx>'};
 function downloadBlob17(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
 exportTrack=function(t){if(!t)return;const mode=$('exportMode')?$('exportMode').value:'clean';const originalUsed=mode==='original'&&t.originalText&&!isModified17(t);downloadBlob17(new Blob([gpxXml(t,mode)],{type:'application/gpx+xml'}),fileName(t));toast(originalUsed?'GPX originale esportato':mode==='complete'||mode==='original'?'GPX completo ricostruito esportato':'GPX pulito esportato: niente data, ora, autore e waypoint')};
 async function exportZip17(list,label){list=list.filter(t=>!t.deleted);if(!list.length){toast('Nessuna traccia da esportare');return}const zip=new JSZip();const used=new Set();list.forEach(t=>{let name=fileName(t),base=name.replace(/\.gpx$/i,''),k=2;while(used.has(name.toLowerCase())){name=base+'-'+k+'.gpx';k++}used.add(name.toLowerCase());zip.file(name,gpxXml(t))});const blob=await zip.generateAsync({type:'blob'});downloadBlob17(blob,'LolloGpx-'+label+'.zip');toast(list.length+' GPX esportati in ZIP')}
 $('exportSelZipBtn').onclick=()=>exportZip17(tracks.filter(t=>checkedTracks.has(t.id)),'scelti');
 $('exportAllZipBtn').onclick=()=>exportZip17(activeTracks17(),'tutti');
-function backupJson17(){const data={app:'LolloGpx',version:'4.0.0-alpha.19',exportedAt:new Date().toISOString(),tracks:tracks,savedSegments:savedSegments17,mapSettings:mapSettings17};downloadBlob17(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),'LolloGpx-backup-alpha19.json');toast('Backup completo scaricato, Deleted incluso')}
+function backupJson17(){const data={app:'LolloGpx',version:'4.0.0-alpha.19b',exportedAt:new Date().toISOString(),tracks:tracks,savedSegments:savedSegments17,mapSettings:mapSettings17};downloadBlob17(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),'LolloGpx-backup-alpha19b.json');toast('Backup completo scaricato, Deleted incluso')}
 async function restoreJson17(file){try{const data=JSON.parse(await file.text());if(!data||!Array.isArray(data.tracks))throw new Error('backup non riconosciuto');const replace=confirm('Backup con '+data.tracks.length+' tracce.\nOK: sostituisci la libreria attuale.\nAnnulla: unisci alla libreria attuale.');pushHistory('Restore backup');if(replace){tracks=data.tracks.map(ensureTrack17);savedSegments17=data.savedSegments||[]}else{const ids=new Set(tracks.map(t=>t.id));data.tracks.map(ensureTrack17).forEach(t=>{if(ids.has(t.id))t.id='t'+Date.now()+Math.random().toString(16).slice(2);tracks.push(t)});savedSegments17=savedSegments17.concat(data.savedSegments||[])}if(data.mapSettings)Object.assign(mapSettings17,data.mapSettings);selectedId=(activeTracks17()[0]||tracks[0]||{}).id||null;applyMapSettings17();render();fit(sel());toast('Backup ripristinato')}catch(e){toast('Restore non riuscito: '+e.message)}}
 // Livelli mappa a quattro piani
 function ensurePanes17(){[['basePane',200],['reliefPane',210],['overlayPane',220],['trackPane',450],['lassoPane',460]].forEach(([name,z])=>{if(!map.getPane(name))map.createPane(name);map.getPane(name).style.zIndex=z});map.getPane('reliefPane').style.mixBlendMode=mapSettings17.reliefBlend;map.getPane('reliefPane').style.filter='contrast('+(0.65+mapSettings17.reliefIntensity/100)+')'}
@@ -811,7 +811,7 @@ function applyMapSettings17(){ensurePanes17();const s=mapSettings17;
 setBase=function(name){mapSettings17.base=name;mapSettings17.baseVisible=true;if(name==='lucido'&&mapSettings17.baseOpacity>60)mapSettings17.baseOpacity=35;applyMapSettings17();render()};
 function composition17(kind){const s=mapSettings17;if(kind==='solo'){s.baseVisible=true;s.reliefVisible=false;s.overlayVisible=false}if(kind==='relief'){s.baseVisible=true;s.reliefVisible=true;s.overlayVisible=false}if(kind==='trails'){s.baseVisible=true;s.reliefVisible=false;s.overlayVisible=true;if(s.overlaySource==='none')s.overlaySource='trails'}if(kind==='all'){s.baseVisible=true;s.reliefVisible=true;s.overlayVisible=true;if(s.overlaySource==='none')s.overlaySource='trails'}s.trackVisible=true;applyMapSettings17();render()}
 
-// --- alpha.19: lazo libero, gomma, matita, assistita ---
+// --- alpha.19b: lazo libero, gomma, matita, assistita ---
 let lassoPolygon17=null,lassoPoints17=[],lassoDrawing17=false,lassoMoveArmed17=false,lassoMoveStart17=null,lassoMoveOriginal17=null,eraserRadius17=26,lastGap17=null,assistedSketch17=null,assistedStartClick17=null;
 const _setTool16=setTool;
 setTool=function(next){const t=sel();if(t&&t.locked&&['pencil','assisted','eraser','lasso'].includes(next)){toast('Traccia bloccata: sbloccala in Libreria per modificarla');next='hand'}_setTool16(next);
@@ -876,7 +876,7 @@ function douglasPeucker17(seg,toleranceM){if(seg.length<3)return seg;const lat0=
  while(stack.length){const [a,b]=stack.pop();let max=0,index=-1;const A=xy[a],B=xy[b],dx=B.x-A.x,dy=B.y-A.y,len=Math.hypot(dx,dy)||1;for(let i=a+1;i<b;i++){const dist=Math.abs(dy*xy[i].x-dx*xy[i].y+B.x*A.y-B.y*A.x)/len;if(dist>max){max=dist;index=i}}if(max>toleranceM&&index>0){keep.add(index);stack.push([a,index],[index,b])}}
  return seg.filter((p,i)=>keep.has(i))}
 
-// --- alpha.19: Pro, diagnostica, gemelle, PWA, avvio ---
+// --- alpha.19b: Pro, diagnostica, gemelle, PWA, avvio ---
 let diagIssues17=[],diagMarker17=null,pendingRepair17=null,idbLoaded17=false;
 const _scheduleSave17=scheduleSave17;scheduleSave17=function(){if(!idbLoaded17)return;_scheduleSave17()};
 const _render17=render;render=function(){_render17();renderWaypoints17();renderStats17(false)};
@@ -942,7 +942,7 @@ similarity=function(a,b){const pa=a.segments.flat(),pb=b.segments.flat();if(!pa.
 updatePwaStatus=async function(){const el=$('pwaStatus');if(!el)return;let storage='non disponibile';try{if(navigator.storage&&navigator.storage.estimate){const e=await navigator.storage.estimate();storage=Math.round((e.usage||0)/1048576*10)/10+' MB usati su circa '+Math.round((e.quota||0)/1048576)+' MB'}}catch(e){}
  el.innerHTML='<b>Stato</b><br>'+(navigator.onLine?'Online':'Offline')+' · '+(matchMedia('(display-mode: standalone)').matches?'App installata':'Browser')+'<br><small class="mut">HTTPS: '+(location.protocol==='https:'?'sì':'no')+' · Service worker: '+('serviceWorker' in navigator?'supportato':'non supportato')+'<br>Libreria: IndexedDB '+(idbLoaded17?'attivo':'in caricamento')+' · Storage: '+storage+'</small>'};
 
-// --- alpha.19: collegamenti interfaccia e avvio ---
+// --- alpha.19b: collegamenti interfaccia e avvio ---
 document.querySelectorAll('#tools [data-tool]').forEach(b=>b.onclick=()=>setTool(b.dataset.tool));
 $('modeFree').onclick=$('toolFreeBtn').onclick=()=>setTool('pencil');
 $('modeAssist').onclick=$('toolAssistBtn').onclick=()=>{setTool('assisted');applyMapSettings17();if(mapSettings17.base!=='topo'||!mapSettings17.overlayVisible){mapSettings17.base='topo';mapSettings17.baseVisible=true;mapSettings17.overlayVisible=true;if(mapSettings17.overlaySource==='none')mapSettings17.overlaySource='trails';applyMapSettings17();render()}};
@@ -1022,16 +1022,16 @@ $('twinsBtn').onclick=()=>{const list=activeTracks17(),out=[];for(let i=0;i<list
  document.querySelectorAll('.twinDeleted').forEach(b=>b.onclick=()=>{const t=tracks.find(x=>x.id===b.dataset.b);if(!t||t.locked){toast(t?'Seconda traccia bloccata':'Traccia non trovata');return}pushHistory('Gemella in Deleted');t.deleted=true;t.deletedAt=Date.now();render();$('twinsBtn').click();toast('Seconda in Deleted, ripristinabile')});
  document.querySelectorAll('.twinMerge').forEach(b=>b.onclick=()=>{const a=tracks.find(x=>x.id===b.dataset.a),c=tracks.find(x=>x.id===b.dataset.b);if(!a||!c)return;pushHistory('Unisci gemelle in copia');const merged=ensureTrack17({id:'t'+Date.now(),name:a.name+' + '+c.name,color:colors[tracks.length%colors.length],visible:true,kind:'trk',segments:smartJoinSegments17(clone17(a.segments).concat(clone17(c.segments))),waypoints:clone17((a.waypoints||[]).concat(c.waypoints||[])),createdAt:Date.now()});tracks.push(merged);selectedId=merged.id;render();fit(merged);toast('Copia unita creata, gemelle intatte')})};
 // PWA ZIP
-$('downloadPwaZipBtn').onclick=async()=>{try{const zip=new JSZip();zip.file('.nojekyll','');const files=['index.html','manifest.webmanifest','sw.js','versione.js','versione.json','README.md','icon-192.png','icon-512.png','maskable-512.png'];for(const f of files){const r=await fetch(f);if(r.ok)zip.file(f,await r.blob())}downloadBlob17(await zip.generateAsync({type:'blob'}),'LolloGpx-PWA-alpha19.zip');toast('ZIP PWA alpha.19 scaricato, .nojekyll incluso')}catch(e){toast('Download ZIP non riuscito da qui')}};
-// Avvio alpha.19
+$('downloadPwaZipBtn').onclick=async()=>{try{const zip=new JSZip();zip.file('.nojekyll','');const files=['index.html','manifest.webmanifest','sw.js','versione.js','versione.json','README.md','icon-192.png','icon-512.png','maskable-512.png'];for(const f of files){const r=await fetch(f);if(r.ok)zip.file(f,await r.blob())}downloadBlob17(await zip.generateAsync({type:'blob'}),'LolloGpx-PWA-alpha19b.zip');toast('ZIP PWA alpha.19b scaricato, .nojekyll incluso')}catch(e){toast('Download ZIP non riuscito da qui')}};
+// Avvio alpha.19b
 tracks.forEach(ensureTrack17);applyMapSettings17();render();renderHistory17();renderSegments17();renderWaypoints17();renderTimes17();renderMeasure17();renderStats17(true);
-setInterval(()=>{const t=sel();$('hudTitle').textContent='LolloGpx alpha.19'+(t?' · '+t.name:'');$('hudCount').textContent=activeTracks17().length;const names={hand:'Mano',ab:selAB.length===1?'Seleziona B':'Seleziona A',eraser:'Gomma',pencil:'Matita libera',assisted:'Matita assistita',lasso:'Lazo'};$('hudStatus').textContent=names[tool]||'Mano'},700);
+setInterval(()=>{const t=sel();$('hudTitle').textContent='LolloGpx alpha.19b'+(t?' · '+t.name:'');$('hudCount').textContent=activeTracks17().length;const names={hand:'Mano',ab:selAB.length===1?'Seleziona B':'Seleziona A',eraser:'Gomma',pencil:'Matita libera',assisted:'Matita assistita',lasso:'Lazo'};$('hudStatus').textContent=names[tool]||'Mano'},700);
 (async()=>{try{const state=await idbGet17('state');if(state&&Array.isArray(state.tracks)){tracks=state.tracks.map(ensureTrack17);selectedId=state.selectedId&&tracks.some(t=>t.id===state.selectedId&&!t.deleted)?state.selectedId:((activeTracks17()[0]||tracks[0]||{}).id||null);savedSegments17=state.savedSegments||savedSegments17;if(state.mapSettings)Object.assign(mapSettings17,state.mapSettings);toast('Libreria caricata da IndexedDB')}else{toast('Libreria migrata in IndexedDB')}}catch(e){toast('IndexedDB non disponibile: uso salvataggio locale di riserva')}idbLoaded17=true;tracks.forEach(guessMeta);applyMapSettings17();render();renderSegments17();fit(sel());save();updatePwaStatus();
  const tab=new URLSearchParams(location.search).get('tab');if(['libreria','modifica','mappe','online','pro','gemelle','pwa'].includes(tab))openPanel(tab)})();
-window.LolloGpx17={version:'4.0.0-alpha.19',parseGPXAll17:parseGPXAll17,gpxXml:gpxXml,analyzeTrack17:analyzeTrack17,pointInPolygon17:pointInPolygon17,getTracks:()=>tracks};
+window.LolloGpx17={version:'4.0.0-alpha.19b',parseGPXAll17:parseGPXAll17,gpxXml:gpxXml,analyzeTrack17:analyzeTrack17,pointInPolygon17:pointInPolygon17,getTracks:()=>tracks};
 
 
-// --- alpha.19: collezioni, raccolte, filtri, export, privacy ---
+// --- alpha.19b: collezioni, raccolte, filtri, export, privacy ---
 let extras18={collections:[],savedFilters:[],privacyZones:[],mapFollow:false,privacy:{mode:'none',start:300,end:300,zoneRadius:500},updatedAt:0};
 try{Object.assign(extras18,JSON.parse(localStorage.getItem('lollogpx-alpha18')||'{}'))}catch(e){}
 extras18.collections=extras18.collections||[];extras18.savedFilters=extras18.savedFilters||[];extras18.privacyZones=extras18.privacyZones||[];extras18.privacy=Object.assign({mode:'none',start:300,end:300,zoneRadius:500},extras18.privacy||{});
@@ -1104,7 +1104,7 @@ renderLibrary=function(){const box=$('trackList');if(!box)return;populateFilterO
 // Salvataggio extras anche in IndexedDB e backup
 const _save17=save;save=function(){saveExtras18();_save17()};
 scheduleSave17=function(){clearTimeout(saveTimer17);saveTimer17=setTimeout(async()=>{try{await idbSet17('state',{tracks:tracks,selectedId:selectedId,savedSegments:savedSegments17,mapSettings:mapSettings17,alpha18:extras18,updatedAt:Date.now()})}catch(e){}},250)};
-backupJson17=function(){const data={app:'LolloGpx',version:'4.0.0-alpha.19',exportedAt:new Date().toISOString(),tracks:tracks,savedSegments:savedSegments17,mapSettings:mapSettings17,alpha18:extras18};downloadBlob17(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),'LolloGpx-backup-alpha19.json');toast('Backup completo alpha.19 scaricato, Deleted e collezioni inclusi')};
+backupJson17=function(){const data={app:'LolloGpx',version:'4.0.0-alpha.19b',exportedAt:new Date().toISOString(),tracks:tracks,savedSegments:savedSegments17,mapSettings:mapSettings17,alpha18:extras18};downloadBlob17(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),'LolloGpx-backup-alpha19b.json');toast('Backup completo alpha.19b scaricato, Deleted e collezioni inclusi')};
 restoreJson17=async function(file){try{const data=JSON.parse(await file.text());if(!data||!Array.isArray(data.tracks))throw new Error('backup non riconosciuto');const replace=confirm('Backup con '+data.tracks.length+' tracce.\nOK: sostituisci la libreria attuale.\nAnnulla: unisci alla libreria attuale.');pushHistory('Restore backup');if(replace){tracks=data.tracks.map(t=>ensureTrack18(ensureTrack17(t)));savedSegments17=data.savedSegments||[];if(data.alpha18)extras18=Object.assign(extras18,data.alpha18)}else{const ids=new Set(tracks.map(t=>t.id));data.tracks.map(t=>ensureTrack18(ensureTrack17(t))).forEach(t=>{if(ids.has(t.id))t.id='t'+Date.now()+Math.random().toString(16).slice(2);tracks.push(t)});savedSegments17=savedSegments17.concat(data.savedSegments||[]);if(data.alpha18){const cids=new Set(extras18.collections.map(c=>c.id));(data.alpha18.collections||[]).forEach(c=>{if(!cids.has(c.id))extras18.collections.push(c)});const zids=new Set(extras18.privacyZones.map(z=>z.id));(data.alpha18.privacyZones||[]).forEach(z=>{if(!zids.has(z.id))extras18.privacyZones.push(z)})}}if(data.mapSettings)Object.assign(mapSettings17,data.mapSettings);selectedId=(activeTracks17()[0]||tracks[0]||{}).id||null;saveExtras18();applyMapSettings17();render();fit(sel());toast('Backup ripristinato')}catch(e){toast('Restore non riuscito: '+e.message)}};
 // Privacy applicata solo alla copia esportata
 function privacySettings18(){const p=extras18.privacy;if($('privacyMode18'))p.mode=$('privacyMode18').value;if($('privacyStart18'))p.start=Math.max(0,+ $('privacyStart18').value||0);if($('privacyEnd18'))p.end=Math.max(0,+ $('privacyEnd18').value||0);if($('privacyZoneRadius18'))p.zoneRadius=Math.max(10,+ $('privacyZoneRadius18').value||500);return p}
@@ -1118,7 +1118,7 @@ const _gpxXml17=gpxXml;
 gpxXml=function(t,mode){mode=mode||($('exportMode')?$('exportMode').value:'clean');let out;
  if(privacyActive18()){const copy=applyPrivacy18(clone17(t));out=_gpxXml17(copy,mode==='original'?'complete':mode)}
  else out=_gpxXml17(t,mode);
- return out.replace('LolloGpx alpha.19','LolloGpx alpha.19')};
+ return out.replace('LolloGpx alpha.19b','LolloGpx alpha.19b')};
 function exportScope18(){const scope=$('exportScope18')?$('exportScope18').value:'filtered';let list=scope==='checked'?tracks.filter(t=>checkedTracks.has(t.id)):scope==='all'?activeTracks17():filteredTracks18();return list.filter(t=>!t.deleted)}
 function safeFolder18(s){return String(s||'Senza nome').replace(/[\\/:*?"<>|]+/g,'-').trim()||'Senza nome'}
 async function exportFolders18(){const list=exportScope18();if(!list.length){toast('Nessuna traccia da esportare');return}const by=$('folderBy18')?$('folderBy18').value:'vallata';const zip=new JSZip();const used=new Set();let files=0;
@@ -1130,13 +1130,13 @@ function multitrackGpx18(list){let mode=$('exportMode')?$('exportMode').value:'c
   if(mode==='complete')(t.waypoints||[]).forEach(w=>{let inner='';if(w.ele!==null&&w.ele!==undefined)inner+='<ele>'+w.ele+'</ele>';if(w.time)inner+='<time>'+esc(w.time)+'</time>';inner+='<name>'+esc(w.name||'Waypoint')+'</name>';if(w.desc)inner+='<desc>'+esc(w.desc)+'</desc>';if(w.sym)inner+='<sym>'+esc(w.sym)+'</sym>';if(w.type)inner+='<type>'+esc(w.type)+'</type>';wpts.push('<wpt lat="'+w.lat+'" lon="'+w.lon+'">'+inner+'</wpt>')});
   if(t.kind==='rte')bodies.push('<rte><name>'+esc(t.name)+'</name>'+t.segments.flat().map(p=>pointXml17(p,mode,'rtept')).join('')+'</rte>');
   else bodies.push('<trk><name>'+esc(t.name)+'</name>'+t.segments.map(seg=>'<trkseg>'+seg.map(p=>pointXml17(p,mode,'trkpt')).join('')+'</trkseg>').join('')+'</trk>')});
- return'<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="LolloGpx alpha.19" xmlns="http://www.topografix.com/GPX/1/1"><metadata><name>LolloGpx multitrack</name></metadata>'+wpts.join('')+bodies.join('')+'</gpx>'}
+ return'<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="LolloGpx alpha.19b" xmlns="http://www.topografix.com/GPX/1/1"><metadata><name>LolloGpx multitrack</name></metadata>'+wpts.join('')+bodies.join('')+'</gpx>'}
 function exportMulti18(){const list=exportScope18();if(!list.length){toast('Nessuna traccia da esportare');return}downloadBlob17(new Blob([multitrackGpx18(list)],{type:'application/gpx+xml'}),'LolloGpx-multitrack.gpx');toast(list.length+' tracce in un GPX multitrack'+(privacyActive18()?'. Privacy applicata alla copia':''))}
 function csvText18(list){const q=v=>'"'+String(v===null||v===undefined?'':v).replace(/"/g,'""')+'"';const rows=[['Nome','Vallata','Partenza','Attività','Anno','Collezioni','Km','D+ m','D- m','Punti','Pezzi','Waypoint','Preferita','Deleted','Tipo']];
  list.forEach(t=>{ensureTrack18(t);guessMeta(t);const st=stats(t);rows.push([t.name,t.vallata||'',t.partenza||'',t.activity,t.year,t.collections.map(collectionName18).join(', '),(st.d/1000).toFixed(2).replace('.',','),Math.round(st.up),Math.round(st.down),st.n,t.segments.length,(t.waypoints||[]).length,t.favorite?'sì':'no',t.deleted?'sì':'no',t.kind])});
  return'\ufeff'+rows.map(r=>r.map(q).join(';')).join('\r\n')}
 function exportCsv18(){const list=exportScope18();if(!list.length){toast('Nessuna traccia da esportare');return}downloadBlob17(new Blob([csvText18(list)],{type:'text/csv;charset=utf-8'}),'LolloGpx-libreria.csv');toast(list.length+' righe CSV esportate')}
-// Collegamenti alpha.19
+// Collegamenti alpha.19b
 ['search','filterValley','filterCollection18','filterActivity18','filterYear18','filterMinKm18','filterMaxKm18','filterMinUp18','filterMaxUp18'].forEach(id=>{const el=$(id);if(el){el.oninput=()=>render();el.onchange=()=>render()}});
 if($('libraryView17'))$('libraryView17').onchange=e=>{libraryView17=e.target.value;render()};
 if($('librarySort17'))$('librarySort17').onchange=e=>{librarySort17=e.target.value;render()};
@@ -1157,18 +1157,18 @@ if($('exportCsv18'))$('exportCsv18').onclick=exportCsv18;
 if($('addPrivacyZone18'))$('addPrivacyZone18').onclick=()=>{const c=map.getCenter();const radius=Math.max(10,+$('privacyZoneRadius18').value||500);const name=prompt('Nome zona privacy','Zona privacy '+(extras18.privacyZones.length+1));if(!name)return;extras18.privacyZones.push({id:'z'+Date.now(),name:name.trim()||'Zona privacy',lat:c.lat,lon:c.lng,radius});if(extras18.privacy.mode==='none'){extras18.privacy.mode='zones';$('privacyMode18').value='zones'}saveExtras18();renderPrivacyZones18();toast('Zona privacy aggiunta al centro mappa')};
 if($('backupBtn17'))$('backupBtn17').onclick=backupJson17;
 if($('restoreInput17'))$('restoreInput17').onchange=e=>{if(e.target.files[0])restoreJson17(e.target.files[0]);e.target.value=''};
-if($('downloadPwaZipBtn'))$('downloadPwaZipBtn').onclick=async()=>{try{const zip=new JSZip();zip.file('.nojekyll','');const files=['index.html','manifest.webmanifest','sw.js','versione.js','versione.json','README.md','icon-192.png','icon-512.png','maskable-512.png'];for(const f of files){const r=await fetch(f);if(r.ok)zip.file(f,await r.blob())}downloadBlob17(await zip.generateAsync({type:'blob'}),'LolloGpx-PWA-alpha19.zip');toast('ZIP PWA alpha.19 scaricato, .nojekyll incluso')}catch(e){toast('Download ZIP non riuscito da qui')}};
-// Inizializza UI alpha.19
+if($('downloadPwaZipBtn'))$('downloadPwaZipBtn').onclick=async()=>{try{const zip=new JSZip();zip.file('.nojekyll','');const files=['index.html','manifest.webmanifest','sw.js','versione.js','versione.json','README.md','icon-192.png','icon-512.png','maskable-512.png'];for(const f of files){const r=await fetch(f);if(r.ok)zip.file(f,await r.blob())}downloadBlob17(await zip.generateAsync({type:'blob'}),'LolloGpx-PWA-alpha19b.zip');toast('ZIP PWA alpha.19b scaricato, .nojekyll incluso')}catch(e){toast('Download ZIP non riuscito da qui')}};
+// Inizializza UI alpha.19b
 if($('privacyMode18'))$('privacyMode18').value=extras18.privacy.mode;
 if($('privacyStart18'))$('privacyStart18').value=extras18.privacy.start;
 if($('privacyEnd18'))$('privacyEnd18').value=extras18.privacy.end;
 if($('privacyZoneRadius18'))$('privacyZoneRadius18').value=extras18.privacy.zoneRadius;
 tracks.forEach(ensureTrack18);populateFilterOptions18();renderLibrary();
 setTimeout(async()=>{try{const state=await idbGet17('state');if(state&&state.alpha18&&(state.alpha18.updatedAt||0)>(extras18.updatedAt||0)){extras18=Object.assign(extras18,state.alpha18);saveExtras18();render()}}catch(e){}},900);
-window.LolloGpx18={version:'4.0.0-alpha.19',filteredTracks18,applyPrivacy18,multitrackGpx18,csvText18,getExtras:()=>extras18,gesture:window.LolloGesture18};
+window.LolloGpx18={version:'4.0.0-alpha.19b',filteredTracks18,applyPrivacy18,multitrackGpx18,csvText18,getExtras:()=>extras18,gesture:window.LolloGesture18};
 
 
-// --- alpha.19: sorgenti regionali verificate e sentieri importabili ---
+// --- alpha.19b: sorgenti regionali verificate e sentieri importabili ---
 let extras19={customWms:null,lastTrailSearch:null};
 try{Object.assign(extras19,JSON.parse(localStorage.getItem('lollogpx-alpha19')||'{}'))}catch(e){}
 function saveExtras19(){try{localStorage.setItem('lollogpx-alpha19',JSON.stringify(extras19))}catch(e){}}
@@ -1267,7 +1267,7 @@ renderRegional19();
 if(extras19.customWms){try{createCustomWms19(extras19.customWms.url,extras19.customWms.layer,extras19.customWms.name)}catch(e){}}
 renderCustomWms19();
 applyMapSettings17();render();
-window.LolloGpx19={version:'4.0.0-alpha.19',regionalSources19:regionalSources19,buildTrailQuery19:buildTrailQuery19,parseOsmRelation19:parseOsmRelation19,importOsmRelationData19:importOsmRelationData19,parseGeoJson19:parseGeoJson19,parseKml19:parseKml19,createCustomWms19:createCustomWms19,getExtras:()=>extras19};
+window.LolloGpx19={version:'4.0.0-alpha.19b',regionalSources19:regionalSources19,buildTrailQuery19:buildTrailQuery19,parseOsmRelation19:parseOsmRelation19,importOsmRelationData19:importOsmRelationData19,parseGeoJson19:parseGeoJson19,parseKml19:parseKml19,createCustomWms19:createCustomWms19,getExtras:()=>extras19};
 
 </script>
 </body>

@@ -1,10 +1,15 @@
 # LolloGpx
 
-Versione: **4.0.0-alpha.19**
+Versione: **4.0.0-alpha.19b**
 
 by Lollo ®2026
 
 PWA pubblicabile costruita dalla alpha.18 e dalle specifiche MD delle prove alpha.
+
+## Correzione alpha.19b
+
+- Corregge lo ZIP alpha.19 precedente: reinserisce il pannello HTML **Sorgenti regionali verificate** e **Sentieri importabili** in Mappe.
+- Nessuna funzione rimossa rispetto alla alpha.19 progettata.
 
 ## Novità alpha.19
 
