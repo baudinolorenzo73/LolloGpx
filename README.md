@@ -1,10 +1,17 @@
 # LolloGpx
 
-Versione: **4.0.0-alpha.21**
+Versione: **4.0.0-alpha.22**
 
 by Lollo ®2026
 
 PWA pubblicabile costruita dalla alpha.18 e dalle specifiche MD delle prove alpha.
+
+## alpha.22: telefono compatto
+
+- Sugli schermi piccoli pulsanti, barra strumenti e riquadri sono più piccoli e non si sovrappongono.
+- I tasti Mappa, Pro e Gemelle in alto a destra non ci sono più: si aprono da **Strumenti**, schede Mappe, Pro e Gemelle.
+- Sul telefono le schede del pannello vanno a capo e si vedono tutte.
+- Stessi colori e stesse funzioni.
 
 ## Correzioni alpha.21
 
@@ -19,7 +26,7 @@ PWA pubblicabile costruita dalla alpha.18 e dalle specifiche MD delle prove alph
 - **Backup:** data e ora nel nome, include WMS personalizzato e impostazioni di registrazione. Il ripristino si può annullare; unendo restano anche le raccolte.
 - **Registrazione:** Stop non resta più bloccato con soli punti isolati; il recupero usa la bozza più recente.
 
-La grafica non cambia. Non ancora fatto: velocità con librerie grandi (prevista alpha.22).
+La grafica non cambia. Non ancora fatto: velocità con librerie grandi (prevista alpha.23).
 
 ## Novità alpha.20c: scelta tracce e azioni in blocco
 
