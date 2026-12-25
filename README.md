@@ -1,10 +1,22 @@
 # LolloGpx
 
-Versione: **4.0.0-alpha.19b**
+Versione: **4.0.0-alpha.20**
 
 by Lollo ®2026
 
 PWA pubblicabile costruita dalla alpha.18 e dalle specifiche MD delle prove alpha.
+
+## Novità alpha.20: registrazione GPX
+
+- Pulsante **REC** sempre visibile e scheda **Registra**.
+- Avvio, pausa, ripresa, Stop e salva, scarta e segna punto/waypoint durante la registrazione.
+- Linea rossa in tempo reale, posizione GPS con cerchio di precisione, segui mappa disattivabile spostando la mappa.
+- Tempo, distanza, velocità, quota, D+/D−, precisione GPS, punti salvati e punti filtrati.
+- Profili punti Escursione 5 m, Preciso 2 m e Risparmio 10 m; limite precisione GPS ±25/50/100 m o nessun limite.
+- Filtro punti troppo vicini, GPS impreciso, salti impossibili e ripresa dopo sospensione: pausa o salto lungo creano un nuovo segmento GPX, senza linea inventata.
+- Bozza automatica in localStorage e IndexedDB: se l’app si chiude, al ritorno propone Riprendi, Salva in libreria o Scarta.
+- Salvataggio diretto in libreria con attività, nome, tempi, quote, waypoint e GPX originale completo; export GPX completo immediato o automatico allo Stop.
+- Schermo acceso opzionale con Wake Lock quando supportato. Limite PWA: se Android sospende l’app a schermo bloccato o in background, il GPS può fermarsi; al ritorno la registrazione riparte con un nuovo pezzo.
 
 ## Correzione alpha.19b
 

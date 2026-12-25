@@ -1,7 +1,7 @@
 {
   "name": "LolloGpx",
   "short_name": "LolloGpx",
-  "description": "Gestione e modifica tracce GPX, by Lollo 2026",
+  "description": "Gestione, modifica e registrazione tracce GPX, by Lollo 2026",
   "id": ".",
   "start_url": ".",
   "scope": ".",
@@ -34,6 +34,11 @@
       "name": "Libreria",
       "short_name": "Libreria",
       "url": "./?tab=libreria"
+    },
+    {
+      "name": "Registra GPX",
+      "short_name": "Registra",
+      "url": "./?tab=registra"
     },
     {
       "name": "Editor",
