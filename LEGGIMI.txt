@@ -1,0 +1,33 @@
+﻿LOLLOGPX 4.0.0-alpha.28 - by Lollo (R)2026
+
+Un solo ZIP: e' il sito (PWA) e anche il progetto dell'app Android.
+
+PUBBLICARE CON PUBBLICA
+1. Una volta sola: Impostazioni, Workflow GitHub,
+   scegli "Includi le modifiche". Senza questo l'APK non si compila.
+2. Scegli il repository LolloGpx.
+3. Carica questo ZIP nel normale "Pubblica su GitHub"
+   (NON in "APK da Java Android"). Analizza, poi Pubblica.
+4. Il sito si aggiorna da solo dopo 1-3 minuti.
+5. L'APK compare dopo alcuni minuti qui:
+   https://github.com/baudinolorenzo73/LolloGpx/releases/latest
+   Scarica LolloGpx-4.0.28.apk e installalo.
+
+PRIMA INSTALLAZIONE DELL'APK
+- Se hai gia' installato l'APK che ti ha preparato Claude dal PC,
+  la firma e' diversa: fai Backup JSON completo, disinstallalo,
+  installa quello di GitHub e ripristina il backup.
+  Succede solo questa volta.
+- Consenti posizione PRECISA e notifiche; accetta di non limitare
+  la batteria. Xiaomi: Risparmio batteria, Nessuna restrizione.
+
+AGGIORNAMENTI
+Alla prima compilazione GitHub crea la chiave in firma/ e la riusa:
+gli APK successivi si installano sopra, senza perdere la libreria.
+Non cancellare la cartella firma dal repository.
+La chiave sta in un repository pubblico: installa solo gli APK
+scaricati dal TUO repository.
+
+DIFFERENZA
+- PWA: a schermo spento la registrazione ha buchi.
+- APK: registra anche a schermo spento.

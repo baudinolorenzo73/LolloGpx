@@ -1,10 +1,35 @@
 # LolloGpx
 
-Versione: **4.0.0-alpha.24**
+Versione: **4.0.0-alpha.28**
 
 by Lollo ®2026
 
 PWA pubblicabile costruita dalla alpha.18 e dalle specifiche MD delle prove alpha.
+
+## alpha.28: un solo progetto per PWA e APK
+
+- Lo stesso ZIP pubblica il sito e compila l'app Android (APK nelle Releases del repository). Istruzioni in [LEGGIMI.txt](LEGGIMI.txt).
+- Le pagine stanno solo nella radice: `app/build.gradle` le copia nell'APK e aggiunge `android.js`, l'unica parte specifica di Android.
+- L'APK registra il GPS con un servizio in primo piano, anche a schermo spento (Android 10 o superiore).
+
+## alpha.27: registrazione meno ingombrante
+
+- Il riquadro di registrazione è alto circa la metà: distanza, velocità, quota e GPS su una riga, quattro tasti bassi sotto. Il tempo si legge sul pulsante **REC**.
+- **Bussola:** un tocco mette in alto la tua direzione (GPS in movimento, sensore del telefono da fermo), un altro tocco o un trascinamento tornano a nord. Con la mappa ruotata non si disegna né si tocca la traccia.
+- **Limite:** con lo schermo spento o con un’altra app davanti, Android sospende le app web e la registrazione può avere buchi.
+
+## alpha.26: sentieri della Valle d’Aosta
+
+- In **Strumenti → Online** si cercano 1.100 itinerari del catasto regionale, per nome, località, segnavia o **Qui in mappa**. Funziona anche senza rete.
+- **Anteprima** mostra il sentiero; **Importa** lo mette in Libreria (una sola volta).
+- I sentieri non hanno quote, quindi D+ e D- restano a zero.
+- Dati del 17 novembre 2026, ripresi da LolloGpx 2.5.0. Fonte: Struttura Forestazione e Sentieristica della Regione Autonoma Valle d’Aosta, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.it). La fonte resta anche nei GPX esportati.
+
+## alpha.25: PWA più sicura
+
+- Se esce una versione nuova mentre l’app è aperta compare **⬆ Aggiorna alla …**. Durante una registrazione chiede prima di salvarla.
+- **Pulisci cache app** riscarica i file invece di cancellarli: senza rete non tocca niente.
+- Icona tonda di Android: la “L” non viene più tagliata.
 
 ## alpha.24: tracce visibili e più veloce
 

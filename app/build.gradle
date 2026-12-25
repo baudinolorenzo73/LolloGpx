@@ -1,0 +1,43 @@
+// APK di LolloGpx: le pagine sono quelle del sito, nella radice del progetto (un solo posto da modificare).
+plugins { id 'com.android.application' }
+
+def sito = rootProject.projectDir
+def numero = new groovy.json.JsonSlurper().parse(new File(sito, 'versione.json'), 'UTF-8').versione
+def parti = numero.tokenize('.').collect { it as int }
+
+// Copia il sito dentro l'app e aggiunge android.js (registrazione a schermo spento e salvataggio file).
+def cartellaWeb = layout.buildDirectory.dir('generated/sito').get().asFile
+tasks.register('preparaSito', Sync) {
+    into new File(cartellaWeb, 'www')
+    from(files(['index.html', 'manifest.webmanifest', 'versione.js', 'versione.json',
+                'icon-192.png', 'icon-512.png', 'maskable-512.png'].collect { new File(sito, it) }))
+    from(fileTree(sito) { include 'sentieri-*.json' })
+    from(new File(sito, 'vendor')) { into 'vendor' }
+    doLast {
+        def pagina = new File(cartellaWeb, 'www/index.html')
+        def testo = pagina.getText('UTF-8')
+        int fine = testo.lastIndexOf('</body>')
+        if (fine < 0) throw new GradleException('index.html senza </body>')
+        pagina.setText(testo.substring(0, fine) + '<script src="android.js"></script>' + testo.substring(fine), 'UTF-8')
+    }
+}
+
+android {
+    namespace 'it.lollo.lollogpx'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'it.lollo.lollogpx'
+        minSdk 29
+        targetSdk 35
+        versionCode parti[0] * 10000 + parti[1] * 100 + parti[2]
+        versionName numero
+    }
+    sourceSets { main { assets.srcDir cartellaWeb } }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+tasks.named('preBuild') { dependsOn 'preparaSito' }
+
+dependencies { implementation 'androidx.webkit:webkit:1.12.1' }
