@@ -1,10 +1,25 @@
 # LolloGpx
 
-Versione: **4.0.0-alpha.20c**
+Versione: **4.0.0-alpha.21**
 
 by Lollo ®2026
 
 PWA pubblicabile costruita dalla alpha.18 e dalle specifiche MD delle prove alpha.
+
+## Correzioni alpha.21
+
+- **A-B:** un tocco sulla linea sceglie un solo punto.
+- **Lucchetto:** la traccia bloccata non si può più tagliare, invertire, chiudere ad anello, ridisegnare o spostare.
+- **Privacy:** il taglio vale anche per l’export della registrazione. Nel CSV la partenza risulta `nascosta`.
+- **Attività automatica:** riconosce solo parole intere. Le attività già salvate non cambiano: si correggono con **Dati**.
+- **Contatore Libreria** senza le tracce in Deleted. **Nomi file** con accenti e altri alfabeti.
+- **Offline:** Leaflet 1.9.4 e JSZip 3.10.1 sono dentro l’app (cartella `vendor/`). Le mappe restano online.
+- **Cache:** vengono cancellate solo quelle di LolloGpx, non quelle delle altre app dello stesso sito.
+- **Libreria:** se IndexedDB non si legge all’avvio, non viene sovrascritta e compare un avviso.
+- **Backup:** data e ora nel nome, include WMS personalizzato e impostazioni di registrazione. Il ripristino si può annullare; unendo restano anche le raccolte.
+- **Registrazione:** Stop non resta più bloccato con soli punti isolati; il recupero usa la bozza più recente.
+
+La grafica non cambia. Non ancora fatto: velocità con librerie grandi (prevista alpha.22).
 
 ## Novità alpha.20c: scelta tracce e azioni in blocco
 
