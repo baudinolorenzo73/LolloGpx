@@ -6,6 +6,10 @@ by Lollo ®2026
 
 PWA pubblicabile costruita dalla alpha.18 e dalle specifiche MD delle prove alpha.
 
+## Novità 4.0.0-alpha.32
+
+- Modifica traccia → **Correggi le quote dal terreno** (modello Copernicus via Open-Meteo, passo circa 90 m). Si annulla con Annulla.
+
 ## Novità 4.0.0-alpha.31
 
 - Nuova carta **Piemonte 1:10.000 in bianco e nero** (BDTRE 2026), scaricabile per l’uso senza rete.
