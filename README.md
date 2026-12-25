@@ -1,10 +1,17 @@
 # LolloGpx
 
-Versione: **4.0.0-alpha.22**
+Versione: **4.0.0-alpha.23**
 
 by Lollo ®2026
 
 PWA pubblicabile costruita dalla alpha.18 e dalle specifiche MD delle prove alpha.
+
+## alpha.23: dati più al sicuro
+
+- L’app chiede al telefono di non cancellare i dati quando lo spazio scarseggia. L’esito si vede nella scheda **PWA**.
+- Se il salvataggio della libreria fallisce compare un avviso.
+- Una modifica isolata viene scritta subito, e quando l’app va in secondo piano si scrive anche ciò che è in attesa.
+- Dopo lo Stop, la bozza della registrazione si cancella solo quando la traccia è salvata.
 
 ## alpha.22: telefono compatto
 
@@ -26,7 +33,7 @@ PWA pubblicabile costruita dalla alpha.18 e dalle specifiche MD delle prove alph
 - **Backup:** data e ora nel nome, include WMS personalizzato e impostazioni di registrazione. Il ripristino si può annullare; unendo restano anche le raccolte.
 - **Registrazione:** Stop non resta più bloccato con soli punti isolati; il recupero usa la bozza più recente.
 
-La grafica non cambia. Non ancora fatto: velocità con librerie grandi (prevista alpha.23).
+La grafica non cambia. Non ancora fatto: velocità con librerie grandi (prevista alpha.24).
 
 ## Novità alpha.20c: scelta tracce e azioni in blocco
 
