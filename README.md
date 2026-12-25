@@ -6,6 +6,17 @@ by Lollo ®2026
 
 PWA pubblicabile costruita dalla alpha.18 e dalle specifiche MD delle prove alpha.
 
+## Novità 4.0.0-alpha.31
+
+- Nuova carta **Piemonte 1:10.000 in bianco e nero** (BDTRE 2026), scaricabile per l’uso senza rete.
+
+## Novità 4.0.0-alpha.30
+
+- Distanza e dislivello ignorano il rumore del GPS (spostamenti sotto 4 m, quota sotto 5 m); con gli orari c’è il **tempo in movimento**.
+- **Segui la traccia**: avviso con suono e vibrazione se esci dal percorso (30–200 m). A schermo spento non è garantito.
+- **Meteo** a 4 giorni (Open-Meteo, CC BY 4.0) sul punto più alto della traccia. Vengono inviate solo le coordinate arrotondate di quel punto.
+- **Mappe senza rete**: zone scaricabili dalla carta 1:25.000 del Piemonte (Geoportale, CC BY 2.5 IT) e dalla CTR della Valle d’Aosta (SCT). Solo servizi pubblici regionali.
+
 ## Novità 4.0.0-alpha.29
 
 - In basso: REC, Libreria e **Menu**. Il Menu è un elenco: Configura mappa, Le mie tracce, Cerca sentieri, Modifica traccia, Configurazione, Altro.
