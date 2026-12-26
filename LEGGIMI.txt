@@ -1,4 +1,4 @@
-﻿LOLLOGPX 4.0.0-alpha.39 - by Lollo (R)2026
+﻿LOLLOGPX 4.0.0-alpha.40 - by Lollo (R)2026
 
 Un solo ZIP: e' il sito (PWA) e anche il progetto dell'app Android.
 
@@ -11,7 +11,7 @@ PUBBLICARE CON PUBBLICA
 4. Il sito si aggiorna da solo dopo 1-3 minuti.
 5. L'APK compare dopo alcuni minuti qui:
    https://github.com/baudinolorenzo73/LolloGpx/releases/latest
-   Scarica LolloGpx-4.0.39.apk e installalo.
+   Scarica LolloGpx-4.0.40.apk e installalo.
 
 PRIMA INSTALLAZIONE DELL'APK
 - Se hai gia' installato l'APK che ti ha preparato Claude dal PC,

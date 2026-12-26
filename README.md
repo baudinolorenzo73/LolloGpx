@@ -6,6 +6,10 @@ by Lollo ®2026
 
 PWA pubblicabile costruita dalla alpha.18 e dalle specifiche MD delle prove alpha.
 
+## Novità 4.0.0-alpha.40
+
+- APK: all’avvio (con rete) controlla le Releases di GitHub e propone di scaricare la versione nuova. Nel menu: **Controlla aggiornamenti app**. L’installazione va sempre confermata a mano.
+
 ## Novità 4.0.0-alpha.39
 
 - Carta dal telefono: punti utili (acqua, rifugi, cime, parcheggi) e **Trova nella carta** (nomi e punti più vicini).
