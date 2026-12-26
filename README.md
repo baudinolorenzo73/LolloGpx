@@ -6,6 +6,36 @@ by Lollo ®2026
 
 PWA pubblicabile costruita dalla alpha.18 e dalle specifiche MD delle prove alpha.
 
+## Novità 4.0.0-alpha.39
+
+- Carta dal telefono: punti utili (acqua, rifugi, cime, parcheggi) e **Trova nella carta** (nomi e punti più vicini).
+
+## Novità 4.0.0-alpha.38
+
+- Modifica traccia → **📋 Scheda di rilievo**: dati del percorso, tempi stimati, punti notevoli con foto; crea uno ZIP (scheda, GPX, foto) da consegnare all'ente. La scheda non entra nel backup.
+
+## Novità 4.0.0-alpha.37
+
+- Carta dal telefono: percorsi escursionistici RPE con il numero del sentiero (dallo zoom 14).
+
+## Novità 4.0.0-alpha.36
+
+- Carta dal telefono: mostra la **fonte** dei dati sulla mappa e nell'elenco.
+
+## Novità 4.0.0-alpha.35
+
+- Configura mappa → **Carta dal telefono**: carica un file `.lollocarta` (carta dettagliata), funziona senza rete. La carta non è inclusa nell'app e non entra nel backup.
+
+## Novità 4.0.0-alpha.34
+
+- **Normalizza** corretto (sulle tracce fitte cancellava quasi tutti i punti).
+- **Semplifica** con forza a scelta (predefinita 2 m), che rispetta anche la quota.
+- **Gomma**: cerchio visibile; cancella anche la linea tra due punti lontani.
+
+## Novità 4.0.0-alpha.33
+
+- **🚩 Parti da qui**: toccando un anello, il punto toccato diventa partenza e arrivo (si annulla con Annulla).
+
 ## Novità 4.0.0-alpha.32
 
 - Modifica traccia → **Correggi le quote dal terreno** (modello Copernicus via Open-Meteo, passo circa 90 m). Si annulla con Annulla.
